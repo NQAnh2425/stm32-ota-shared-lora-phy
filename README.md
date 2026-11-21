@@ -1,4 +1,4 @@
-# lora_phy — Shared Bare-Metal LoRa PHY Binary (STM32F103C8)
+Shared Bare-Metal LoRa PHY Binary (STM32F103C8)
 
 Thư viện tầng vật lý (PHY) viết theo hướng bare-metal, được biên dịch thành tệp nhị phân độc lập (`.bin` / `.elf`) và đặt tại vùng nhớ Flash cố định trên **STM32F103C8Tx**. 
 
