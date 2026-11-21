@@ -1,0 +1,197 @@
+
+lora_phy.elf:     file format elf32-littlearm
+
+Sections:
+Idx Name          Size      VMA       LMA       File off  Algn
+  0 .phy_metadata 00000020  08004000  08004000  00004000  2**0
+                  ALLOC
+  1 .phy_api      00000040  08004020  08004020  00004020  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  2 .text         000000d8  08004060  08004060  00004060  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  3 .rodata       00000000  08004138  08004138  00004138  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  4 .ARM.attributes 00000029  00000000  00000000  00004138  2**0
+                  CONTENTS, READONLY
+  5 .debug_info   00000557  00000000  00000000  00004161  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+  6 .debug_abbrev 00000169  00000000  00000000  000046b8  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+  7 .debug_aranges 00000030  00000000  00000000  00004821  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+  8 .debug_rnglists 0000001f  00000000  00000000  00004851  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+  9 .debug_macro  000000b1  00000000  00000000  00004870  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 10 .debug_line   000004d2  00000000  00000000  00004921  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 11 .debug_str    00004a60  00000000  00000000  00004df3  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 12 .comment      00000043  00000000  00000000  00009853  2**0
+                  CONTENTS, READONLY
+ 13 .debug_frame  0000007c  00000000  00000000  00009898  2**2
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+
+Disassembly of section .text:
+
+08004060 <lora_phy_test_led>:
+/* =========================================================
+ * TEST API 1: CONTROL LED
+ * ========================================================= */
+
+static void lora_phy_test_led(uint8_t state)
+{
+ 8004060:	b480      	push	{r7}
+ 8004062:	b083      	sub	sp, #12
+ 8004064:	af00      	add	r7, sp, #0
+ 8004066:	4603      	mov	r3, r0
+ 8004068:	71fb      	strb	r3, [r7, #7]
+    /* Enable GPIOC clock */
+    RCC_APB2ENR |= RCC_IOPCEN;
+ 800406a:	4b11      	ldr	r3, [pc, #68]	; (80040b0 <lora_phy_test_led+0x50>)
+ 800406c:	681b      	ldr	r3, [r3, #0]
+ 800406e:	4a10      	ldr	r2, [pc, #64]	; (80040b0 <lora_phy_test_led+0x50>)
+ 8004070:	f043 0310 	orr.w	r3, r3, #16
+ 8004074:	6013      	str	r3, [r2, #0]
+
+    /* Configure PC13: Output Push-Pull, 10 MHz */
+    GPIOC_CRH &= ~(0xFUL << 20U);
+ 8004076:	4b0f      	ldr	r3, [pc, #60]	; (80040b4 <lora_phy_test_led+0x54>)
+ 8004078:	681b      	ldr	r3, [r3, #0]
+ 800407a:	4a0e      	ldr	r2, [pc, #56]	; (80040b4 <lora_phy_test_led+0x54>)
+ 800407c:	f423 0370 	bic.w	r3, r3, #15728640	; 0xf00000
+ 8004080:	6013      	str	r3, [r2, #0]
+    GPIOC_CRH |=  (0x1UL << 20U);
+ 8004082:	4b0c      	ldr	r3, [pc, #48]	; (80040b4 <lora_phy_test_led+0x54>)
+ 8004084:	681b      	ldr	r3, [r3, #0]
+ 8004086:	4a0b      	ldr	r2, [pc, #44]	; (80040b4 <lora_phy_test_led+0x54>)
+ 8004088:	f443 1380 	orr.w	r3, r3, #1048576	; 0x100000
+ 800408c:	6013      	str	r3, [r2, #0]
+
+    if (state == LED_ON)
+ 800408e:	79fb      	ldrb	r3, [r7, #7]
+ 8004090:	2b01      	cmp	r3, #1
+ 8004092:	d104      	bne.n	800409e <lora_phy_test_led+0x3e>
+    {
+        /* PC13 LOW -> LED ON */
+        GPIOC_BRR = (1UL << LED_PIN);
+ 8004094:	4b08      	ldr	r3, [pc, #32]	; (80040b8 <lora_phy_test_led+0x58>)
+ 8004096:	f44f 5200 	mov.w	r2, #8192	; 0x2000
+ 800409a:	601a      	str	r2, [r3, #0]
+    else
+    {
+        /* PC13 HIGH -> LED OFF */
+        GPIOC_BSRR = (1UL << LED_PIN);
+    }
+}
+ 800409c:	e003      	b.n	80040a6 <lora_phy_test_led+0x46>
+        GPIOC_BSRR = (1UL << LED_PIN);
+ 800409e:	4b07      	ldr	r3, [pc, #28]	; (80040bc <lora_phy_test_led+0x5c>)
+ 80040a0:	f44f 5200 	mov.w	r2, #8192	; 0x2000
+ 80040a4:	601a      	str	r2, [r3, #0]
+}
+ 80040a6:	bf00      	nop
+ 80040a8:	370c      	adds	r7, #12
+ 80040aa:	46bd      	mov	sp, r7
+ 80040ac:	bc80      	pop	{r7}
+ 80040ae:	4770      	bx	lr
+ 80040b0:	40021018 	.word	0x40021018
+ 80040b4:	40011004 	.word	0x40011004
+ 80040b8:	40011014 	.word	0x40011014
+ 80040bc:	40011010 	.word	0x40011010
+
+080040c0 <lora_phy_test_blink>:
+/* =========================================================
+ * TEST API 2: BLINK LED
+ * ========================================================= */
+
+static void lora_phy_test_blink(uint32_t count)
+{
+ 80040c0:	b580      	push	{r7, lr}
+ 80040c2:	b084      	sub	sp, #16
+ 80040c4:	af00      	add	r7, sp, #0
+ 80040c6:	6078      	str	r0, [r7, #4]
+    volatile uint32_t delay;
+
+    for (uint32_t i = 0U; i < count; i++)
+ 80040c8:	2300      	movs	r3, #0
+ 80040ca:	60fb      	str	r3, [r7, #12]
+ 80040cc:	e01e      	b.n	800410c <lora_phy_test_blink+0x4c>
+    {
+        lora_phy_test_led(LED_ON);
+ 80040ce:	2001      	movs	r0, #1
+ 80040d0:	f7ff ffc6 	bl	8004060 <lora_phy_test_led>
+
+        for (delay = 0U; delay < 1000000UL; delay++)
+ 80040d4:	2300      	movs	r3, #0
+ 80040d6:	60bb      	str	r3, [r7, #8]
+ 80040d8:	e003      	b.n	80040e2 <lora_phy_test_blink+0x22>
+        {
+            __asm volatile ("nop");
+ 80040da:	bf00      	nop
+        for (delay = 0U; delay < 1000000UL; delay++)
+ 80040dc:	68bb      	ldr	r3, [r7, #8]
+ 80040de:	3301      	adds	r3, #1
+ 80040e0:	60bb      	str	r3, [r7, #8]
+ 80040e2:	68bb      	ldr	r3, [r7, #8]
+ 80040e4:	4a0e      	ldr	r2, [pc, #56]	; (8004120 <lora_phy_test_blink+0x60>)
+ 80040e6:	4293      	cmp	r3, r2
+ 80040e8:	d9f7      	bls.n	80040da <lora_phy_test_blink+0x1a>
+        }
+
+        lora_phy_test_led(LED_OFF);
+ 80040ea:	2000      	movs	r0, #0
+ 80040ec:	f7ff ffb8 	bl	8004060 <lora_phy_test_led>
+
+        for (delay = 0U; delay < 1000000UL; delay++)
+ 80040f0:	2300      	movs	r3, #0
+ 80040f2:	60bb      	str	r3, [r7, #8]
+ 80040f4:	e003      	b.n	80040fe <lora_phy_test_blink+0x3e>
+        {
+            __asm volatile ("nop");
+ 80040f6:	bf00      	nop
+        for (delay = 0U; delay < 1000000UL; delay++)
+ 80040f8:	68bb      	ldr	r3, [r7, #8]
+ 80040fa:	3301      	adds	r3, #1
+ 80040fc:	60bb      	str	r3, [r7, #8]
+ 80040fe:	68bb      	ldr	r3, [r7, #8]
+ 8004100:	4a07      	ldr	r2, [pc, #28]	; (8004120 <lora_phy_test_blink+0x60>)
+ 8004102:	4293      	cmp	r3, r2
+ 8004104:	d9f7      	bls.n	80040f6 <lora_phy_test_blink+0x36>
+    for (uint32_t i = 0U; i < count; i++)
+ 8004106:	68fb      	ldr	r3, [r7, #12]
+ 8004108:	3301      	adds	r3, #1
+ 800410a:	60fb      	str	r3, [r7, #12]
+ 800410c:	68fa      	ldr	r2, [r7, #12]
+ 800410e:	687b      	ldr	r3, [r7, #4]
+ 8004110:	429a      	cmp	r2, r3
+ 8004112:	d3dc      	bcc.n	80040ce <lora_phy_test_blink+0xe>
+        }
+    }
+}
+ 8004114:	bf00      	nop
+ 8004116:	bf00      	nop
+ 8004118:	3710      	adds	r7, #16
+ 800411a:	46bd      	mov	sp, r7
+ 800411c:	bd80      	pop	{r7, pc}
+ 800411e:	bf00      	nop
+ 8004120:	000f423f 	.word	0x000f423f
+
+08004124 <lora_phy_test_value>:
+/* =========================================================
+ * TEST API 3: RETURN TEST VALUE
+ * ========================================================= */
+
+static uint32_t lora_phy_test_value(void)
+{
+ 8004124:	b480      	push	{r7}
+ 8004126:	af00      	add	r7, sp, #0
+    return 0x12345678UL;
+ 8004128:	4b02      	ldr	r3, [pc, #8]	; (8004134 <lora_phy_test_value+0x10>)
+}
+ 800412a:	4618      	mov	r0, r3
+ 800412c:	46bd      	mov	sp, r7
+ 800412e:	bc80      	pop	{r7}
+ 8004130:	4770      	bx	lr
+ 8004132:	bf00      	nop
+ 8004134:	12345678 	.word	0x12345678

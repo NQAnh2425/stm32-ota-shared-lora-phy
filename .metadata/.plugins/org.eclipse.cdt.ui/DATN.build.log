@@ -1,0 +1,10 @@
+08:10:38 **** Incremental Build of configuration Debug for project DATN ****
+make -j16 all 
+arm-none-eabi-size   DATN.elf 
+   text	   data	    bss	    dec	    hex	filename
+   3492	     20	   1572	   5084	   13dc	DATN.elf
+Finished building: default.size.stdout
+ 
+
+08:10:38 Build Finished. 0 errors, 0 warnings. (took 187ms)
+

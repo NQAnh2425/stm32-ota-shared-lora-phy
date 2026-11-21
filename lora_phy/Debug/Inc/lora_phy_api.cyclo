@@ -1,0 +1,3 @@
+../Inc/lora_phy_api.c:21:13:lora_phy_test_led	2
+../Inc/lora_phy_api.c:46:13:lora_phy_test_blink	4
+../Inc/lora_phy_api.c:72:17:lora_phy_test_value	1
