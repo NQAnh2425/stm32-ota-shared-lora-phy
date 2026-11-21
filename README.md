@@ -16,7 +16,7 @@ Thư viện được cấp phát cố định **8 KB** tại địa chỉ `0x080
 | `0x08004020` – `0x0800405F` | `0x20` | 64 Bytes | `.phy_api` | Bảng con trỏ hàm giao diện (`lora_phy_api_t`) |
 | `0x08004060` – `0x08005FFF` | `0x60` | ~8 KB | `.text`, `.rodata` | Mã máy thực thi và hằng số của thư viện |
 
-### Ràng buộc kiến trúc (ABI v1.0)
+### Đặc điểm và yêu cầu (phiên bản ABI v1.0)
 * **Không dùng RAM tĩnh (Zero `.data` / `.bss`):** Thư viện không sử dụng biến toàn cục hoặc biến tĩnh có trạng thái. Linker script khóa cứng `SIZEOF(.data) == 0` và `SIZEOF(.bss) == 0`. Mọi trạng thái hoạt động được lưu trong `lora_phy_context_t` (128 bytes) do phía gọi (caller) cấp phát.
 * **Không phụ thuộc HAL / Startup:** Loại bỏ `.isr_vector`, `Reset_Handler` và thư viện STM32 HAL để đảm bảo kích thước nhị phân tối giản và truy cập thanh ghi trực tiếp.
 
