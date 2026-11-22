@@ -1,0 +1,3 @@
+../LoRa_PHY/Src/lora_phy_api.c:21:13:lora_phy_test_led	16	static
+../LoRa_PHY/Src/lora_phy_api.c:46:13:lora_phy_test_blink	24	static,ignoring_inline_asm
+../LoRa_PHY/Src/lora_phy_api.c:72:17:lora_phy_test_value	4	static

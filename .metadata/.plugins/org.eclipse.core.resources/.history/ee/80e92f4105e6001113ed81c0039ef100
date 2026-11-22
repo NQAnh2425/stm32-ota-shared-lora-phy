@@ -1,0 +1,77 @@
+/*
+ * rcc.c
+ * Definitions of lora clock configuration functions
+ *  Created on: Nov 22, 2026
+ *      Author: Admin
+ */
+#include "rcc.h"
+/**
+ * Get system clock source
+ */
+Sysclk_Source lora_phy_rcc_get_sysclk_source(void)
+{
+	if((RCC->CFGR & RCC_CFGR_SWS_Msk) == RCC_CFGR_SWS_HSI)
+	{
+		return HSI_ON;
+	}
+	else if((RCC->CFGR & RCC_CFGR_SWS_Msk) == RCC_CFGR_SWS_HSE)
+	{
+		return HSE_ON;
+	}
+	else if((RCC->CFGR & RCC_CFGR_SWS_Msk) == RCC_CFGR_SWS_PLL)
+	{
+	return PLL_ON;
+	}
+	return SYSCLK_UNKNOWN;
+}
+/**
+ * Initializes the clock configuration:
+ * enable clock source for GPIO, SPI, TIM if needed
+ */
+void lora_phy_rcc_init(void);
+
+/**
+ * Gets system clock frequency
+ */
+uint32_t lora_phy_rcc_get_sysclk_freq(void)
+{
+	switch(lora_phy_rcc_get_sysclk_source())
+	{
+	case( HSI_ON ):
+			return RCC_HSI_FREQ;
+	case( HSE_ON ):
+			return RCC_HSE_FREQ;
+	case( PLL_ON ):
+			// get pll entry clock source
+
+			// get multiplication factor
+
+	case( SYSCLK_UNKNOWN ):
+	default:
+		return 0;
+	}
+}
+
+uint32_t lora_phy_rcc_get_hclk_freq(void)
+{
+	// get AHB prescaler
+	uint16_t AHB_pre = ( RCC->CFGR & (RCC_CFGR_HPRE_Msk) ) >> (RCC_CFGR_HPRE_Pos);
+	uint16_t AHB_pre = 1;
+	switch(AHB_pre)
+	{
+	case(SYS)
+	}
+	return lora_phy_rcc_get_sysclk_freq()/AHB_pre;
+}
+
+
+
+
+
+
+
+
+
+
+
+

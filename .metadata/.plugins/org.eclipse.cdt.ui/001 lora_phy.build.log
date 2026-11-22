@@ -1,0 +1,17 @@
+05:33:58 **** Incremental Build of configuration Debug for project 001 lora_phy ****
+make -j16 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F1 -DSTM32F103C8Tx -DSTM32F103xB -c -I"C:/Users/Admin/Documents/GitHub/DATN/001 lora_phy/Config" -I"C:/Users/Admin/Documents/GitHub/DATN/001 lora_phy/Core" -I"C:/Users/Admin/Documents/GitHub/DATN/001 lora_phy/LoRa_PHY/Peripherals/Inc" -I"C:/Users/Admin/Documents/GitHub/DATN/001 lora_phy/LoRa_PHY/Inc" -I"C:/Users/Admin/Documents/GitHub/DATN/001 lora_phy/CMSIS" -I"C:/Users/Admin/Documents/GitHub/DATN/001 lora_phy/Core/Inc" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc -o "001 lora_phy.elf" @"objects.list"   -mcpu=cortex-m3 -T"C:\Users\Admin\Documents\GitHub\DATN\001 lora_phy\STM32F103C8TX_FLASH.ld" --specs=nosys.specs -Wl,-Map="001 lora_phy.map" -Wl,--gc-sections -static -L"C:\Users\Admin\Documents\GitHub\DATN\001 lora_phy\Core\Inc" -L"C:\Users\Admin\Documents\GitHub\DATN\001 lora_phy\Config" --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: 001 lora_phy.elf
+ 
+arm-none-eabi-size   001\ lora_phy.elf 
+arm-none-eabi-objdump -h -S  001\ lora_phy.elf  > "001 lora_phy.list"
+   text	   data	    bss	    dec	    hex	filename
+   2736	     16	   1584	   4336	   10f0	001 lora_phy.elf
+Finished building: default.size.stdout
+ 
+Finished building: 001 lora_phy.list
+ 
+
+05:33:59 Build Finished. 0 errors, 0 warnings. (took 446ms)
+

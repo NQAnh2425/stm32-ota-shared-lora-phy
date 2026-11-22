@@ -1,0 +1,22 @@
+/*
+ * RCC.h
+ * This file declare function prototypes for clock source checking, peripherals clock configurations:
+ * GPIO clock
+ * SPI1 clock
+ * TIM clock
+ *  Created on: Nov 22, 2026
+ *  Author: NQA
+ */
+
+#ifndef PERIPHERALS_INC_RCC_H_
+#define PERIPHERALS_INC_RCC_H_
+
+#include "mcu.h"
+
+void lora_phy_rcc_get_sysclk_source(void);
+
+void lora_phy_rcc_init(void);
+
+
+
+#endif /* PERIPHERALS_INC_RCC_H_ */

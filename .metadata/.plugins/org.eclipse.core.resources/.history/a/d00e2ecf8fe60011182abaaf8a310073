@@ -1,0 +1,39 @@
+/*
+ * spi.c
+ *
+ *  Created on: Nov 22, 2026
+ *      Author: Admin
+ */
+
+#include "spi.h"
+
+
+void spi_init_master(void);
+
+void spi_master_transmit_receive(void);
+
+/**
+ * Pin configure
+ */
+static spi_pin_config(void)
+{
+	gpio_pin_config(SCK_port, SCK_pin, GPIO_MODE_ALTFUNC_OUTPUT_PP, GPIO_AF_NONE,\
+			GPIO_OTYPE_PP,GPIO_SPEED_MEDIUM, GPIO_PULL_NONE);
+	gpio_pin_config(MOSI_port, MOSI_pin, GPIO_MODE_ALTFUNC_OUTPUT_PP, GPIO_AF_NONE,\
+			GPIO_OTYPE_PP,GPIO_SPEED_MEDIUM, GPIO_PULL_NONE);
+	gpio_pin_config(MISO_port, MISO_pin, GPIO_MODE_ALTFUNC_OUTPUT_OD, GPIO_AF_NONE,\
+			GPIO_OTYPE_OD,GPIO_SPEED_MEDIUM, GPIO_PULL_NONE);
+	gpio_pin_config(CS_port, CS_pin, GPIO_MODE_ALTFUNC_OUTPUT_PP, GPIO_AF_NONE,\
+			GPIO_OTYPE_PP,GPIO_SPEED_MEDIUM, GPIO_PULL_NONE);
+}
+
+// todo: configure baudrate
+
+// todo: select mode
+static spi_init_master(void)
+{
+
+}
+
+// todo: select format 8/16 bits
+

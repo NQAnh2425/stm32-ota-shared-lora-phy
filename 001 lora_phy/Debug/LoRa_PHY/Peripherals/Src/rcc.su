@@ -1,0 +1,6 @@
+../LoRa_PHY/Peripherals/Src/rcc.c:11:15:lora_phy_rcc_get_sysclk_source	4	static
+../LoRa_PHY/Peripherals/Src/rcc.c:37:6:lora_phy_rcc_init	16	static
+../LoRa_PHY/Peripherals/Src/rcc.c:53:10:lora_phy_rcc_get_sysclk_freq	24	static
+../LoRa_PHY/Peripherals/Src/rcc.c:95:10:lora_phy_rcc_get_hclk_freq	16	static
+../LoRa_PHY/Peripherals/Src/rcc.c:126:10:lora_phy_rcc_get_pclk1_freq	16	static
+../LoRa_PHY/Peripherals/Src/rcc.c:149:10:lora_phy_rcc_get_pclk2_freq	16	static

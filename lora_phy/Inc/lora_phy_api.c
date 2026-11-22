@@ -80,7 +80,8 @@ static uint32_t lora_phy_test_value(void)
 
 #ifdef LORA_PHY_TEST_API
 
-__attribute__((section(".phy_api"), used, aligned(4)))
+__attribute__((section(".phy_api"), used, aligned(4))) // pin API table to section name .phy_api in flash
+
 const lora_phy_api_t lora_phy_test_api =
 {
     .table_size         = sizeof(lora_phy_api_t),

@@ -1,23 +1,10 @@
-08:10:38 **** Incremental Build of configuration Debug for project lora_phy ****
+12:45:18 **** Incremental Build of configuration Debug for project lora_phy ****
 make -j16 all 
-arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103xB -c -I../Core/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I"C:/Users/Admin/Documents/GitHub/DATN/lora_phy/Inc" -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/main.o"
-arm-none-eabi-gcc -o "lora_phy.elf" @"objects.list"   -mcpu=cortex-m3 -T"C:\Users\Admin\Documents\GitHub\DATN\lora_phy\STM32F103C8TX_FLASH.ld" --specs=nosys.specs -Wl,-Map="lora_phy.map" -Wl,--gc-sections -static --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
-Finished building target: lora_phy.elf
- 
 arm-none-eabi-size   lora_phy.elf 
-arm-none-eabi-objdump -h -S  lora_phy.elf  > "lora_phy.list"
-arm-none-eabi-objcopy  -O ihex  lora_phy.elf  "lora_phy.hex"
-arm-none-eabi-objcopy  -O binary  lora_phy.elf  "lora_phy.bin"
    text	   data	    bss	    dec	    hex	filename
     280	      0	     32	    312	    138	lora_phy.elf
 Finished building: default.size.stdout
  
-Finished building: lora_phy.bin
-Finished building: lora_phy.list
-Finished building: lora_phy.hex
- 
- 
- 
 
-08:10:39 Build Finished. 0 errors, 0 warnings. (took 452ms)
+12:45:18 Build Finished. 0 errors, 0 warnings. (took 254ms)
 

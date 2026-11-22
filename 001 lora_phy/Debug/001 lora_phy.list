@@ -1,0 +1,1743 @@
+
+001 lora_phy.elf:     file format elf32-littlearm
+
+Sections:
+Idx Name          Size      VMA       LMA       File off  Algn
+  0 .isr_vector   00000130  08000000  08000000  00010000  2**0
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  1 .text         00000980  08000130  08000130  00010130  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  2 .rodata       00000000  08000ab0  08000ab0  00020008  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  3 .ARM.extab    00000000  08000ab0  08000ab0  00020008  2**0
+                  CONTENTS
+  4 .ARM          00000000  08000ab0  08000ab0  00020008  2**0
+                  CONTENTS
+  5 .preinit_array 00000000  08000ab0  08000ab0  00020008  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  6 .init_array   00000004  08000ab0  08000ab0  00010ab0  2**2
+                  CONTENTS, ALLOC, LOAD, DATA
+  7 .fini_array   00000004  08000ab4  08000ab4  00010ab4  2**2
+                  CONTENTS, ALLOC, LOAD, DATA
+  8 .data         00000008  20000000  08000ab8  00020000  2**2
+                  CONTENTS, ALLOC, LOAD, DATA
+  9 .bss          0000002c  20000008  08000ac0  00020008  2**2
+                  ALLOC
+ 10 ._user_heap_stack 00000604  20000034  08000ac0  00020034  2**0
+                  ALLOC
+ 11 .ARM.attributes 00000029  00000000  00000000  00020008  2**0
+                  CONTENTS, READONLY
+ 12 .comment      00000043  00000000  00000000  00020031  2**0
+                  CONTENTS, READONLY
+ 13 .debug_info   00001226  00000000  00000000  00020074  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 14 .debug_abbrev 000005f1  00000000  00000000  0002129a  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 15 .debug_aranges 00000130  00000000  00000000  00021890  2**3
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 16 .debug_rnglists 000000d4  00000000  00000000  000219c0  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 17 .debug_macro  0001064a  00000000  00000000  00021a94  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 18 .debug_line   00001de3  00000000  00000000  000320de  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 19 .debug_str    00055fc8  00000000  00000000  00033ec1  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 20 .debug_frame  00000374  00000000  00000000  00089e8c  2**2
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 21 .debug_line_str 0000005b  00000000  00000000  0008a200  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+
+Disassembly of section .text:
+
+08000130 <__do_global_dtors_aux>:
+ 8000130:	b510      	push	{r4, lr}
+ 8000132:	4c05      	ldr	r4, [pc, #20]	; (8000148 <__do_global_dtors_aux+0x18>)
+ 8000134:	7823      	ldrb	r3, [r4, #0]
+ 8000136:	b933      	cbnz	r3, 8000146 <__do_global_dtors_aux+0x16>
+ 8000138:	4b04      	ldr	r3, [pc, #16]	; (800014c <__do_global_dtors_aux+0x1c>)
+ 800013a:	b113      	cbz	r3, 8000142 <__do_global_dtors_aux+0x12>
+ 800013c:	4804      	ldr	r0, [pc, #16]	; (8000150 <__do_global_dtors_aux+0x20>)
+ 800013e:	f3af 8000 	nop.w
+ 8000142:	2301      	movs	r3, #1
+ 8000144:	7023      	strb	r3, [r4, #0]
+ 8000146:	bd10      	pop	{r4, pc}
+ 8000148:	20000008 	.word	0x20000008
+ 800014c:	00000000 	.word	0x00000000
+ 8000150:	08000a98 	.word	0x08000a98
+
+08000154 <frame_dummy>:
+ 8000154:	b508      	push	{r3, lr}
+ 8000156:	4b03      	ldr	r3, [pc, #12]	; (8000164 <frame_dummy+0x10>)
+ 8000158:	b11b      	cbz	r3, 8000162 <frame_dummy+0xe>
+ 800015a:	4903      	ldr	r1, [pc, #12]	; (8000168 <frame_dummy+0x14>)
+ 800015c:	4803      	ldr	r0, [pc, #12]	; (800016c <frame_dummy+0x18>)
+ 800015e:	f3af 8000 	nop.w
+ 8000162:	bd08      	pop	{r3, pc}
+ 8000164:	00000000 	.word	0x00000000
+ 8000168:	2000000c 	.word	0x2000000c
+ 800016c:	08000a98 	.word	0x08000a98
+
+08000170 <main>:
+Sysclk_Source clk_src;
+
+uint8_t data_tx[5] = {0xAA, 0xAA, 0x55, 0x55, 0xAA};
+uint8_t data_rx[5] = {0};
+int main(void)
+{
+ 8000170:	b580      	push	{r7, lr}
+ 8000172:	b084      	sub	sp, #16
+ 8000174:	af04      	add	r7, sp, #16
+
+	clk_src = lora_phy_rcc_get_sysclk_source();
+ 8000176:	f000 fa23 	bl	80005c0 <lora_phy_rcc_get_sysclk_source>
+ 800017a:	4603      	mov	r3, r0
+ 800017c:	461a      	mov	r2, r3
+ 800017e:	4b15      	ldr	r3, [pc, #84]	; (80001d4 <main+0x64>)
+ 8000180:	701a      	strb	r2, [r3, #0]
+	clk = lora_phy_rcc_get_sysclk_freq();
+ 8000182:	f000 fa3f 	bl	8000604 <lora_phy_rcc_get_sysclk_freq>
+ 8000186:	4603      	mov	r3, r0
+ 8000188:	4a13      	ldr	r2, [pc, #76]	; (80001d8 <main+0x68>)
+ 800018a:	6013      	str	r3, [r2, #0]
+	clk = lora_phy_rcc_get_hclk_freq();
+ 800018c:	f000 fa82 	bl	8000694 <lora_phy_rcc_get_hclk_freq>
+ 8000190:	4603      	mov	r3, r0
+ 8000192:	4a11      	ldr	r2, [pc, #68]	; (80001d8 <main+0x68>)
+ 8000194:	6013      	str	r3, [r2, #0]
+	spi_init_master();
+ 8000196:	f000 fb8f 	bl	80008b8 <spi_init_master>
+	gpio_pin_config(GPIOC, GPIO_PIN_13, GPIO_MODE_OUTPUT_PP, GPIO_AF_REMAP_NONE, GPIO_OTYPE_PP, GPIO_SPEED_LOW, GPIO_PULL_NONE);
+ 800019a:	2300      	movs	r3, #0
+ 800019c:	9302      	str	r3, [sp, #8]
+ 800019e:	2302      	movs	r3, #2
+ 80001a0:	9301      	str	r3, [sp, #4]
+ 80001a2:	2300      	movs	r3, #0
+ 80001a4:	9300      	str	r3, [sp, #0]
+ 80001a6:	2300      	movs	r3, #0
+ 80001a8:	2204      	movs	r2, #4
+ 80001aa:	210d      	movs	r1, #13
+ 80001ac:	480b      	ldr	r0, [pc, #44]	; (80001dc <main+0x6c>)
+ 80001ae:	f000 f999 	bl	80004e4 <gpio_pin_config>
+
+	while(1)
+	{
+		gpio_write_pin(CS_port, CS_pin, 0);
+ 80001b2:	2200      	movs	r2, #0
+ 80001b4:	2104      	movs	r1, #4
+ 80001b6:	480a      	ldr	r0, [pc, #40]	; (80001e0 <main+0x70>)
+ 80001b8:	f000 f9de 	bl	8000578 <gpio_write_pin>
+		spi_master_transmit_receive(data_tx, data_rx, sizeof(data_tx));
+ 80001bc:	2205      	movs	r2, #5
+ 80001be:	4909      	ldr	r1, [pc, #36]	; (80001e4 <main+0x74>)
+ 80001c0:	4809      	ldr	r0, [pc, #36]	; (80001e8 <main+0x78>)
+ 80001c2:	f000 fbe3 	bl	800098c <spi_master_transmit_receive>
+		gpio_write_pin(CS_port, CS_pin, 1);
+ 80001c6:	2201      	movs	r2, #1
+ 80001c8:	2104      	movs	r1, #4
+ 80001ca:	4805      	ldr	r0, [pc, #20]	; (80001e0 <main+0x70>)
+ 80001cc:	f000 f9d4 	bl	8000578 <gpio_write_pin>
+		gpio_write_pin(CS_port, CS_pin, 0);
+ 80001d0:	e7ef      	b.n	80001b2 <main+0x42>
+ 80001d2:	bf00      	nop
+ 80001d4:	20000028 	.word	0x20000028
+ 80001d8:	20000024 	.word	0x20000024
+ 80001dc:	40011000 	.word	0x40011000
+ 80001e0:	40010800 	.word	0x40010800
+ 80001e4:	2000002c 	.word	0x2000002c
+ 80001e8:	20000000 	.word	0x20000000
+
+080001ec <gpio_port_clock_enable>:
+ * function : gpio_port_clock_enable
+ * @input   : port - Con trỏ tới thanh ghi của Port GPIO cần cấp xung nhịp (GPIOA..GPIOE).
+ * @output  : None
+ */
+static void gpio_port_clock_enable(GPIO_TypeDef *port)
+{
+ 80001ec:	b480      	push	{r7}
+ 80001ee:	b083      	sub	sp, #12
+ 80001f0:	af00      	add	r7, sp, #0
+ 80001f2:	6078      	str	r0, [r7, #4]
+    /* Bước 1: Kiểm tra địa chỉ Port và bật bit cấp clock tương ứng trên bus APB2 */
+    if (port == GPIOA)      { RCC->APB2ENR |= RCC_APB2ENR_IOPAEN; }
+ 80001f4:	687b      	ldr	r3, [r7, #4]
+ 80001f6:	4a1d      	ldr	r2, [pc, #116]	; (800026c <gpio_port_clock_enable+0x80>)
+ 80001f8:	4293      	cmp	r3, r2
+ 80001fa:	d106      	bne.n	800020a <gpio_port_clock_enable+0x1e>
+ 80001fc:	4b1c      	ldr	r3, [pc, #112]	; (8000270 <gpio_port_clock_enable+0x84>)
+ 80001fe:	699b      	ldr	r3, [r3, #24]
+ 8000200:	4a1b      	ldr	r2, [pc, #108]	; (8000270 <gpio_port_clock_enable+0x84>)
+ 8000202:	f043 0304 	orr.w	r3, r3, #4
+ 8000206:	6193      	str	r3, [r2, #24]
+    else if (port == GPIOB) { RCC->APB2ENR |= RCC_APB2ENR_IOPBEN; }
+    else if (port == GPIOC) { RCC->APB2ENR |= RCC_APB2ENR_IOPCEN; }
+    else if (port == GPIOD) { RCC->APB2ENR |= RCC_APB2ENR_IOPDEN; }
+    else if (port == GPIOE) { RCC->APB2ENR |= RCC_APB2ENR_IOPEEN; }
+}
+ 8000208:	e02a      	b.n	8000260 <gpio_port_clock_enable+0x74>
+    else if (port == GPIOB) { RCC->APB2ENR |= RCC_APB2ENR_IOPBEN; }
+ 800020a:	687b      	ldr	r3, [r7, #4]
+ 800020c:	4a19      	ldr	r2, [pc, #100]	; (8000274 <gpio_port_clock_enable+0x88>)
+ 800020e:	4293      	cmp	r3, r2
+ 8000210:	d106      	bne.n	8000220 <gpio_port_clock_enable+0x34>
+ 8000212:	4b17      	ldr	r3, [pc, #92]	; (8000270 <gpio_port_clock_enable+0x84>)
+ 8000214:	699b      	ldr	r3, [r3, #24]
+ 8000216:	4a16      	ldr	r2, [pc, #88]	; (8000270 <gpio_port_clock_enable+0x84>)
+ 8000218:	f043 0308 	orr.w	r3, r3, #8
+ 800021c:	6193      	str	r3, [r2, #24]
+}
+ 800021e:	e01f      	b.n	8000260 <gpio_port_clock_enable+0x74>
+    else if (port == GPIOC) { RCC->APB2ENR |= RCC_APB2ENR_IOPCEN; }
+ 8000220:	687b      	ldr	r3, [r7, #4]
+ 8000222:	4a15      	ldr	r2, [pc, #84]	; (8000278 <gpio_port_clock_enable+0x8c>)
+ 8000224:	4293      	cmp	r3, r2
+ 8000226:	d106      	bne.n	8000236 <gpio_port_clock_enable+0x4a>
+ 8000228:	4b11      	ldr	r3, [pc, #68]	; (8000270 <gpio_port_clock_enable+0x84>)
+ 800022a:	699b      	ldr	r3, [r3, #24]
+ 800022c:	4a10      	ldr	r2, [pc, #64]	; (8000270 <gpio_port_clock_enable+0x84>)
+ 800022e:	f043 0310 	orr.w	r3, r3, #16
+ 8000232:	6193      	str	r3, [r2, #24]
+}
+ 8000234:	e014      	b.n	8000260 <gpio_port_clock_enable+0x74>
+    else if (port == GPIOD) { RCC->APB2ENR |= RCC_APB2ENR_IOPDEN; }
+ 8000236:	687b      	ldr	r3, [r7, #4]
+ 8000238:	4a10      	ldr	r2, [pc, #64]	; (800027c <gpio_port_clock_enable+0x90>)
+ 800023a:	4293      	cmp	r3, r2
+ 800023c:	d106      	bne.n	800024c <gpio_port_clock_enable+0x60>
+ 800023e:	4b0c      	ldr	r3, [pc, #48]	; (8000270 <gpio_port_clock_enable+0x84>)
+ 8000240:	699b      	ldr	r3, [r3, #24]
+ 8000242:	4a0b      	ldr	r2, [pc, #44]	; (8000270 <gpio_port_clock_enable+0x84>)
+ 8000244:	f043 0320 	orr.w	r3, r3, #32
+ 8000248:	6193      	str	r3, [r2, #24]
+}
+ 800024a:	e009      	b.n	8000260 <gpio_port_clock_enable+0x74>
+    else if (port == GPIOE) { RCC->APB2ENR |= RCC_APB2ENR_IOPEEN; }
+ 800024c:	687b      	ldr	r3, [r7, #4]
+ 800024e:	4a0c      	ldr	r2, [pc, #48]	; (8000280 <gpio_port_clock_enable+0x94>)
+ 8000250:	4293      	cmp	r3, r2
+ 8000252:	d105      	bne.n	8000260 <gpio_port_clock_enable+0x74>
+ 8000254:	4b06      	ldr	r3, [pc, #24]	; (8000270 <gpio_port_clock_enable+0x84>)
+ 8000256:	699b      	ldr	r3, [r3, #24]
+ 8000258:	4a05      	ldr	r2, [pc, #20]	; (8000270 <gpio_port_clock_enable+0x84>)
+ 800025a:	f043 0340 	orr.w	r3, r3, #64	; 0x40
+ 800025e:	6193      	str	r3, [r2, #24]
+}
+ 8000260:	bf00      	nop
+ 8000262:	370c      	adds	r7, #12
+ 8000264:	46bd      	mov	sp, r7
+ 8000266:	bc80      	pop	{r7}
+ 8000268:	4770      	bx	lr
+ 800026a:	bf00      	nop
+ 800026c:	40010800 	.word	0x40010800
+ 8000270:	40021000 	.word	0x40021000
+ 8000274:	40010c00 	.word	0x40010c00
+ 8000278:	40011000 	.word	0x40011000
+ 800027c:	40011400 	.word	0x40011400
+ 8000280:	40011800 	.word	0x40011800
+
+08000284 <gpio_set_pin_mode>:
+ *            pin  - Số thứ tự chân trên Port (GPIO_PIN_0 đến GPIO_PIN_15).
+ *            mode - Chế độ hoạt động của chân (thuộc enum gpio_mode_e).
+ * @output  : None
+ */
+static void gpio_set_pin_mode(GPIO_TypeDef *port, gpio_num_e pin, gpio_mode_e mode)
+{
+ 8000284:	b480      	push	{r7}
+ 8000286:	b087      	sub	sp, #28
+ 8000288:	af00      	add	r7, sp, #0
+ 800028a:	6078      	str	r0, [r7, #4]
+ 800028c:	460b      	mov	r3, r1
+ 800028e:	70fb      	strb	r3, [r7, #3]
+ 8000290:	4613      	mov	r3, r2
+ 8000292:	70bb      	strb	r3, [r7, #2]
+    volatile uint32_t *ptr;
+    uint32_t shift;
+    uint32_t config;
+
+    /* Bước 1: Kiểm tra tính hợp lệ của chỉ số chân */
+    if (pin > GPIO_PIN_15)
+ 8000294:	78fb      	ldrb	r3, [r7, #3]
+ 8000296:	2b0f      	cmp	r3, #15
+ 8000298:	d84b      	bhi.n	8000332 <gpio_set_pin_mode+0xae>
+    {
+        return;
+    }
+
+    /* Bước 2: Xác định thanh ghi CRL (Pin 0..7) hoặc CRH (Pin 8..15) và vị trí dịch bit */
+    if (pin < GPIO_PIN_8)
+ 800029a:	78fb      	ldrb	r3, [r7, #3]
+ 800029c:	2b07      	cmp	r3, #7
+ 800029e:	d805      	bhi.n	80002ac <gpio_set_pin_mode+0x28>
+    {
+        ptr = &(port->CRL);
+ 80002a0:	687b      	ldr	r3, [r7, #4]
+ 80002a2:	617b      	str	r3, [r7, #20]
+        shift = (uint32_t)pin * 4U;
+ 80002a4:	78fb      	ldrb	r3, [r7, #3]
+ 80002a6:	009b      	lsls	r3, r3, #2
+ 80002a8:	613b      	str	r3, [r7, #16]
+ 80002aa:	e006      	b.n	80002ba <gpio_set_pin_mode+0x36>
+    }
+    else
+    {
+        ptr = &(port->CRH);
+ 80002ac:	687b      	ldr	r3, [r7, #4]
+ 80002ae:	3304      	adds	r3, #4
+ 80002b0:	617b      	str	r3, [r7, #20]
+        shift = ((uint32_t)pin - 8U) * 4U;
+ 80002b2:	78fb      	ldrb	r3, [r7, #3]
+ 80002b4:	3b08      	subs	r3, #8
+ 80002b6:	009b      	lsls	r3, r3, #2
+ 80002b8:	613b      	str	r3, [r7, #16]
+    }
+
+    /* Bước 3: Ánh xạ chế độ hoạt động sang mã cấu hình 4 bit tương ứng */
+    switch (mode)
+ 80002ba:	78bb      	ldrb	r3, [r7, #2]
+ 80002bc:	2b07      	cmp	r3, #7
+ 80002be:	d83a      	bhi.n	8000336 <gpio_set_pin_mode+0xb2>
+ 80002c0:	a201      	add	r2, pc, #4	; (adr r2, 80002c8 <gpio_set_pin_mode+0x44>)
+ 80002c2:	f852 f023 	ldr.w	pc, [r2, r3, lsl #2]
+ 80002c6:	bf00      	nop
+ 80002c8:	080002ef 	.word	0x080002ef
+ 80002cc:	080002e9 	.word	0x080002e9
+ 80002d0:	080002ef 	.word	0x080002ef
+ 80002d4:	080002f5 	.word	0x080002f5
+ 80002d8:	080002fb 	.word	0x080002fb
+ 80002dc:	08000301 	.word	0x08000301
+ 80002e0:	08000307 	.word	0x08000307
+ 80002e4:	0800030d 	.word	0x0800030d
+    {
+        case GPIO_MODE_INPUT_ANALOG:
+            config = GPIO_CF_INPUT_ANALOG;
+ 80002e8:	2300      	movs	r3, #0
+ 80002ea:	60fb      	str	r3, [r7, #12]
+            break;
+ 80002ec:	e011      	b.n	8000312 <gpio_set_pin_mode+0x8e>
+
+        case GPIO_MODE_INPUT:
+        case GPIO_MODE_INPUT_FLOATING:
+            config = GPIO_CF_INPUT_FLOATING;
+ 80002ee:	2304      	movs	r3, #4
+ 80002f0:	60fb      	str	r3, [r7, #12]
+            break;
+ 80002f2:	e00e      	b.n	8000312 <gpio_set_pin_mode+0x8e>
+
+        case GPIO_MODE_INPUT_PU_PD:
+            config = GPIO_CF_INPUT_PU_PD;
+ 80002f4:	2308      	movs	r3, #8
+ 80002f6:	60fb      	str	r3, [r7, #12]
+            break;
+ 80002f8:	e00b      	b.n	8000312 <gpio_set_pin_mode+0x8e>
+
+        case GPIO_MODE_OUTPUT_PP:
+            config = GPIO_CF_OUTPUT_PP;
+ 80002fa:	2301      	movs	r3, #1
+ 80002fc:	60fb      	str	r3, [r7, #12]
+            break;
+ 80002fe:	e008      	b.n	8000312 <gpio_set_pin_mode+0x8e>
+
+        case GPIO_MODE_OUTPUT_OD:
+            config = GPIO_CF_OUTPUT_OD;
+ 8000300:	2305      	movs	r3, #5
+ 8000302:	60fb      	str	r3, [r7, #12]
+            break;
+ 8000304:	e005      	b.n	8000312 <gpio_set_pin_mode+0x8e>
+
+        case GPIO_MODE_ALTFUNC_OUTPUT_PP:
+            config = GPIO_CF_AF_OUTPUT_PP;
+ 8000306:	2309      	movs	r3, #9
+ 8000308:	60fb      	str	r3, [r7, #12]
+            break;
+ 800030a:	e002      	b.n	8000312 <gpio_set_pin_mode+0x8e>
+
+        case GPIO_MODE_ALTFUNC_OUTPUT_OD:
+            config = GPIO_CF_AF_OUTPUT_OD;
+ 800030c:	230d      	movs	r3, #13
+ 800030e:	60fb      	str	r3, [r7, #12]
+            break;
+ 8000310:	bf00      	nop
+        default:
+            return;
+    }
+
+    /* Bước 4: Xóa 4 bit cấu hình cũ và nạp giá trị mới trong một lần ghi duy nhất */
+    *ptr = (*ptr & ~(0xFU << shift)) | (config << shift);
+ 8000312:	697b      	ldr	r3, [r7, #20]
+ 8000314:	681a      	ldr	r2, [r3, #0]
+ 8000316:	210f      	movs	r1, #15
+ 8000318:	693b      	ldr	r3, [r7, #16]
+ 800031a:	fa01 f303 	lsl.w	r3, r1, r3
+ 800031e:	43db      	mvns	r3, r3
+ 8000320:	401a      	ands	r2, r3
+ 8000322:	68f9      	ldr	r1, [r7, #12]
+ 8000324:	693b      	ldr	r3, [r7, #16]
+ 8000326:	fa01 f303 	lsl.w	r3, r1, r3
+ 800032a:	431a      	orrs	r2, r3
+ 800032c:	697b      	ldr	r3, [r7, #20]
+ 800032e:	601a      	str	r2, [r3, #0]
+ 8000330:	e002      	b.n	8000338 <gpio_set_pin_mode+0xb4>
+        return;
+ 8000332:	bf00      	nop
+ 8000334:	e000      	b.n	8000338 <gpio_set_pin_mode+0xb4>
+            return;
+ 8000336:	bf00      	nop
+}
+ 8000338:	371c      	adds	r7, #28
+ 800033a:	46bd      	mov	sp, r7
+ 800033c:	bc80      	pop	{r7}
+ 800033e:	4770      	bx	lr
+
+08000340 <gpio_set_pin_speed>:
+ *            mode  - Chế độ hoạt động hiện tại của chân (để loại trừ các mode Input).
+ *            speed - Tốc độ chuyển mạch đầu ra (2MHz, 10MHz, 50MHz).
+ * @output  : None
+ */
+static void gpio_set_pin_speed(GPIO_TypeDef *port, gpio_num_e pin, gpio_mode_e mode, gpio_speed_e speed)
+{
+ 8000340:	b480      	push	{r7}
+ 8000342:	b087      	sub	sp, #28
+ 8000344:	af00      	add	r7, sp, #0
+ 8000346:	6078      	str	r0, [r7, #4]
+ 8000348:	4608      	mov	r0, r1
+ 800034a:	4611      	mov	r1, r2
+ 800034c:	461a      	mov	r2, r3
+ 800034e:	4603      	mov	r3, r0
+ 8000350:	70fb      	strb	r3, [r7, #3]
+ 8000352:	460b      	mov	r3, r1
+ 8000354:	70bb      	strb	r3, [r7, #2]
+ 8000356:	4613      	mov	r3, r2
+ 8000358:	707b      	strb	r3, [r7, #1]
+    volatile uint32_t *ptr;
+    uint32_t shift;
+    uint32_t spd_bits;
+
+    /* Bước 1: Bỏ qua nếu chân đang ở chế độ Input (bắt buộc giữ MODE[1:0] = 00) */
+    if (mode <= GPIO_MODE_INPUT_PU_PD)
+ 800035a:	78bb      	ldrb	r3, [r7, #2]
+ 800035c:	2b03      	cmp	r3, #3
+ 800035e:	d928      	bls.n	80003b2 <gpio_set_pin_speed+0x72>
+    {
+        return;
+    }
+
+    /* Bước 2: Chuẩn hóa tốc độ (nếu truyền 0 ở chế độ Output thì ép về mức thấp nhất 2MHz) */
+    spd_bits = (speed == GPIO_SPEED_NONE_INPUT) ? (uint32_t)GPIO_SPEED_LOW : ((uint32_t)speed & 0x3U);
+ 8000360:	787b      	ldrb	r3, [r7, #1]
+ 8000362:	2b00      	cmp	r3, #0
+ 8000364:	d003      	beq.n	800036e <gpio_set_pin_speed+0x2e>
+ 8000366:	787b      	ldrb	r3, [r7, #1]
+ 8000368:	f003 0303 	and.w	r3, r3, #3
+ 800036c:	e000      	b.n	8000370 <gpio_set_pin_speed+0x30>
+ 800036e:	2302      	movs	r3, #2
+ 8000370:	60fb      	str	r3, [r7, #12]
+
+    /* Bước 3: Xác định thanh ghi CRL hoặc CRH và vị trí dịch bit */
+    if (pin < GPIO_PIN_8)
+ 8000372:	78fb      	ldrb	r3, [r7, #3]
+ 8000374:	2b07      	cmp	r3, #7
+ 8000376:	d805      	bhi.n	8000384 <gpio_set_pin_speed+0x44>
+    {
+        ptr = &(port->CRL);
+ 8000378:	687b      	ldr	r3, [r7, #4]
+ 800037a:	617b      	str	r3, [r7, #20]
+        shift = (uint32_t)pin * 4U;
+ 800037c:	78fb      	ldrb	r3, [r7, #3]
+ 800037e:	009b      	lsls	r3, r3, #2
+ 8000380:	613b      	str	r3, [r7, #16]
+ 8000382:	e006      	b.n	8000392 <gpio_set_pin_speed+0x52>
+    }
+    else
+    {
+        ptr = &(port->CRH);
+ 8000384:	687b      	ldr	r3, [r7, #4]
+ 8000386:	3304      	adds	r3, #4
+ 8000388:	617b      	str	r3, [r7, #20]
+        shift = ((uint32_t)pin - 8U) * 4U;
+ 800038a:	78fb      	ldrb	r3, [r7, #3]
+ 800038c:	3b08      	subs	r3, #8
+ 800038e:	009b      	lsls	r3, r3, #2
+ 8000390:	613b      	str	r3, [r7, #16]
+    }
+
+    /* Bước 4: Chỉ ghi đè 2 bit thấp MODE[1:0], giữ nguyên 2 bit cao CNF[1:0] */
+    *ptr = (*ptr & ~(0x3U << shift)) | (spd_bits << shift);
+ 8000392:	697b      	ldr	r3, [r7, #20]
+ 8000394:	681a      	ldr	r2, [r3, #0]
+ 8000396:	2103      	movs	r1, #3
+ 8000398:	693b      	ldr	r3, [r7, #16]
+ 800039a:	fa01 f303 	lsl.w	r3, r1, r3
+ 800039e:	43db      	mvns	r3, r3
+ 80003a0:	401a      	ands	r2, r3
+ 80003a2:	68f9      	ldr	r1, [r7, #12]
+ 80003a4:	693b      	ldr	r3, [r7, #16]
+ 80003a6:	fa01 f303 	lsl.w	r3, r1, r3
+ 80003aa:	431a      	orrs	r2, r3
+ 80003ac:	697b      	ldr	r3, [r7, #20]
+ 80003ae:	601a      	str	r2, [r3, #0]
+ 80003b0:	e000      	b.n	80003b4 <gpio_set_pin_speed+0x74>
+        return;
+ 80003b2:	bf00      	nop
+}
+ 80003b4:	371c      	adds	r7, #28
+ 80003b6:	46bd      	mov	sp, r7
+ 80003b8:	bc80      	pop	{r7}
+ 80003ba:	4770      	bx	lr
+
+080003bc <gpio_set_pin_pull>:
+ *            mode - Chế độ hoạt động hiện tại của chân.
+ *            pull - Kiểu điện trở kéo (GPIO_PULL_NONE, GPIO_PULL_UP, GPIO_PULL_DOWN).
+ * @output  : None
+ */
+static void gpio_set_pin_pull(GPIO_TypeDef *port, gpio_num_e pin, gpio_mode_e mode, gpio_pull_e pull)
+{
+ 80003bc:	b480      	push	{r7}
+ 80003be:	b083      	sub	sp, #12
+ 80003c0:	af00      	add	r7, sp, #0
+ 80003c2:	6078      	str	r0, [r7, #4]
+ 80003c4:	4608      	mov	r0, r1
+ 80003c6:	4611      	mov	r1, r2
+ 80003c8:	461a      	mov	r2, r3
+ 80003ca:	4603      	mov	r3, r0
+ 80003cc:	70fb      	strb	r3, [r7, #3]
+ 80003ce:	460b      	mov	r3, r1
+ 80003d0:	70bb      	strb	r3, [r7, #2]
+ 80003d2:	4613      	mov	r3, r2
+ 80003d4:	707b      	strb	r3, [r7, #1]
+    /* Bước 1: Chỉ thiết lập điện trở kéo khi chân ở chế độ Input Pull-up/Pull-down */
+    if (mode != GPIO_MODE_INPUT_PU_PD)
+ 80003d6:	78bb      	ldrb	r3, [r7, #2]
+ 80003d8:	2b03      	cmp	r3, #3
+ 80003da:	d112      	bne.n	8000402 <gpio_set_pin_pull+0x46>
+    {
+        return;
+    }
+
+    /* Bước 2: Dùng thanh ghi BSRR để set/reset bit ODR tương ứng một cách nguyên tử */
+    if (pull == GPIO_PULL_UP)
+ 80003dc:	787b      	ldrb	r3, [r7, #1]
+ 80003de:	2b01      	cmp	r3, #1
+ 80003e0:	d105      	bne.n	80003ee <gpio_set_pin_pull+0x32>
+    {
+        port->BSRR = (1U << (uint32_t)pin);             /* ODR = 1 -> Kích hoạt Pull-up */
+ 80003e2:	78fb      	ldrb	r3, [r7, #3]
+ 80003e4:	2201      	movs	r2, #1
+ 80003e6:	409a      	lsls	r2, r3
+ 80003e8:	687b      	ldr	r3, [r7, #4]
+ 80003ea:	611a      	str	r2, [r3, #16]
+ 80003ec:	e00a      	b.n	8000404 <gpio_set_pin_pull+0x48>
+    }
+    else if (pull == GPIO_PULL_DOWN)
+ 80003ee:	787b      	ldrb	r3, [r7, #1]
+ 80003f0:	2b02      	cmp	r3, #2
+ 80003f2:	d107      	bne.n	8000404 <gpio_set_pin_pull+0x48>
+    {
+        port->BSRR = (1U << ((uint32_t)pin + 16U));     /* ODR = 0 -> Kích hoạt Pull-down */
+ 80003f4:	78fb      	ldrb	r3, [r7, #3]
+ 80003f6:	3310      	adds	r3, #16
+ 80003f8:	2201      	movs	r2, #1
+ 80003fa:	409a      	lsls	r2, r3
+ 80003fc:	687b      	ldr	r3, [r7, #4]
+ 80003fe:	611a      	str	r2, [r3, #16]
+ 8000400:	e000      	b.n	8000404 <gpio_set_pin_pull+0x48>
+        return;
+ 8000402:	bf00      	nop
+    }
+}
+ 8000404:	370c      	adds	r7, #12
+ 8000406:	46bd      	mov	sp, r7
+ 8000408:	bc80      	pop	{r7}
+ 800040a:	4770      	bx	lr
+
+0800040c <gpio_set_alt_func>:
+ * function : gpio_set_alt_func
+ * @input   : alternate - Cấu hình ánh xạ chân ngoại vi (thuộc enum gpio_alt_e).
+ * @output  : None
+ */
+static void gpio_set_alt_func(gpio_alt_e alternate)
+{
+ 800040c:	b480      	push	{r7}
+ 800040e:	b085      	sub	sp, #20
+ 8000410:	af00      	add	r7, sp, #0
+ 8000412:	4603      	mov	r3, r0
+ 8000414:	71fb      	strb	r3, [r7, #7]
+    /* Bước 1: Thoát ngay nếu không sử dụng tính năng Remap chân ngoại vi */
+    if (alternate == GPIO_AF_REMAP_NONE)
+ 8000416:	79fb      	ldrb	r3, [r7, #7]
+ 8000418:	2b00      	cmp	r3, #0
+ 800041a:	d059      	beq.n	80004d0 <gpio_set_alt_func+0xc4>
+    {
+        return;
+    }
+
+    /* Bước 2: Bắt buộc bật clock cho bộ AFIO trước khi thao tác thanh ghi MAPR */
+    RCC->APB2ENR |= RCC_APB2ENR_AFIOEN;
+ 800041c:	4b2f      	ldr	r3, [pc, #188]	; (80004dc <gpio_set_alt_func+0xd0>)
+ 800041e:	699b      	ldr	r3, [r3, #24]
+ 8000420:	4a2e      	ldr	r2, [pc, #184]	; (80004dc <gpio_set_alt_func+0xd0>)
+ 8000422:	f043 0301 	orr.w	r3, r3, #1
+ 8000426:	6193      	str	r3, [r2, #24]
+
+    /* Bước 3: Đọc MAPR, xóa vùng bit SWJ_CFG (Write-Only) và giữ lại chuẩn nạp SWD */
+    uint32_t mapr = (AFIO->MAPR & ~AFIO_MAPR_SWJ_CFG_Msk) | AFIO_MAPR_SWJ_CFG_JTAGDISABLE;
+ 8000428:	4b2d      	ldr	r3, [pc, #180]	; (80004e0 <gpio_set_alt_func+0xd4>)
+ 800042a:	685b      	ldr	r3, [r3, #4]
+ 800042c:	f023 63e0 	bic.w	r3, r3, #117440512	; 0x7000000
+ 8000430:	f043 7300 	orr.w	r3, r3, #33554432	; 0x2000000
+ 8000434:	60fb      	str	r3, [r7, #12]
+
+    /* Bước 4: Thiết lập bit Remap tương ứng với ngoại vi được chọn */
+    switch (alternate)
+ 8000436:	79fb      	ldrb	r3, [r7, #7]
+ 8000438:	3b01      	subs	r3, #1
+ 800043a:	2b08      	cmp	r3, #8
+ 800043c:	d843      	bhi.n	80004c6 <gpio_set_alt_func+0xba>
+ 800043e:	a201      	add	r2, pc, #4	; (adr r2, 8000444 <gpio_set_alt_func+0x38>)
+ 8000440:	f852 f023 	ldr.w	pc, [r2, r3, lsl #2]
+ 8000444:	08000469 	.word	0x08000469
+ 8000448:	08000473 	.word	0x08000473
+ 800044c:	0800047d 	.word	0x0800047d
+ 8000450:	08000487 	.word	0x08000487
+ 8000454:	08000491 	.word	0x08000491
+ 8000458:	0800049f 	.word	0x0800049f
+ 800045c:	080004a9 	.word	0x080004a9
+ 8000460:	080004b3 	.word	0x080004b3
+ 8000464:	080004bd 	.word	0x080004bd
+    {
+        case GPIO_AF_SPI1_REMAP:   mapr |= AFIO_MAPR_SPI1_REMAP; break;
+ 8000468:	68fb      	ldr	r3, [r7, #12]
+ 800046a:	f043 0301 	orr.w	r3, r3, #1
+ 800046e:	60fb      	str	r3, [r7, #12]
+ 8000470:	e02a      	b.n	80004c8 <gpio_set_alt_func+0xbc>
+        case GPIO_AF_I2C1_REMAP:   mapr |= AFIO_MAPR_I2C1_REMAP; break;
+ 8000472:	68fb      	ldr	r3, [r7, #12]
+ 8000474:	f043 0302 	orr.w	r3, r3, #2
+ 8000478:	60fb      	str	r3, [r7, #12]
+ 800047a:	e025      	b.n	80004c8 <gpio_set_alt_func+0xbc>
+        case GPIO_AF_USART1_REMAP: mapr |= AFIO_MAPR_USART1_REMAP; break;
+ 800047c:	68fb      	ldr	r3, [r7, #12]
+ 800047e:	f043 0304 	orr.w	r3, r3, #4
+ 8000482:	60fb      	str	r3, [r7, #12]
+ 8000484:	e020      	b.n	80004c8 <gpio_set_alt_func+0xbc>
+        case GPIO_AF_USART2_REMAP: mapr |= AFIO_MAPR_USART2_REMAP; break;
+ 8000486:	68fb      	ldr	r3, [r7, #12]
+ 8000488:	f043 0308 	orr.w	r3, r3, #8
+ 800048c:	60fb      	str	r3, [r7, #12]
+ 800048e:	e01b      	b.n	80004c8 <gpio_set_alt_func+0xbc>
+        case GPIO_AF_USART3_REMAP:
+            mapr = (mapr & ~AFIO_MAPR_USART3_REMAP_Msk) | AFIO_MAPR_USART3_REMAP_PARTIALREMAP;
+ 8000490:	68fb      	ldr	r3, [r7, #12]
+ 8000492:	f023 0330 	bic.w	r3, r3, #48	; 0x30
+ 8000496:	f043 0310 	orr.w	r3, r3, #16
+ 800049a:	60fb      	str	r3, [r7, #12]
+            break;
+ 800049c:	e014      	b.n	80004c8 <gpio_set_alt_func+0xbc>
+        case GPIO_AF_TIM1_REMAP:
+            mapr = (mapr & ~AFIO_MAPR_TIM1_REMAP_Msk) | AFIO_MAPR_TIM1_REMAP_FULLREMAP;
+ 800049e:	68fb      	ldr	r3, [r7, #12]
+ 80004a0:	f043 03c0 	orr.w	r3, r3, #192	; 0xc0
+ 80004a4:	60fb      	str	r3, [r7, #12]
+            break;
+ 80004a6:	e00f      	b.n	80004c8 <gpio_set_alt_func+0xbc>
+        case GPIO_AF_TIM2_REMAP:
+            mapr = (mapr & ~AFIO_MAPR_TIM2_REMAP_Msk) | AFIO_MAPR_TIM2_REMAP_FULLREMAP;
+ 80004a8:	68fb      	ldr	r3, [r7, #12]
+ 80004aa:	f443 7340 	orr.w	r3, r3, #768	; 0x300
+ 80004ae:	60fb      	str	r3, [r7, #12]
+            break;
+ 80004b0:	e00a      	b.n	80004c8 <gpio_set_alt_func+0xbc>
+        case GPIO_AF_TIM3_REMAP:
+            mapr = (mapr & ~AFIO_MAPR_TIM3_REMAP_Msk) | AFIO_MAPR_TIM3_REMAP_FULLREMAP;
+ 80004b2:	68fb      	ldr	r3, [r7, #12]
+ 80004b4:	f443 6340 	orr.w	r3, r3, #3072	; 0xc00
+ 80004b8:	60fb      	str	r3, [r7, #12]
+            break;
+ 80004ba:	e005      	b.n	80004c8 <gpio_set_alt_func+0xbc>
+        case GPIO_AF_TIM4_REMAP:   mapr |= AFIO_MAPR_TIM4_REMAP; break;
+ 80004bc:	68fb      	ldr	r3, [r7, #12]
+ 80004be:	f443 5380 	orr.w	r3, r3, #4096	; 0x1000
+ 80004c2:	60fb      	str	r3, [r7, #12]
+ 80004c4:	e000      	b.n	80004c8 <gpio_set_alt_func+0xbc>
+        default: break;
+ 80004c6:	bf00      	nop
+    }
+
+    /* Bước 5: Ghi giá trị cấu hình hoàn chỉnh xuống thanh ghi AFIO->MAPR */
+    AFIO->MAPR = mapr;
+ 80004c8:	4a05      	ldr	r2, [pc, #20]	; (80004e0 <gpio_set_alt_func+0xd4>)
+ 80004ca:	68fb      	ldr	r3, [r7, #12]
+ 80004cc:	6053      	str	r3, [r2, #4]
+ 80004ce:	e000      	b.n	80004d2 <gpio_set_alt_func+0xc6>
+        return;
+ 80004d0:	bf00      	nop
+}
+ 80004d2:	3714      	adds	r7, #20
+ 80004d4:	46bd      	mov	sp, r7
+ 80004d6:	bc80      	pop	{r7}
+ 80004d8:	4770      	bx	lr
+ 80004da:	bf00      	nop
+ 80004dc:	40021000 	.word	0x40021000
+ 80004e0:	40010000 	.word	0x40010000
+
+080004e4 <gpio_pin_config>:
+ * ============================================================================ */
+
+
+void gpio_pin_config(GPIO_TypeDef *port, gpio_num_e pin, gpio_mode_e mode, gpio_alt_e alternate,
+                     gpio_out_type_e out_type, gpio_speed_e speed, gpio_pull_e pull)
+{
+ 80004e4:	b580      	push	{r7, lr}
+ 80004e6:	b082      	sub	sp, #8
+ 80004e8:	af00      	add	r7, sp, #0
+ 80004ea:	6078      	str	r0, [r7, #4]
+ 80004ec:	4608      	mov	r0, r1
+ 80004ee:	4611      	mov	r1, r2
+ 80004f0:	461a      	mov	r2, r3
+ 80004f2:	4603      	mov	r3, r0
+ 80004f4:	70fb      	strb	r3, [r7, #3]
+ 80004f6:	460b      	mov	r3, r1
+ 80004f8:	70bb      	strb	r3, [r7, #2]
+ 80004fa:	4613      	mov	r3, r2
+ 80004fc:	707b      	strb	r3, [r7, #1]
+    /* Bước 1: Kiểm tra con trỏ Port hợp lệ và giới hạn chỉ số chân */
+    if ((port == NULL) || (pin > GPIO_PIN_15))
+ 80004fe:	687b      	ldr	r3, [r7, #4]
+ 8000500:	2b00      	cmp	r3, #0
+ 8000502:	d035      	beq.n	8000570 <gpio_pin_config+0x8c>
+ 8000504:	78fb      	ldrb	r3, [r7, #3]
+ 8000506:	2b0f      	cmp	r3, #15
+ 8000508:	d832      	bhi.n	8000570 <gpio_pin_config+0x8c>
+    {
+        return;
+    }
+
+    /* Bước 2: Đồng bộ tham số mode với out_type và pull để tránh xung đột cấu hình */
+    if (mode == GPIO_MODE_INPUT)
+ 800050a:	78bb      	ldrb	r3, [r7, #2]
+ 800050c:	2b00      	cmp	r3, #0
+ 800050e:	d107      	bne.n	8000520 <gpio_pin_config+0x3c>
+    {
+        mode = (pull == GPIO_PULL_NONE) ? GPIO_MODE_INPUT_FLOATING : GPIO_MODE_INPUT_PU_PD;
+ 8000510:	7e3b      	ldrb	r3, [r7, #24]
+ 8000512:	2b00      	cmp	r3, #0
+ 8000514:	d101      	bne.n	800051a <gpio_pin_config+0x36>
+ 8000516:	2302      	movs	r3, #2
+ 8000518:	e000      	b.n	800051c <gpio_pin_config+0x38>
+ 800051a:	2303      	movs	r3, #3
+ 800051c:	70bb      	strb	r3, [r7, #2]
+ 800051e:	e00d      	b.n	800053c <gpio_pin_config+0x58>
+    }
+    else if (out_type == GPIO_OTYPE_OD)
+ 8000520:	7c3b      	ldrb	r3, [r7, #16]
+ 8000522:	2b01      	cmp	r3, #1
+ 8000524:	d10a      	bne.n	800053c <gpio_pin_config+0x58>
+    {
+        if (mode == GPIO_MODE_OUTPUT_PP)
+ 8000526:	78bb      	ldrb	r3, [r7, #2]
+ 8000528:	2b04      	cmp	r3, #4
+ 800052a:	d102      	bne.n	8000532 <gpio_pin_config+0x4e>
+        {
+        	mode = GPIO_MODE_OUTPUT_OD;
+ 800052c:	2305      	movs	r3, #5
+ 800052e:	70bb      	strb	r3, [r7, #2]
+ 8000530:	e004      	b.n	800053c <gpio_pin_config+0x58>
+        }
+        else if (mode == GPIO_MODE_ALTFUNC_OUTPUT_PP)
+ 8000532:	78bb      	ldrb	r3, [r7, #2]
+ 8000534:	2b06      	cmp	r3, #6
+ 8000536:	d101      	bne.n	800053c <gpio_pin_config+0x58>
+        {
+        	mode = GPIO_MODE_ALTFUNC_OUTPUT_OD;
+ 8000538:	2307      	movs	r3, #7
+ 800053a:	70bb      	strb	r3, [r7, #2]
+        }
+    }
+
+    /* Bước 3: Cấp xung nhịp cho Port và cấu hình ánh xạ chân ngoại vi (nếu có) */
+    gpio_port_clock_enable(port);
+ 800053c:	6878      	ldr	r0, [r7, #4]
+ 800053e:	f7ff fe55 	bl	80001ec <gpio_port_clock_enable>
+    gpio_set_alt_func(alternate);
+ 8000542:	787b      	ldrb	r3, [r7, #1]
+ 8000544:	4618      	mov	r0, r3
+ 8000546:	f7ff ff61 	bl	800040c <gpio_set_alt_func>
+
+    /* Bước 4: Cấu hình Mode (CNF), Speed (MODE) và điện trở kéo (ODR) theo đúng trình tự */
+    gpio_set_pin_mode(port, pin, mode);
+ 800054a:	78ba      	ldrb	r2, [r7, #2]
+ 800054c:	78fb      	ldrb	r3, [r7, #3]
+ 800054e:	4619      	mov	r1, r3
+ 8000550:	6878      	ldr	r0, [r7, #4]
+ 8000552:	f7ff fe97 	bl	8000284 <gpio_set_pin_mode>
+    gpio_set_pin_speed(port, pin, mode, speed);
+ 8000556:	7d3b      	ldrb	r3, [r7, #20]
+ 8000558:	78ba      	ldrb	r2, [r7, #2]
+ 800055a:	78f9      	ldrb	r1, [r7, #3]
+ 800055c:	6878      	ldr	r0, [r7, #4]
+ 800055e:	f7ff feef 	bl	8000340 <gpio_set_pin_speed>
+    gpio_set_pin_pull(port, pin, mode, pull);
+ 8000562:	7e3b      	ldrb	r3, [r7, #24]
+ 8000564:	78ba      	ldrb	r2, [r7, #2]
+ 8000566:	78f9      	ldrb	r1, [r7, #3]
+ 8000568:	6878      	ldr	r0, [r7, #4]
+ 800056a:	f7ff ff27 	bl	80003bc <gpio_set_pin_pull>
+ 800056e:	e000      	b.n	8000572 <gpio_pin_config+0x8e>
+        return;
+ 8000570:	bf00      	nop
+}
+ 8000572:	3708      	adds	r7, #8
+ 8000574:	46bd      	mov	sp, r7
+ 8000576:	bd80      	pop	{r7, pc}
+
+08000578 <gpio_write_pin>:
+ *            pin   - Số thứ tự chân trên Port (GPIO_PIN_0 đến GPIO_PIN_15).
+ *            state - Mức logic cần xuất ra chân (0: mức thấp, khác 0: mức cao).
+ * @output  : None
+ */
+void gpio_write_pin(GPIO_TypeDef *port, gpio_num_e pin, uint8_t state)
+{
+ 8000578:	b480      	push	{r7}
+ 800057a:	b083      	sub	sp, #12
+ 800057c:	af00      	add	r7, sp, #0
+ 800057e:	6078      	str	r0, [r7, #4]
+ 8000580:	460b      	mov	r3, r1
+ 8000582:	70fb      	strb	r3, [r7, #3]
+ 8000584:	4613      	mov	r3, r2
+ 8000586:	70bb      	strb	r3, [r7, #2]
+    /* Bước 1: Kiểm tra tính hợp lệ của tham số đầu vào */
+    if ((port == NULL) || (pin > GPIO_PIN_15))
+ 8000588:	687b      	ldr	r3, [r7, #4]
+ 800058a:	2b00      	cmp	r3, #0
+ 800058c:	d012      	beq.n	80005b4 <gpio_write_pin+0x3c>
+ 800058e:	78fb      	ldrb	r3, [r7, #3]
+ 8000590:	2b0f      	cmp	r3, #15
+ 8000592:	d80f      	bhi.n	80005b4 <gpio_write_pin+0x3c>
+    {
+        return;
+    }
+
+    /* Bước 2: Sử dụng thanh ghi BSRR để xuất mức logic cao/thấp nguyên tử (atomic) */
+    if (state != 0U)
+ 8000594:	78bb      	ldrb	r3, [r7, #2]
+ 8000596:	2b00      	cmp	r3, #0
+ 8000598:	d005      	beq.n	80005a6 <gpio_write_pin+0x2e>
+    {
+        port->BSRR = (1U << (uint32_t)pin);
+ 800059a:	78fb      	ldrb	r3, [r7, #3]
+ 800059c:	2201      	movs	r2, #1
+ 800059e:	409a      	lsls	r2, r3
+ 80005a0:	687b      	ldr	r3, [r7, #4]
+ 80005a2:	611a      	str	r2, [r3, #16]
+ 80005a4:	e007      	b.n	80005b6 <gpio_write_pin+0x3e>
+    }
+    else
+    {
+        port->BSRR = (1U << ((uint32_t)pin + 16U));
+ 80005a6:	78fb      	ldrb	r3, [r7, #3]
+ 80005a8:	3310      	adds	r3, #16
+ 80005aa:	2201      	movs	r2, #1
+ 80005ac:	409a      	lsls	r2, r3
+ 80005ae:	687b      	ldr	r3, [r7, #4]
+ 80005b0:	611a      	str	r2, [r3, #16]
+ 80005b2:	e000      	b.n	80005b6 <gpio_write_pin+0x3e>
+        return;
+ 80005b4:	bf00      	nop
+    }
+}
+ 80005b6:	370c      	adds	r7, #12
+ 80005b8:	46bd      	mov	sp, r7
+ 80005ba:	bc80      	pop	{r7}
+ 80005bc:	4770      	bx	lr
+	...
+
+080005c0 <lora_phy_rcc_get_sysclk_source>:
+#include "rcc.h"
+/**
+ * Get system clock source
+ */
+Sysclk_Source lora_phy_rcc_get_sysclk_source(void)
+{
+ 80005c0:	b480      	push	{r7}
+ 80005c2:	af00      	add	r7, sp, #0
+	if((RCC->CFGR & RCC_CFGR_SWS_Msk) == RCC_CFGR_SWS_HSI)
+ 80005c4:	4b0e      	ldr	r3, [pc, #56]	; (8000600 <lora_phy_rcc_get_sysclk_source+0x40>)
+ 80005c6:	685b      	ldr	r3, [r3, #4]
+ 80005c8:	f003 030c 	and.w	r3, r3, #12
+ 80005cc:	2b00      	cmp	r3, #0
+ 80005ce:	d101      	bne.n	80005d4 <lora_phy_rcc_get_sysclk_source+0x14>
+	{
+		return HSI_ON;
+ 80005d0:	2301      	movs	r3, #1
+ 80005d2:	e010      	b.n	80005f6 <lora_phy_rcc_get_sysclk_source+0x36>
+	}
+	else if((RCC->CFGR & RCC_CFGR_SWS_Msk) == RCC_CFGR_SWS_HSE)
+ 80005d4:	4b0a      	ldr	r3, [pc, #40]	; (8000600 <lora_phy_rcc_get_sysclk_source+0x40>)
+ 80005d6:	685b      	ldr	r3, [r3, #4]
+ 80005d8:	f003 030c 	and.w	r3, r3, #12
+ 80005dc:	2b04      	cmp	r3, #4
+ 80005de:	d101      	bne.n	80005e4 <lora_phy_rcc_get_sysclk_source+0x24>
+	{
+		return HSE_ON;
+ 80005e0:	2302      	movs	r3, #2
+ 80005e2:	e008      	b.n	80005f6 <lora_phy_rcc_get_sysclk_source+0x36>
+	}
+	else if((RCC->CFGR & RCC_CFGR_SWS_Msk) == RCC_CFGR_SWS_PLL)
+ 80005e4:	4b06      	ldr	r3, [pc, #24]	; (8000600 <lora_phy_rcc_get_sysclk_source+0x40>)
+ 80005e6:	685b      	ldr	r3, [r3, #4]
+ 80005e8:	f003 030c 	and.w	r3, r3, #12
+ 80005ec:	2b08      	cmp	r3, #8
+ 80005ee:	d101      	bne.n	80005f4 <lora_phy_rcc_get_sysclk_source+0x34>
+	{
+	return PLL_ON;
+ 80005f0:	2303      	movs	r3, #3
+ 80005f2:	e000      	b.n	80005f6 <lora_phy_rcc_get_sysclk_source+0x36>
+	}
+	return SYSCLK_UNKNOWN;
+ 80005f4:	2300      	movs	r3, #0
+}
+ 80005f6:	4618      	mov	r0, r3
+ 80005f8:	46bd      	mov	sp, r7
+ 80005fa:	bc80      	pop	{r7}
+ 80005fc:	4770      	bx	lr
+ 80005fe:	bf00      	nop
+ 8000600:	40021000 	.word	0x40021000
+
+08000604 <lora_phy_rcc_get_sysclk_freq>:
+
+/**
+ * Gets system clock frequency
+ */
+uint32_t lora_phy_rcc_get_sysclk_freq(void)
+{
+ 8000604:	b580      	push	{r7, lr}
+ 8000606:	b084      	sub	sp, #16
+ 8000608:	af00      	add	r7, sp, #0
+    uint32_t cfgr = RCC->CFGR;
+ 800060a:	4b1f      	ldr	r3, [pc, #124]	; (8000688 <lora_phy_rcc_get_sysclk_freq+0x84>)
+ 800060c:	685b      	ldr	r3, [r3, #4]
+ 800060e:	60bb      	str	r3, [r7, #8]
+    uint32_t pll_src = 0;
+ 8000610:	2300      	movs	r3, #0
+ 8000612:	60fb      	str	r3, [r7, #12]
+    uint32_t pll_mul = 0;
+ 8000614:	2300      	movs	r3, #0
+ 8000616:	607b      	str	r3, [r7, #4]
+
+    switch (lora_phy_rcc_get_sysclk_source())
+ 8000618:	f7ff ffd2 	bl	80005c0 <lora_phy_rcc_get_sysclk_source>
+ 800061c:	4603      	mov	r3, r0
+ 800061e:	2b03      	cmp	r3, #3
+ 8000620:	d00a      	beq.n	8000638 <lora_phy_rcc_get_sysclk_freq+0x34>
+ 8000622:	2b03      	cmp	r3, #3
+ 8000624:	dc2a      	bgt.n	800067c <lora_phy_rcc_get_sysclk_freq+0x78>
+ 8000626:	2b01      	cmp	r3, #1
+ 8000628:	d002      	beq.n	8000630 <lora_phy_rcc_get_sysclk_freq+0x2c>
+ 800062a:	2b02      	cmp	r3, #2
+ 800062c:	d002      	beq.n	8000634 <lora_phy_rcc_get_sysclk_freq+0x30>
+ 800062e:	e025      	b.n	800067c <lora_phy_rcc_get_sysclk_freq+0x78>
+    {
+        case HSI_ON:
+            return RCC_HSI_FREQ;
+ 8000630:	4b16      	ldr	r3, [pc, #88]	; (800068c <lora_phy_rcc_get_sysclk_freq+0x88>)
+ 8000632:	e024      	b.n	800067e <lora_phy_rcc_get_sysclk_freq+0x7a>
+
+        case HSE_ON:
+            return RCC_HSE_FREQ;
+ 8000634:	4b15      	ldr	r3, [pc, #84]	; (800068c <lora_phy_rcc_get_sysclk_freq+0x88>)
+ 8000636:	e022      	b.n	800067e <lora_phy_rcc_get_sysclk_freq+0x7a>
+
+        case PLL_ON:
+        	// get pll clock source
+            if (cfgr & RCC_CFGR_PLLSRC_Msk)
+ 8000638:	68bb      	ldr	r3, [r7, #8]
+ 800063a:	f403 3380 	and.w	r3, r3, #65536	; 0x10000
+ 800063e:	2b00      	cmp	r3, #0
+ 8000640:	d00a      	beq.n	8000658 <lora_phy_rcc_get_sysclk_freq+0x54>
+            {
+                pll_src = RCC_HSE_FREQ;
+ 8000642:	4b12      	ldr	r3, [pc, #72]	; (800068c <lora_phy_rcc_get_sysclk_freq+0x88>)
+ 8000644:	60fb      	str	r3, [r7, #12]
+                // check divide bit
+                if ((cfgr & RCC_CFGR_PLLXTPRE_Msk) == RCC_CFGR_PLLXTPRE_HSE_DIV2)
+ 8000646:	68bb      	ldr	r3, [r7, #8]
+ 8000648:	f403 3300 	and.w	r3, r3, #131072	; 0x20000
+ 800064c:	2b00      	cmp	r3, #0
+ 800064e:	d005      	beq.n	800065c <lora_phy_rcc_get_sysclk_freq+0x58>
+                {
+                    pll_src >>= 1;
+ 8000650:	68fb      	ldr	r3, [r7, #12]
+ 8000652:	085b      	lsrs	r3, r3, #1
+ 8000654:	60fb      	str	r3, [r7, #12]
+ 8000656:	e001      	b.n	800065c <lora_phy_rcc_get_sysclk_freq+0x58>
+                }
+            }
+            else
+            {
+                pll_src = RCC_HSI_FREQ >> 1;
+ 8000658:	4b0d      	ldr	r3, [pc, #52]	; (8000690 <lora_phy_rcc_get_sysclk_freq+0x8c>)
+ 800065a:	60fb      	str	r3, [r7, #12]
+            }
+            // get multiplication factor bits
+            pll_mul = (cfgr & RCC_CFGR_PLLMULL_Msk) >> RCC_CFGR_PLLMULL_Pos;
+ 800065c:	68bb      	ldr	r3, [r7, #8]
+ 800065e:	0c9b      	lsrs	r3, r3, #18
+ 8000660:	f003 030f 	and.w	r3, r3, #15
+ 8000664:	607b      	str	r3, [r7, #4]
+            // calculate multiplication fator
+            pll_mul = (pll_mul >= 14U) ? 16U : (pll_mul + 2U);
+ 8000666:	687b      	ldr	r3, [r7, #4]
+ 8000668:	2b0e      	cmp	r3, #14
+ 800066a:	bf28      	it	cs
+ 800066c:	230e      	movcs	r3, #14
+ 800066e:	3302      	adds	r3, #2
+ 8000670:	607b      	str	r3, [r7, #4]
+
+            return pll_src * pll_mul;
+ 8000672:	68fb      	ldr	r3, [r7, #12]
+ 8000674:	687a      	ldr	r2, [r7, #4]
+ 8000676:	fb02 f303 	mul.w	r3, r2, r3
+ 800067a:	e000      	b.n	800067e <lora_phy_rcc_get_sysclk_freq+0x7a>
+
+        case SYSCLK_UNKNOWN:
+        default:
+            return RCC_HSI_FREQ;
+ 800067c:	4b03      	ldr	r3, [pc, #12]	; (800068c <lora_phy_rcc_get_sysclk_freq+0x88>)
+    }
+}
+ 800067e:	4618      	mov	r0, r3
+ 8000680:	3710      	adds	r7, #16
+ 8000682:	46bd      	mov	sp, r7
+ 8000684:	bd80      	pop	{r7, pc}
+ 8000686:	bf00      	nop
+ 8000688:	40021000 	.word	0x40021000
+ 800068c:	007a1200 	.word	0x007a1200
+ 8000690:	003d0900 	.word	0x003d0900
+
+08000694 <lora_phy_rcc_get_hclk_freq>:
+
+uint32_t lora_phy_rcc_get_hclk_freq(void)
+{
+ 8000694:	b580      	push	{r7, lr}
+ 8000696:	b082      	sub	sp, #8
+ 8000698:	af00      	add	r7, sp, #0
+	// get AHB prescaler
+	uint16_t HPRE =  RCC->CFGR & RCC_CFGR_HPRE_Msk;
+ 800069a:	4b2c      	ldr	r3, [pc, #176]	; (800074c <lora_phy_rcc_get_hclk_freq+0xb8>)
+ 800069c:	685b      	ldr	r3, [r3, #4]
+ 800069e:	b29b      	uxth	r3, r3
+ 80006a0:	f003 03f0 	and.w	r3, r3, #240	; 0xf0
+ 80006a4:	80fb      	strh	r3, [r7, #6]
+	switch(HPRE)
+ 80006a6:	88fb      	ldrh	r3, [r7, #6]
+ 80006a8:	2bf0      	cmp	r3, #240	; 0xf0
+ 80006aa:	d045      	beq.n	8000738 <lora_phy_rcc_get_hclk_freq+0xa4>
+ 80006ac:	2bf0      	cmp	r3, #240	; 0xf0
+ 80006ae:	dc48      	bgt.n	8000742 <lora_phy_rcc_get_hclk_freq+0xae>
+ 80006b0:	2be0      	cmp	r3, #224	; 0xe0
+ 80006b2:	d03c      	beq.n	800072e <lora_phy_rcc_get_hclk_freq+0x9a>
+ 80006b4:	2be0      	cmp	r3, #224	; 0xe0
+ 80006b6:	dc44      	bgt.n	8000742 <lora_phy_rcc_get_hclk_freq+0xae>
+ 80006b8:	2bd0      	cmp	r3, #208	; 0xd0
+ 80006ba:	d033      	beq.n	8000724 <lora_phy_rcc_get_hclk_freq+0x90>
+ 80006bc:	2bd0      	cmp	r3, #208	; 0xd0
+ 80006be:	dc40      	bgt.n	8000742 <lora_phy_rcc_get_hclk_freq+0xae>
+ 80006c0:	2bc0      	cmp	r3, #192	; 0xc0
+ 80006c2:	d02a      	beq.n	800071a <lora_phy_rcc_get_hclk_freq+0x86>
+ 80006c4:	2bc0      	cmp	r3, #192	; 0xc0
+ 80006c6:	dc3c      	bgt.n	8000742 <lora_phy_rcc_get_hclk_freq+0xae>
+ 80006c8:	2bb0      	cmp	r3, #176	; 0xb0
+ 80006ca:	d021      	beq.n	8000710 <lora_phy_rcc_get_hclk_freq+0x7c>
+ 80006cc:	2bb0      	cmp	r3, #176	; 0xb0
+ 80006ce:	dc38      	bgt.n	8000742 <lora_phy_rcc_get_hclk_freq+0xae>
+ 80006d0:	2ba0      	cmp	r3, #160	; 0xa0
+ 80006d2:	d018      	beq.n	8000706 <lora_phy_rcc_get_hclk_freq+0x72>
+ 80006d4:	2ba0      	cmp	r3, #160	; 0xa0
+ 80006d6:	dc34      	bgt.n	8000742 <lora_phy_rcc_get_hclk_freq+0xae>
+ 80006d8:	2b90      	cmp	r3, #144	; 0x90
+ 80006da:	d00f      	beq.n	80006fc <lora_phy_rcc_get_hclk_freq+0x68>
+ 80006dc:	2b90      	cmp	r3, #144	; 0x90
+ 80006de:	dc30      	bgt.n	8000742 <lora_phy_rcc_get_hclk_freq+0xae>
+ 80006e0:	2b00      	cmp	r3, #0
+ 80006e2:	d002      	beq.n	80006ea <lora_phy_rcc_get_hclk_freq+0x56>
+ 80006e4:	2b80      	cmp	r3, #128	; 0x80
+ 80006e6:	d004      	beq.n	80006f2 <lora_phy_rcc_get_hclk_freq+0x5e>
+ 80006e8:	e02b      	b.n	8000742 <lora_phy_rcc_get_hclk_freq+0xae>
+	{
+	case(RCC_CFGR_HPRE_DIV1):
+		return lora_phy_rcc_get_sysclk_freq();
+ 80006ea:	f7ff ff8b 	bl	8000604 <lora_phy_rcc_get_sysclk_freq>
+ 80006ee:	4603      	mov	r3, r0
+ 80006f0:	e028      	b.n	8000744 <lora_phy_rcc_get_hclk_freq+0xb0>
+	case(RCC_CFGR_HPRE_DIV2):
+		return lora_phy_rcc_get_sysclk_freq()/2;
+ 80006f2:	f7ff ff87 	bl	8000604 <lora_phy_rcc_get_sysclk_freq>
+ 80006f6:	4603      	mov	r3, r0
+ 80006f8:	085b      	lsrs	r3, r3, #1
+ 80006fa:	e023      	b.n	8000744 <lora_phy_rcc_get_hclk_freq+0xb0>
+	case(RCC_CFGR_HPRE_DIV4):
+		return lora_phy_rcc_get_sysclk_freq()/4;
+ 80006fc:	f7ff ff82 	bl	8000604 <lora_phy_rcc_get_sysclk_freq>
+ 8000700:	4603      	mov	r3, r0
+ 8000702:	089b      	lsrs	r3, r3, #2
+ 8000704:	e01e      	b.n	8000744 <lora_phy_rcc_get_hclk_freq+0xb0>
+	case(RCC_CFGR_HPRE_DIV8):
+		return lora_phy_rcc_get_sysclk_freq()/8;
+ 8000706:	f7ff ff7d 	bl	8000604 <lora_phy_rcc_get_sysclk_freq>
+ 800070a:	4603      	mov	r3, r0
+ 800070c:	08db      	lsrs	r3, r3, #3
+ 800070e:	e019      	b.n	8000744 <lora_phy_rcc_get_hclk_freq+0xb0>
+	case(RCC_CFGR_HPRE_DIV16):
+		return lora_phy_rcc_get_sysclk_freq()/16;
+ 8000710:	f7ff ff78 	bl	8000604 <lora_phy_rcc_get_sysclk_freq>
+ 8000714:	4603      	mov	r3, r0
+ 8000716:	091b      	lsrs	r3, r3, #4
+ 8000718:	e014      	b.n	8000744 <lora_phy_rcc_get_hclk_freq+0xb0>
+	case(RCC_CFGR_HPRE_DIV64):
+		return lora_phy_rcc_get_sysclk_freq()/64;
+ 800071a:	f7ff ff73 	bl	8000604 <lora_phy_rcc_get_sysclk_freq>
+ 800071e:	4603      	mov	r3, r0
+ 8000720:	099b      	lsrs	r3, r3, #6
+ 8000722:	e00f      	b.n	8000744 <lora_phy_rcc_get_hclk_freq+0xb0>
+	case(RCC_CFGR_HPRE_DIV128):
+		return lora_phy_rcc_get_sysclk_freq()/128;
+ 8000724:	f7ff ff6e 	bl	8000604 <lora_phy_rcc_get_sysclk_freq>
+ 8000728:	4603      	mov	r3, r0
+ 800072a:	09db      	lsrs	r3, r3, #7
+ 800072c:	e00a      	b.n	8000744 <lora_phy_rcc_get_hclk_freq+0xb0>
+	case(RCC_CFGR_HPRE_DIV256):
+		return lora_phy_rcc_get_sysclk_freq()/256;
+ 800072e:	f7ff ff69 	bl	8000604 <lora_phy_rcc_get_sysclk_freq>
+ 8000732:	4603      	mov	r3, r0
+ 8000734:	0a1b      	lsrs	r3, r3, #8
+ 8000736:	e005      	b.n	8000744 <lora_phy_rcc_get_hclk_freq+0xb0>
+	case(RCC_CFGR_HPRE_DIV512):
+		return lora_phy_rcc_get_sysclk_freq()/512;
+ 8000738:	f7ff ff64 	bl	8000604 <lora_phy_rcc_get_sysclk_freq>
+ 800073c:	4603      	mov	r3, r0
+ 800073e:	0a5b      	lsrs	r3, r3, #9
+ 8000740:	e000      	b.n	8000744 <lora_phy_rcc_get_hclk_freq+0xb0>
+	default:
+		return 0;
+ 8000742:	2300      	movs	r3, #0
+	}
+}
+ 8000744:	4618      	mov	r0, r3
+ 8000746:	3708      	adds	r7, #8
+ 8000748:	46bd      	mov	sp, r7
+ 800074a:	bd80      	pop	{r7, pc}
+ 800074c:	40021000 	.word	0x40021000
+
+08000750 <lora_phy_rcc_get_pclk2_freq>:
+}
+
+
+
+uint32_t lora_phy_rcc_get_pclk2_freq(void)
+{
+ 8000750:	b580      	push	{r7, lr}
+ 8000752:	b082      	sub	sp, #8
+ 8000754:	af00      	add	r7, sp, #0
+	//get apb1 prescaler
+	uint32_t apb1_pres = RCC->CFGR & RCC_CFGR_PPRE1_Msk;
+ 8000756:	4b21      	ldr	r3, [pc, #132]	; (80007dc <lora_phy_rcc_get_pclk2_freq+0x8c>)
+ 8000758:	685b      	ldr	r3, [r3, #4]
+ 800075a:	f403 63e0 	and.w	r3, r3, #1792	; 0x700
+ 800075e:	607b      	str	r3, [r7, #4]
+	switch(apb1_pres)
+ 8000760:	687b      	ldr	r3, [r7, #4]
+ 8000762:	f5b3 6fe0 	cmp.w	r3, #1792	; 0x700
+ 8000766:	d02e      	beq.n	80007c6 <lora_phy_rcc_get_pclk2_freq+0x76>
+ 8000768:	687b      	ldr	r3, [r7, #4]
+ 800076a:	f5b3 6fe0 	cmp.w	r3, #1792	; 0x700
+ 800076e:	d82f      	bhi.n	80007d0 <lora_phy_rcc_get_pclk2_freq+0x80>
+ 8000770:	687b      	ldr	r3, [r7, #4]
+ 8000772:	f5b3 6fc0 	cmp.w	r3, #1536	; 0x600
+ 8000776:	d021      	beq.n	80007bc <lora_phy_rcc_get_pclk2_freq+0x6c>
+ 8000778:	687b      	ldr	r3, [r7, #4]
+ 800077a:	f5b3 6fc0 	cmp.w	r3, #1536	; 0x600
+ 800077e:	d827      	bhi.n	80007d0 <lora_phy_rcc_get_pclk2_freq+0x80>
+ 8000780:	687b      	ldr	r3, [r7, #4]
+ 8000782:	f5b3 6fa0 	cmp.w	r3, #1280	; 0x500
+ 8000786:	d014      	beq.n	80007b2 <lora_phy_rcc_get_pclk2_freq+0x62>
+ 8000788:	687b      	ldr	r3, [r7, #4]
+ 800078a:	f5b3 6fa0 	cmp.w	r3, #1280	; 0x500
+ 800078e:	d81f      	bhi.n	80007d0 <lora_phy_rcc_get_pclk2_freq+0x80>
+ 8000790:	687b      	ldr	r3, [r7, #4]
+ 8000792:	2b00      	cmp	r3, #0
+ 8000794:	d004      	beq.n	80007a0 <lora_phy_rcc_get_pclk2_freq+0x50>
+ 8000796:	687b      	ldr	r3, [r7, #4]
+ 8000798:	f5b3 6f80 	cmp.w	r3, #1024	; 0x400
+ 800079c:	d004      	beq.n	80007a8 <lora_phy_rcc_get_pclk2_freq+0x58>
+ 800079e:	e017      	b.n	80007d0 <lora_phy_rcc_get_pclk2_freq+0x80>
+	{
+	case(RCC_CFGR_PPRE1_DIV1):
+			return lora_phy_rcc_get_hclk_freq();
+ 80007a0:	f7ff ff78 	bl	8000694 <lora_phy_rcc_get_hclk_freq>
+ 80007a4:	4603      	mov	r3, r0
+ 80007a6:	e014      	b.n	80007d2 <lora_phy_rcc_get_pclk2_freq+0x82>
+	case(RCC_CFGR_PPRE1_DIV2):
+			return lora_phy_rcc_get_hclk_freq()/2;
+ 80007a8:	f7ff ff74 	bl	8000694 <lora_phy_rcc_get_hclk_freq>
+ 80007ac:	4603      	mov	r3, r0
+ 80007ae:	085b      	lsrs	r3, r3, #1
+ 80007b0:	e00f      	b.n	80007d2 <lora_phy_rcc_get_pclk2_freq+0x82>
+	case(RCC_CFGR_PPRE1_DIV4):
+			return lora_phy_rcc_get_hclk_freq()/4;
+ 80007b2:	f7ff ff6f 	bl	8000694 <lora_phy_rcc_get_hclk_freq>
+ 80007b6:	4603      	mov	r3, r0
+ 80007b8:	089b      	lsrs	r3, r3, #2
+ 80007ba:	e00a      	b.n	80007d2 <lora_phy_rcc_get_pclk2_freq+0x82>
+	case(RCC_CFGR_PPRE1_DIV8):
+			return lora_phy_rcc_get_hclk_freq()/8;
+ 80007bc:	f7ff ff6a 	bl	8000694 <lora_phy_rcc_get_hclk_freq>
+ 80007c0:	4603      	mov	r3, r0
+ 80007c2:	08db      	lsrs	r3, r3, #3
+ 80007c4:	e005      	b.n	80007d2 <lora_phy_rcc_get_pclk2_freq+0x82>
+	case(RCC_CFGR_PPRE1_DIV16):
+			return lora_phy_rcc_get_hclk_freq()/16;
+ 80007c6:	f7ff ff65 	bl	8000694 <lora_phy_rcc_get_hclk_freq>
+ 80007ca:	4603      	mov	r3, r0
+ 80007cc:	091b      	lsrs	r3, r3, #4
+ 80007ce:	e000      	b.n	80007d2 <lora_phy_rcc_get_pclk2_freq+0x82>
+	default:
+		return 0;
+ 80007d0:	2300      	movs	r3, #0
+	}
+}
+ 80007d2:	4618      	mov	r0, r3
+ 80007d4:	3708      	adds	r7, #8
+ 80007d6:	46bd      	mov	sp, r7
+ 80007d8:	bd80      	pop	{r7, pc}
+ 80007da:	bf00      	nop
+ 80007dc:	40021000 	.word	0x40021000
+
+080007e0 <spi_pin_config>:
+
+/**
+ * Pin configure
+ */
+static void spi_pin_config(void)
+{
+ 80007e0:	b580      	push	{r7, lr}
+ 80007e2:	b084      	sub	sp, #16
+ 80007e4:	af04      	add	r7, sp, #16
+    // SCK & MOSI: Alternate Function Push-Pull
+    gpio_pin_config(SCK_port, SCK_pin, GPIO_MODE_ALTFUNC_OUTPUT_PP, GPIO_AF_REMAP_NONE,
+ 80007e6:	2300      	movs	r3, #0
+ 80007e8:	9302      	str	r3, [sp, #8]
+ 80007ea:	2303      	movs	r3, #3
+ 80007ec:	9301      	str	r3, [sp, #4]
+ 80007ee:	2300      	movs	r3, #0
+ 80007f0:	9300      	str	r3, [sp, #0]
+ 80007f2:	2300      	movs	r3, #0
+ 80007f4:	2206      	movs	r2, #6
+ 80007f6:	2105      	movs	r1, #5
+ 80007f8:	4816      	ldr	r0, [pc, #88]	; (8000854 <spi_pin_config+0x74>)
+ 80007fa:	f7ff fe73 	bl	80004e4 <gpio_pin_config>
+                    GPIO_OTYPE_PP, GPIO_SPEED_HIGH, GPIO_PULL_NONE);
+    gpio_pin_config(MOSI_port, MOSI_pin, GPIO_MODE_ALTFUNC_OUTPUT_PP, GPIO_AF_REMAP_NONE,
+ 80007fe:	2300      	movs	r3, #0
+ 8000800:	9302      	str	r3, [sp, #8]
+ 8000802:	2303      	movs	r3, #3
+ 8000804:	9301      	str	r3, [sp, #4]
+ 8000806:	2300      	movs	r3, #0
+ 8000808:	9300      	str	r3, [sp, #0]
+ 800080a:	2300      	movs	r3, #0
+ 800080c:	2206      	movs	r2, #6
+ 800080e:	2107      	movs	r1, #7
+ 8000810:	4810      	ldr	r0, [pc, #64]	; (8000854 <spi_pin_config+0x74>)
+ 8000812:	f7ff fe67 	bl	80004e4 <gpio_pin_config>
+                    GPIO_OTYPE_PP, GPIO_SPEED_HIGH, GPIO_PULL_NONE);
+
+    // MISO: Input Floating (Master nhan du lieu)
+    gpio_pin_config(MISO_port, MISO_pin, GPIO_MODE_INPUT_FLOATING, GPIO_AF_REMAP_NONE,
+ 8000816:	2300      	movs	r3, #0
+ 8000818:	9302      	str	r3, [sp, #8]
+ 800081a:	2303      	movs	r3, #3
+ 800081c:	9301      	str	r3, [sp, #4]
+ 800081e:	2300      	movs	r3, #0
+ 8000820:	9300      	str	r3, [sp, #0]
+ 8000822:	2300      	movs	r3, #0
+ 8000824:	2202      	movs	r2, #2
+ 8000826:	2106      	movs	r1, #6
+ 8000828:	480a      	ldr	r0, [pc, #40]	; (8000854 <spi_pin_config+0x74>)
+ 800082a:	f7ff fe5b 	bl	80004e4 <gpio_pin_config>
+                    GPIO_OTYPE_PP, GPIO_SPEED_HIGH, GPIO_PULL_NONE);
+
+    // CS: General Purpose Output Push-Pull (quan ly bang phan mem)
+    gpio_pin_config(CS_port, CS_pin, GPIO_MODE_OUTPUT_PP, GPIO_AF_REMAP_NONE,
+ 800082e:	2300      	movs	r3, #0
+ 8000830:	9302      	str	r3, [sp, #8]
+ 8000832:	2303      	movs	r3, #3
+ 8000834:	9301      	str	r3, [sp, #4]
+ 8000836:	2300      	movs	r3, #0
+ 8000838:	9300      	str	r3, [sp, #0]
+ 800083a:	2300      	movs	r3, #0
+ 800083c:	2204      	movs	r2, #4
+ 800083e:	2104      	movs	r1, #4
+ 8000840:	4804      	ldr	r0, [pc, #16]	; (8000854 <spi_pin_config+0x74>)
+ 8000842:	f7ff fe4f 	bl	80004e4 <gpio_pin_config>
+                    GPIO_OTYPE_PP, GPIO_SPEED_HIGH, GPIO_PULL_NONE);
+
+    // Keo CS len muc cao (idle) ngay khi khoi tao
+    CS_port->BSRR = (1U << CS_pin);
+ 8000846:	4b03      	ldr	r3, [pc, #12]	; (8000854 <spi_pin_config+0x74>)
+ 8000848:	2210      	movs	r2, #16
+ 800084a:	611a      	str	r2, [r3, #16]
+}
+ 800084c:	bf00      	nop
+ 800084e:	46bd      	mov	sp, r7
+ 8000850:	bd80      	pop	{r7, pc}
+ 8000852:	bf00      	nop
+ 8000854:	40010800 	.word	0x40010800
+
+08000858 <spi_baudrate_config>:
+
+// Configure baudrate <= 10MHz
+static void spi_baudrate_config(void)
+{
+ 8000858:	b580      	push	{r7, lr}
+ 800085a:	b082      	sub	sp, #8
+ 800085c:	af00      	add	r7, sp, #0
+    uint32_t pclk2 = lora_phy_rcc_get_pclk2_freq();
+ 800085e:	f7ff ff77 	bl	8000750 <lora_phy_rcc_get_pclk2_freq>
+ 8000862:	6078      	str	r0, [r7, #4]
+    SPI1->CR1 &= ~SPI_CR1_BR_Msk;
+ 8000864:	4b11      	ldr	r3, [pc, #68]	; (80008ac <spi_baudrate_config+0x54>)
+ 8000866:	681b      	ldr	r3, [r3, #0]
+ 8000868:	4a10      	ldr	r2, [pc, #64]	; (80008ac <spi_baudrate_config+0x54>)
+ 800086a:	f023 0338 	bic.w	r3, r3, #56	; 0x38
+ 800086e:	6013      	str	r3, [r2, #0]
+
+    if (pclk2 > 40000000UL)
+ 8000870:	687b      	ldr	r3, [r7, #4]
+ 8000872:	4a0f      	ldr	r2, [pc, #60]	; (80008b0 <spi_baudrate_config+0x58>)
+ 8000874:	4293      	cmp	r3, r2
+ 8000876:	d906      	bls.n	8000886 <spi_baudrate_config+0x2e>
+    {
+        SPI1->CR1 |= SPI_CR1_BR_DIV8;   // VD: 72MHz / 8 = 9MHz <= 10MHz
+ 8000878:	4b0c      	ldr	r3, [pc, #48]	; (80008ac <spi_baudrate_config+0x54>)
+ 800087a:	681b      	ldr	r3, [r3, #0]
+ 800087c:	4a0b      	ldr	r2, [pc, #44]	; (80008ac <spi_baudrate_config+0x54>)
+ 800087e:	f043 0310 	orr.w	r3, r3, #16
+ 8000882:	6013      	str	r3, [r2, #0]
+    }
+    else
+    {
+        SPI1->CR1 |= SPI_CR1_BR_DIV2;   // VD: 8MHz / 2 = 4MHz <= 10MHz
+    }
+}
+ 8000884:	e00e      	b.n	80008a4 <spi_baudrate_config+0x4c>
+    else if (pclk2 > 20000000UL)
+ 8000886:	687b      	ldr	r3, [r7, #4]
+ 8000888:	4a0a      	ldr	r2, [pc, #40]	; (80008b4 <spi_baudrate_config+0x5c>)
+ 800088a:	4293      	cmp	r3, r2
+ 800088c:	d906      	bls.n	800089c <spi_baudrate_config+0x44>
+        SPI1->CR1 |= SPI_CR1_BR_DIV4;   // VD: 36MHz / 4 = 9MHz <= 10MHz
+ 800088e:	4b07      	ldr	r3, [pc, #28]	; (80008ac <spi_baudrate_config+0x54>)
+ 8000890:	681b      	ldr	r3, [r3, #0]
+ 8000892:	4a06      	ldr	r2, [pc, #24]	; (80008ac <spi_baudrate_config+0x54>)
+ 8000894:	f043 0308 	orr.w	r3, r3, #8
+ 8000898:	6013      	str	r3, [r2, #0]
+}
+ 800089a:	e003      	b.n	80008a4 <spi_baudrate_config+0x4c>
+        SPI1->CR1 |= SPI_CR1_BR_DIV2;   // VD: 8MHz / 2 = 4MHz <= 10MHz
+ 800089c:	4b03      	ldr	r3, [pc, #12]	; (80008ac <spi_baudrate_config+0x54>)
+ 800089e:	4a03      	ldr	r2, [pc, #12]	; (80008ac <spi_baudrate_config+0x54>)
+ 80008a0:	681b      	ldr	r3, [r3, #0]
+ 80008a2:	6013      	str	r3, [r2, #0]
+}
+ 80008a4:	bf00      	nop
+ 80008a6:	3708      	adds	r7, #8
+ 80008a8:	46bd      	mov	sp, r7
+ 80008aa:	bd80      	pop	{r7, pc}
+ 80008ac:	40013000 	.word	0x40013000
+ 80008b0:	02625a00 	.word	0x02625a00
+ 80008b4:	01312d00 	.word	0x01312d00
+
+080008b8 <spi_init_master>:
+
+void spi_init_master(void)
+{
+ 80008b8:	b580      	push	{r7, lr}
+ 80008ba:	af00      	add	r7, sp, #0
+    // 1. Bat clock cho SPI1 (APB2)
+    RCC->APB2ENR |= RCC_APB2ENR_SPI1EN;
+ 80008bc:	4b20      	ldr	r3, [pc, #128]	; (8000940 <spi_init_master+0x88>)
+ 80008be:	699b      	ldr	r3, [r3, #24]
+ 80008c0:	4a1f      	ldr	r2, [pc, #124]	; (8000940 <spi_init_master+0x88>)
+ 80008c2:	f443 5380 	orr.w	r3, r3, #4096	; 0x1000
+ 80008c6:	6193      	str	r3, [r2, #24]
+
+    // 2. Cau hinh chan GPIO
+    spi_pin_config();
+ 80008c8:	f7ff ff8a 	bl	80007e0 <spi_pin_config>
+
+    // 3. Dam bao SPI dang tat truoc khi cau hinh
+    SPI_DISABLE(SPI1);
+ 80008cc:	4b1d      	ldr	r3, [pc, #116]	; (8000944 <spi_init_master+0x8c>)
+ 80008ce:	681b      	ldr	r3, [r3, #0]
+ 80008d0:	4a1c      	ldr	r2, [pc, #112]	; (8000944 <spi_init_master+0x8c>)
+ 80008d2:	f023 0340 	bic.w	r3, r3, #64	; 0x40
+ 80008d6:	6013      	str	r3, [r2, #0]
+    SPI1->CR1 = 0;
+ 80008d8:	4b1a      	ldr	r3, [pc, #104]	; (8000944 <spi_init_master+0x8c>)
+ 80008da:	2200      	movs	r2, #0
+ 80008dc:	601a      	str	r2, [r3, #0]
+    SPI1->CR2 = 0;
+ 80008de:	4b19      	ldr	r3, [pc, #100]	; (8000944 <spi_init_master+0x8c>)
+ 80008e0:	2200      	movs	r2, #0
+ 80008e2:	605a      	str	r2, [r3, #4]
+
+    // 4. Cau hinh toc do Baudrate <= 10MHz
+    spi_baudrate_config();
+ 80008e4:	f7ff ffb8 	bl	8000858 <spi_baudrate_config>
+
+    // 5. Cau hinh CPOL = 0, CPHA = 0 (SPI Mode 0 - chuan cho SX1278/W25Q)
+    SPI_CPOL_LOW(SPI1);
+ 80008e8:	4b16      	ldr	r3, [pc, #88]	; (8000944 <spi_init_master+0x8c>)
+ 80008ea:	681b      	ldr	r3, [r3, #0]
+ 80008ec:	4a15      	ldr	r2, [pc, #84]	; (8000944 <spi_init_master+0x8c>)
+ 80008ee:	f023 0302 	bic.w	r3, r3, #2
+ 80008f2:	6013      	str	r3, [r2, #0]
+    SPI_CPHA_FIRST_EDG(SPI1);
+ 80008f4:	4b13      	ldr	r3, [pc, #76]	; (8000944 <spi_init_master+0x8c>)
+ 80008f6:	681b      	ldr	r3, [r3, #0]
+ 80008f8:	4a12      	ldr	r2, [pc, #72]	; (8000944 <spi_init_master+0x8c>)
+ 80008fa:	f023 0301 	bic.w	r3, r3, #1
+ 80008fe:	6013      	str	r3, [r2, #0]
+
+    // 6. Khung truyen 8-bit, MSB truoc
+    SPI_DFF_8B(SPI1);
+ 8000900:	4b10      	ldr	r3, [pc, #64]	; (8000944 <spi_init_master+0x8c>)
+ 8000902:	681b      	ldr	r3, [r3, #0]
+ 8000904:	4a0f      	ldr	r2, [pc, #60]	; (8000944 <spi_init_master+0x8c>)
+ 8000906:	f423 6300 	bic.w	r3, r3, #2048	; 0x800
+ 800090a:	6013      	str	r3, [r2, #0]
+    SPI_MSB_FIRST(SPI1);
+ 800090c:	4b0d      	ldr	r3, [pc, #52]	; (8000944 <spi_init_master+0x8c>)
+ 800090e:	681b      	ldr	r3, [r3, #0]
+ 8000910:	4a0c      	ldr	r2, [pc, #48]	; (8000944 <spi_init_master+0x8c>)
+ 8000912:	f023 0380 	bic.w	r3, r3, #128	; 0x80
+ 8000916:	6013      	str	r3, [r2, #0]
+
+    // 7. Quan ly NSS bang phan mem (tranh loi MODF)
+    SPI_SSM_ENABLE(SPI1);
+ 8000918:	4b0a      	ldr	r3, [pc, #40]	; (8000944 <spi_init_master+0x8c>)
+ 800091a:	681b      	ldr	r3, [r3, #0]
+ 800091c:	4a09      	ldr	r2, [pc, #36]	; (8000944 <spi_init_master+0x8c>)
+ 800091e:	f443 7340 	orr.w	r3, r3, #768	; 0x300
+ 8000922:	6013      	str	r3, [r2, #0]
+
+    // 8. Chon che do Master va bat ngoai vi SPI
+    SPI_MODE_MASTER(SPI1);
+ 8000924:	4b07      	ldr	r3, [pc, #28]	; (8000944 <spi_init_master+0x8c>)
+ 8000926:	681b      	ldr	r3, [r3, #0]
+ 8000928:	4a06      	ldr	r2, [pc, #24]	; (8000944 <spi_init_master+0x8c>)
+ 800092a:	f043 0304 	orr.w	r3, r3, #4
+ 800092e:	6013      	str	r3, [r2, #0]
+    SPI_ENABLE(SPI1);
+ 8000930:	4b04      	ldr	r3, [pc, #16]	; (8000944 <spi_init_master+0x8c>)
+ 8000932:	681b      	ldr	r3, [r3, #0]
+ 8000934:	4a03      	ldr	r2, [pc, #12]	; (8000944 <spi_init_master+0x8c>)
+ 8000936:	f043 0340 	orr.w	r3, r3, #64	; 0x40
+ 800093a:	6013      	str	r3, [r2, #0]
+}
+ 800093c:	bf00      	nop
+ 800093e:	bd80      	pop	{r7, pc}
+ 8000940:	40021000 	.word	0x40021000
+ 8000944:	40013000 	.word	0x40013000
+
+08000948 <spi_master_transfer_byte>:
+
+// TODO: Doi kieu tra ve thanh trang thai loi (vd: spi_status_t) va truyen con tro *rx_data de phan biet du lieu nhan voi ma loi timeout
+uint8_t spi_master_transfer_byte(uint8_t tx_data)
+{
+ 8000948:	b480      	push	{r7}
+ 800094a:	b083      	sub	sp, #12
+ 800094c:	af00      	add	r7, sp, #0
+ 800094e:	4603      	mov	r3, r0
+ 8000950:	71fb      	strb	r3, [r7, #7]
+    // TODO: Lay moc thoi gian bat dau tu ham timer (vd: uint32_t start_tick = timer_get_tick();)
+    // Doi bo dem truyen trong (TXE = 1)
+    while (!(SPI1->SR & SPI_SR_TXE_Msk))
+ 8000952:	bf00      	nop
+ 8000954:	4b0b      	ldr	r3, [pc, #44]	; (8000984 <spi_master_transfer_byte+0x3c>)
+ 8000956:	689b      	ldr	r3, [r3, #8]
+ 8000958:	f003 0302 	and.w	r3, r3, #2
+ 800095c:	2b00      	cmp	r3, #0
+ 800095e:	d0f9      	beq.n	8000954 <spi_master_transfer_byte+0xc>
+    {
+        // TODO: Kiem tra (timer_get_tick() - start_tick >= SPI_TIMEOUT_MS) -> tra ve loi timeout
+    }
+
+    // Ghi du lieu vao DR (ep kieu 8-bit de tranh ghi du 16-bit)
+    *(__IO uint8_t *)&SPI1->DR = tx_data;
+ 8000960:	4a09      	ldr	r2, [pc, #36]	; (8000988 <spi_master_transfer_byte+0x40>)
+ 8000962:	79fb      	ldrb	r3, [r7, #7]
+ 8000964:	7013      	strb	r3, [r2, #0]
+
+    // TODO: Cap nhat lai moc thoi gian cho qua trinh nhan (start_tick = timer_get_tick();)
+    // Doi bo dem nhan co du lieu (RXNE = 1)
+    while (!(SPI1->SR & SPI_SR_RXNE_Msk))
+ 8000966:	bf00      	nop
+ 8000968:	4b06      	ldr	r3, [pc, #24]	; (8000984 <spi_master_transfer_byte+0x3c>)
+ 800096a:	689b      	ldr	r3, [r3, #8]
+ 800096c:	f003 0301 	and.w	r3, r3, #1
+ 8000970:	2b00      	cmp	r3, #0
+ 8000972:	d0f9      	beq.n	8000968 <spi_master_transfer_byte+0x20>
+    {
+        // TODO: Kiem tra (timer_get_tick() - start_tick >= SPI_TIMEOUT_MS) -> tra ve loi timeout
+    }
+
+    // Doc DR de lay byte nhan ve dong thoi xoa co RXNE (tranh loi OVR)
+    return *(__IO uint8_t *)&SPI1->DR;
+ 8000974:	4b04      	ldr	r3, [pc, #16]	; (8000988 <spi_master_transfer_byte+0x40>)
+ 8000976:	781b      	ldrb	r3, [r3, #0]
+ 8000978:	b2db      	uxtb	r3, r3
+}
+ 800097a:	4618      	mov	r0, r3
+ 800097c:	370c      	adds	r7, #12
+ 800097e:	46bd      	mov	sp, r7
+ 8000980:	bc80      	pop	{r7}
+ 8000982:	4770      	bx	lr
+ 8000984:	40013000 	.word	0x40013000
+ 8000988:	4001300c 	.word	0x4001300c
+
+0800098c <spi_master_transmit_receive>:
+
+// TODO: Doi kieu tra ve thanh spi_status_t (hoac int) de bao loi len tang tren
+void spi_master_transmit_receive(const uint8_t *tx_buf, uint8_t *rx_buf, uint16_t len)
+{
+ 800098c:	b580      	push	{r7, lr}
+ 800098e:	b086      	sub	sp, #24
+ 8000990:	af00      	add	r7, sp, #0
+ 8000992:	60f8      	str	r0, [r7, #12]
+ 8000994:	60b9      	str	r1, [r7, #8]
+ 8000996:	4613      	mov	r3, r2
+ 8000998:	80fb      	strh	r3, [r7, #6]
+    for (uint16_t i = 0; i < len; i++)
+ 800099a:	2300      	movs	r3, #0
+ 800099c:	82fb      	strh	r3, [r7, #22]
+ 800099e:	e01a      	b.n	80009d6 <spi_master_transmit_receive+0x4a>
+    {
+        // Neu chi doc (tx_buf == NULL), gui byte rac 0xFF de tao xung SCK
+        uint8_t tx_byte = (tx_buf != NULL) ? tx_buf[i] : 0xFF;
+ 80009a0:	68fb      	ldr	r3, [r7, #12]
+ 80009a2:	2b00      	cmp	r3, #0
+ 80009a4:	d004      	beq.n	80009b0 <spi_master_transmit_receive+0x24>
+ 80009a6:	8afb      	ldrh	r3, [r7, #22]
+ 80009a8:	68fa      	ldr	r2, [r7, #12]
+ 80009aa:	4413      	add	r3, r2
+ 80009ac:	781b      	ldrb	r3, [r3, #0]
+ 80009ae:	e000      	b.n	80009b2 <spi_master_transmit_receive+0x26>
+ 80009b0:	23ff      	movs	r3, #255	; 0xff
+ 80009b2:	757b      	strb	r3, [r7, #21]
+
+        // TODO: Kiem tra ma tra ve cua spi_master_transfer_byte(); neu bi timeout thi thoat som va tra ve loi
+        uint8_t rx_byte = spi_master_transfer_byte(tx_byte);
+ 80009b4:	7d7b      	ldrb	r3, [r7, #21]
+ 80009b6:	4618      	mov	r0, r3
+ 80009b8:	f7ff ffc6 	bl	8000948 <spi_master_transfer_byte>
+ 80009bc:	4603      	mov	r3, r0
+ 80009be:	753b      	strb	r3, [r7, #20]
+
+        // Neu chi ghi (rx_buf == NULL), bo qua rx_byte (da duoc doc de xoa RXNE)
+        if (rx_buf != NULL)
+ 80009c0:	68bb      	ldr	r3, [r7, #8]
+ 80009c2:	2b00      	cmp	r3, #0
+ 80009c4:	d004      	beq.n	80009d0 <spi_master_transmit_receive+0x44>
+        {
+            rx_buf[i] = rx_byte;
+ 80009c6:	8afb      	ldrh	r3, [r7, #22]
+ 80009c8:	68ba      	ldr	r2, [r7, #8]
+ 80009ca:	4413      	add	r3, r2
+ 80009cc:	7d3a      	ldrb	r2, [r7, #20]
+ 80009ce:	701a      	strb	r2, [r3, #0]
+    for (uint16_t i = 0; i < len; i++)
+ 80009d0:	8afb      	ldrh	r3, [r7, #22]
+ 80009d2:	3301      	adds	r3, #1
+ 80009d4:	82fb      	strh	r3, [r7, #22]
+ 80009d6:	8afa      	ldrh	r2, [r7, #22]
+ 80009d8:	88fb      	ldrh	r3, [r7, #6]
+ 80009da:	429a      	cmp	r2, r3
+ 80009dc:	d3e0      	bcc.n	80009a0 <spi_master_transmit_receive+0x14>
+        }
+    }
+
+    // TODO: Lay moc thoi gian bat dau cho co BSY (uint32_t start_tick = timer_get_tick();)
+    // Doi SPI hoan tat qua trinh truyen bit cuoi cung truoc khi nha chan CS
+    while (SPI1->SR & SPI_SR_BSY_Msk)
+ 80009de:	bf00      	nop
+ 80009e0:	4b05      	ldr	r3, [pc, #20]	; (80009f8 <spi_master_transmit_receive+0x6c>)
+ 80009e2:	689b      	ldr	r3, [r3, #8]
+ 80009e4:	f003 0380 	and.w	r3, r3, #128	; 0x80
+ 80009e8:	2b00      	cmp	r3, #0
+ 80009ea:	d1f9      	bne.n	80009e0 <spi_master_transmit_receive+0x54>
+    {
+        // TODO: Kiem tra (timer_get_tick() - start_tick >= SPI_TIMEOUT_MS) -> tra ve loi timeout
+    }
+
+    // TODO: Tra ve SPI_OK
+}
+ 80009ec:	bf00      	nop
+ 80009ee:	bf00      	nop
+ 80009f0:	3718      	adds	r7, #24
+ 80009f2:	46bd      	mov	sp, r7
+ 80009f4:	bd80      	pop	{r7, pc}
+ 80009f6:	bf00      	nop
+ 80009f8:	40013000 	.word	0x40013000
+
+080009fc <Reset_Handler>:
+
+  .section .text.Reset_Handler
+  .weak Reset_Handler
+  .type Reset_Handler, %function
+Reset_Handler:
+  ldr   r0, =_estack
+ 80009fc:	480d      	ldr	r0, [pc, #52]	; (8000a34 <LoopForever+0x2>)
+  mov   sp, r0          /* set stack pointer */
+ 80009fe:	4685      	mov	sp, r0
+/* Call the clock system initialization function.*/
+  bl  SystemInit
+ 8000a00:	f3af 8000 	nop.w
+
+/* Copy the data segment initializers from flash to SRAM */
+  ldr r0, =_sdata
+ 8000a04:	480c      	ldr	r0, [pc, #48]	; (8000a38 <LoopForever+0x6>)
+  ldr r1, =_edata
+ 8000a06:	490d      	ldr	r1, [pc, #52]	; (8000a3c <LoopForever+0xa>)
+  ldr r2, =_sidata
+ 8000a08:	4a0d      	ldr	r2, [pc, #52]	; (8000a40 <LoopForever+0xe>)
+  movs r3, #0
+ 8000a0a:	2300      	movs	r3, #0
+  b LoopCopyDataInit
+ 8000a0c:	e002      	b.n	8000a14 <LoopCopyDataInit>
+
+08000a0e <CopyDataInit>:
+
+CopyDataInit:
+  ldr r4, [r2, r3]
+ 8000a0e:	58d4      	ldr	r4, [r2, r3]
+  str r4, [r0, r3]
+ 8000a10:	50c4      	str	r4, [r0, r3]
+  adds r3, r3, #4
+ 8000a12:	3304      	adds	r3, #4
+
+08000a14 <LoopCopyDataInit>:
+
+LoopCopyDataInit:
+  adds r4, r0, r3
+ 8000a14:	18c4      	adds	r4, r0, r3
+  cmp r4, r1
+ 8000a16:	428c      	cmp	r4, r1
+  bcc CopyDataInit
+ 8000a18:	d3f9      	bcc.n	8000a0e <CopyDataInit>
+
+/* Zero fill the bss segment. */
+  ldr r2, =_sbss
+ 8000a1a:	4a0a      	ldr	r2, [pc, #40]	; (8000a44 <LoopForever+0x12>)
+  ldr r4, =_ebss
+ 8000a1c:	4c0a      	ldr	r4, [pc, #40]	; (8000a48 <LoopForever+0x16>)
+  movs r3, #0
+ 8000a1e:	2300      	movs	r3, #0
+  b LoopFillZerobss
+ 8000a20:	e001      	b.n	8000a26 <LoopFillZerobss>
+
+08000a22 <FillZerobss>:
+
+FillZerobss:
+  str  r3, [r2]
+ 8000a22:	6013      	str	r3, [r2, #0]
+  adds r2, r2, #4
+ 8000a24:	3204      	adds	r2, #4
+
+08000a26 <LoopFillZerobss>:
+
+LoopFillZerobss:
+  cmp r2, r4
+ 8000a26:	42a2      	cmp	r2, r4
+  bcc FillZerobss
+ 8000a28:	d3fb      	bcc.n	8000a22 <FillZerobss>
+
+/* Call static constructors */
+  bl __libc_init_array
+ 8000a2a:	f000 f811 	bl	8000a50 <__libc_init_array>
+/* Call the application's entry point.*/
+  bl main
+ 8000a2e:	f7ff fb9f 	bl	8000170 <main>
+
+08000a32 <LoopForever>:
+
+LoopForever:
+  b LoopForever
+ 8000a32:	e7fe      	b.n	8000a32 <LoopForever>
+  ldr   r0, =_estack
+ 8000a34:	20005000 	.word	0x20005000
+  ldr r0, =_sdata
+ 8000a38:	20000000 	.word	0x20000000
+  ldr r1, =_edata
+ 8000a3c:	20000008 	.word	0x20000008
+  ldr r2, =_sidata
+ 8000a40:	08000ab8 	.word	0x08000ab8
+  ldr r2, =_sbss
+ 8000a44:	20000008 	.word	0x20000008
+  ldr r4, =_ebss
+ 8000a48:	20000034 	.word	0x20000034
+
+08000a4c <ADC1_2_IRQHandler>:
+ * @retval : None
+*/
+  .section .text.Default_Handler,"ax",%progbits
+Default_Handler:
+Infinite_Loop:
+  b Infinite_Loop
+ 8000a4c:	e7fe      	b.n	8000a4c <ADC1_2_IRQHandler>
+	...
+
+08000a50 <__libc_init_array>:
+ 8000a50:	b570      	push	{r4, r5, r6, lr}
+ 8000a52:	2600      	movs	r6, #0
+ 8000a54:	4d0c      	ldr	r5, [pc, #48]	; (8000a88 <__libc_init_array+0x38>)
+ 8000a56:	4c0d      	ldr	r4, [pc, #52]	; (8000a8c <__libc_init_array+0x3c>)
+ 8000a58:	1b64      	subs	r4, r4, r5
+ 8000a5a:	10a4      	asrs	r4, r4, #2
+ 8000a5c:	42a6      	cmp	r6, r4
+ 8000a5e:	d109      	bne.n	8000a74 <__libc_init_array+0x24>
+ 8000a60:	f000 f81a 	bl	8000a98 <_init>
+ 8000a64:	2600      	movs	r6, #0
+ 8000a66:	4d0a      	ldr	r5, [pc, #40]	; (8000a90 <__libc_init_array+0x40>)
+ 8000a68:	4c0a      	ldr	r4, [pc, #40]	; (8000a94 <__libc_init_array+0x44>)
+ 8000a6a:	1b64      	subs	r4, r4, r5
+ 8000a6c:	10a4      	asrs	r4, r4, #2
+ 8000a6e:	42a6      	cmp	r6, r4
+ 8000a70:	d105      	bne.n	8000a7e <__libc_init_array+0x2e>
+ 8000a72:	bd70      	pop	{r4, r5, r6, pc}
+ 8000a74:	f855 3b04 	ldr.w	r3, [r5], #4
+ 8000a78:	4798      	blx	r3
+ 8000a7a:	3601      	adds	r6, #1
+ 8000a7c:	e7ee      	b.n	8000a5c <__libc_init_array+0xc>
+ 8000a7e:	f855 3b04 	ldr.w	r3, [r5], #4
+ 8000a82:	4798      	blx	r3
+ 8000a84:	3601      	adds	r6, #1
+ 8000a86:	e7f2      	b.n	8000a6e <__libc_init_array+0x1e>
+ 8000a88:	08000ab0 	.word	0x08000ab0
+ 8000a8c:	08000ab0 	.word	0x08000ab0
+ 8000a90:	08000ab0 	.word	0x08000ab0
+ 8000a94:	08000ab4 	.word	0x08000ab4
+
+08000a98 <_init>:
+ 8000a98:	b5f8      	push	{r3, r4, r5, r6, r7, lr}
+ 8000a9a:	bf00      	nop
+ 8000a9c:	bcf8      	pop	{r3, r4, r5, r6, r7}
+ 8000a9e:	bc08      	pop	{r3}
+ 8000aa0:	469e      	mov	lr, r3
+ 8000aa2:	4770      	bx	lr
+
+08000aa4 <_fini>:
+ 8000aa4:	b5f8      	push	{r3, r4, r5, r6, r7, lr}
+ 8000aa6:	bf00      	nop
+ 8000aa8:	bcf8      	pop	{r3, r4, r5, r6, r7}
+ 8000aaa:	bc08      	pop	{r3}
+ 8000aac:	469e      	mov	lr, r3
+ 8000aae:	4770      	bx	lr

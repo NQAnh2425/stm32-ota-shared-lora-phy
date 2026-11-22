@@ -1,0 +1,8 @@
+"./Core/Src/main.o"
+"./Core/Src/syscalls.o"
+"./Core/Src/sysmem.o"
+"./LoRa_PHY/Peripherals/Src/gpio.o"
+"./LoRa_PHY/Peripherals/Src/rcc.o"
+"./LoRa_PHY/Peripherals/Src/spi.o"
+"./LoRa_PHY/Src/lora_phy_api.o"
+"./Startup/startup_stm32f103c8tx.o"

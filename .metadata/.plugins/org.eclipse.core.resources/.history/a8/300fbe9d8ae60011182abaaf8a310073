@@ -1,0 +1,25 @@
+/*
+ * spi.h
+ *
+ *  Created on: Nov 22, 2026
+ *      Author: Admin
+ */
+
+#ifndef PERIPHERALS_INC_SPI_H_
+#define PERIPHERALS_INC_SPI_H_
+
+#include "mcu.h"
+#include "gpio.h"
+#include "rcc.h"
+
+
+void spi_reconfig(void);
+
+void spi_config(void);
+
+void spi_master_transmit_receive(void);
+
+
+
+
+#endif /* PERIPHERALS_INC_SPI_H_ */

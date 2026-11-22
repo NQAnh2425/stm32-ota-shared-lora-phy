@@ -1,0 +1,9 @@
+../LoRa_PHY/Peripherals/Src/gpio.c:33:13:gpio_port_clock_enable	16	static
+../LoRa_PHY/Peripherals/Src/gpio.c:50:13:gpio_set_pin_mode	32	static
+../LoRa_PHY/Peripherals/Src/gpio.c:122:13:gpio_set_pin_speed	32	static
+../LoRa_PHY/Peripherals/Src/gpio.c:161:13:gpio_set_pin_pull	16	static
+../LoRa_PHY/Peripherals/Src/gpio.c:185:13:gpio_set_alt_func	24	static
+../LoRa_PHY/Peripherals/Src/gpio.c:245:6:gpio_pin_config	16	static
+../LoRa_PHY/Peripherals/Src/gpio.c:290:6:gpio_write_pin	16	static
+../LoRa_PHY/Peripherals/Src/gpio.c:315:9:gpio_read_pin	16	static
+../LoRa_PHY/Peripherals/Src/gpio.c:333:6:gpio_toggle_pin	24	static
