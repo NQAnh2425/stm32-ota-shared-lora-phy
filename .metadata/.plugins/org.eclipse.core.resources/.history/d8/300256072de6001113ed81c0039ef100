@@ -1,0 +1,267 @@
+/*
+ * gpio.c
+ *
+ * Implements function definitions for initializing and managing General-Purpose Input/Output (GPIO) pins.
+ * This file provides a comprehensive set of functionalities to configure GPIO pins including setting their
+ * modes (Input, Output, Alternate Function, Analog), output types (Push-Pull, Open-Drain), speed, and pull-up/
+ * pull-down settings. It also includes functions for reading, writing, and toggling pin states.
+ *
+ */
+
+#include "gpio.h"
+#include "rcc_def.h"
+
+#define GPIO_CF_INPUT_ANALOG       0x0U
+#define GPIO_CF_INPUT_FLOATING     0x4U
+#define GPIO_CF_INPUT_PU_PD        0x8U
+
+#define GPIO_CF_OUTPUT_PP          0x1U
+#define GPIO_CF_OUTPUT_OD          0x5U
+
+#define GPIO_CF_AF_OUTPUT_PP       0x9U
+#define GPIO_CF_AF_OUTPUT_OD       0xDU
+
+/**
+ * Sets the GPIO mode (Input, Output, AltFunc, Analog) for the specified port and pin.
+ * @param port Pointer to the GPIOx port.
+ * @param pin The number of the pin in the specified port to be configured.
+ *            Should be a value from 0 to 15 for GPIO pins GPIO_PIN_0 to GPIO_PIN_15.
+ * @param mode Specifies the operating mode for the selected pin.
+ *             This parameter can be a value of GPIO_Mode_e enumeration:
+ *               - GPIO_MODE_INPUT:   Set pin as Input
+ *               - GPIO_MODE_OUTPUT:  Set pin as General Purpose Output
+ *               - GPIO_MODE_ALTFUNC: Set pin to Alternate Function
+ *               - GPIO_MODE_ANALOG:  Set pin as Analog mode
+ */
+static void gpio_set_pin_mode(GPIO_TypeDef *port, gpio_num_e pin, gpio_mode_e mode)
+{
+    volatile uint32_t *ptr;
+    uint32_t shift;
+    uint32_t config;
+
+    if (pin > 15U)
+    {
+        return;
+    }
+
+    /* Select CRL or CRH */
+    if (pin < 8U)
+    {
+        ptr = &(port->CRL);
+        shift = (uint32_t)pin * 4U;
+    }
+    else
+    {
+        ptr = &(port->CRH);
+        shift = ((uint32_t)pin - 8U) * 4U;
+    }
+
+    /* Determine configuration */
+    switch (mode)
+    {
+        case GPIO_MODE_INPUT_ANALOG:
+            config = GPIO_CF_INPUT_ANALOG;
+            break;
+
+        case GPIO_MODE_INPUT_FLOATING:
+            config = GPIO_CF_INPUT_FLOATING;
+            break;
+
+        case GPIO_MODE_INPUT_PU_PD:
+            config = GPIO_CF_INPUT_PU_PD;
+            break;
+
+        case GPIO_MODE_OUTPUT_PP:
+            config = GPIO_CF_OUTPUT_PP;
+            break;
+
+        case GPIO_MODE_OUTPUT_OD:
+            config = GPIO_CF_OUTPUT_OD;
+            break;
+
+        case GPIO_MODE_ALTFUNC_OUTPUT_PP:
+            config = GPIO_CF_AF_OUTPUT_PP;
+            break;
+
+        case GPIO_MODE_ALTFUNC_OUTPUT_OD:
+            config = GPIO_CF_AF_OUTPUT_OD;
+            break;
+
+        default:
+            return;
+    }
+
+    /* Clear current pin configuration */
+    *ptr &= ~(0xFU << shift);
+
+    /* Apply new configuration */
+    *ptr |= (config << shift);
+}
+
+/**
+ * Sets the operating speed of a GPIO output pin.
+ * The speed setting controls the rate at which the pin can change state,
+ * affecting the rise and fall times of the signal. This is particularly
+ * important for high-frequency digital interfaces.
+ */
+static void gpio_set_pin_speed(GPIO_TypeDef *port,
+                               gpio_num_e pin,
+                               gpio_speed_e speed)
+{
+    volatile uint32_t *ptr;
+    uint32_t shift;
+
+    /* Validate parameters */
+    if ((pin > 15U) ||
+        ((speed != GPIO_SPEED_LOW) &&
+         (speed != GPIO_SPEED_MEDIUM) &&
+         (speed != GPIO_SPEED_HIGH)))
+    {
+        return;
+    }
+
+    /* Select CRL or CRH */
+    if (pin < 8U)
+    {
+        ptr = &(port->CRL);
+        shift = (uint32_t)pin * 4U;
+    }
+    else
+    {
+        ptr = &(port->CRH);
+        shift = ((uint32_t)pin - 8U) * 4U;
+    }
+
+    /* Clear MODE[1:0] */
+    *ptr &= ~(0x3U << shift);
+
+    /* Configure MODE[1:0] */
+    *ptr |= ((uint32_t)speed << shift);
+}
+
+/**
+ * Sets the output type of the GPIO pin as either Push-Pull or Open Drain.
+ * The output type determines how the pin drives its output value. Push-Pull represents
+ * a typical output driving high and low, while Open Drain can only pull the line low,
+ * allowing the line to be pulled high by an external source.
+ *
+ * @param port Pointer to the GPIOx port.
+ * @param pin The number of the pin in the specified port to be configured.
+ *            Should be a value from 0 to 15 for GPIO pins GPIO_PIN_0 to GPIO_PIN_15.
+ * @param output_type Specifies the output type for the GPIO pin.
+ *                    This parameter can be a value of GPIO_OutputType_e enumeration:
+ *                      - GPIO_OUTPUT_PUSHPULL: Set the pin in push-pull mode.
+ *                      - GPIO_OUTPUT_OPENDRAIN: Set the pin in open-drain mode.
+ */
+static void gpio_set_output_type(GPIO_TypeDef *port, gpio_num_e pin, gpio_out_type_e output_type)
+{
+  // Clear the output type (Push-Pull)
+  port->OTYPER &= ~(0x1UL << pin);
+
+  if (output_type == GPIO_OUTPUT_OPENDRAIN)
+  {
+    port->OTYPER |= (1 << pin);
+  }
+}
+
+/**
+ * Configures a GPIO pin with specified settings including mode, speed, output type, etc.
+ * This is a comprehensive function that covers all basic aspects of GPIO pin configuration.
+ *
+ * @param port Pointer to the GPIOx port.
+ * @param pin The number of the pin in the specified port to be configured.
+ *            Should be a value from 0 to 15, corresponding to GPIO_PIN_0 to GPIO_PIN_15.
+ * @param mode Specifies the operating mode of the pin (e.g., Input, Output, Alt Function, Analog).
+ * @param alternate Specifies the alternate function to be assigned to the pin, if needed.
+ *                  This is relevant only when the mode is set to Alternate Function.
+ * @param out_type Specifies the output type (Push-Pull or Open Drain) for the pin.
+ * @param speed Specifies the speed for the pin if it's configured as an output.
+ * @param pull Specifies whether to enable internal pull-up or pull-down resistors.
+ *
+ * Note: This function combines several individual GPIO configuration functions into one,
+ *       making it convenient to configure a pin with multiple settings in a single call.
+ */
+static void gpio_pin_config(GPIO_TypeDef *port, gpio_num_e pin, gpio_mode_e mode, gpio_alt_e alternate,
+                            gpio_out_type_e out_type, gpio_speed_e speed, gpio_pull_e pull)
+{
+  // Set IO direction mode (Input, Output, Alternate, or Analog)
+  gpio_set_pin_mode(port, pin, mode);
+
+  // In case Mode is GPIO_MODE_ALTFUNC, set the Alternate Function
+  if ((mode == GPIO_MODE_ALTFUNC) && (alternate != GPIO_AF_NONE))
+  {
+    gpio_set_alt_function(port, pin, alternate);
+  }
+
+  // In case of Output or Alternate Function, configure the Speed & Output Type
+  if ((mode == GPIO_MODE_OUTPUT) || (mode == GPIO_MODE_ALTFUNC))
+  {
+    // Configure Speed
+    gpio_set_pin_speed(port, pin, speed);
+
+    // Configure Output Type
+    gpio_set_output_type(port, pin, out_type);
+  }
+
+  // In case Mode is not Analog, activate Pull-up or Pull down resistor
+  if (mode != GPIO_MODE_ANALOG)
+  {
+    gpio_set_pin_pull(port, pin, pull);
+  }
+}
+
+void gpio_init(void)
+{
+	// enable rcc
+
+	// config
+}
+
+void gpio_write_pin(GPIO_TypeDef *port, gpio_num_e pin, gpio_pin_state_e pin_state)
+{
+  // Set or reset the specified pin
+  if (pin_state != GPIO_PIN_RESET)
+  {
+    // Set the pin (turn on)
+    port->BSRR = (0x1UL << pin);
+  }
+  else
+  {
+    // Reset the pin (turn off)
+    port->BSRR = (0x1UL << (pin + 16));
+  }
+}
+
+gpio_pin_state_e gpio_read_pin(GPIO_TypeDef *port, gpio_num_e pin)
+{
+  gpio_pin_state_e pin_state;
+
+  // Check the state of the pin
+  if ((port->IDR & (0x1UL << pin)) != GPIO_PIN_RESET)
+  {
+    pin_state = GPIO_PIN_SET;   // Pin is in high state
+  }
+  else
+  {
+    pin_state = GPIO_PIN_RESET; // Pin is in low state
+  }
+
+  return pin_state;
+}
+
+void gpio_toggle_pin(GPIO_TypeDef *port, gpio_num_e pin)
+{
+  // Use the gpio_read_pin function to check the current state of the pin
+  if (gpio_read_pin(port, pin) == GPIO_PIN_SET)
+  {
+    gpio_write_pin(port, pin, GPIO_PIN_RESET);
+  }
+  else
+  {
+    gpio_write_pin(port, pin, GPIO_PIN_SET);
+  }
+}
+
+
+
+

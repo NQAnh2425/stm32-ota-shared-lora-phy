@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename resource &apos;001 lora_phy/LoRa_PHY/Peripherals/Inc/GPIO.h&apos; to &apos;gpio.h&apos;" description="Rename resource &apos;GPIO.h&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="LoRa_PHY/Peripherals/Inc/GPIO.h" name="gpio.h" stamp="1795310916183" updateReferences="true"/>
+</session>

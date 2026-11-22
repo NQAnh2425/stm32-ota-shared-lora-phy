@@ -114,7 +114,7 @@ Discarded input sections
                 0x0000000000000000       0x2c ./Core/Src/main.o
  .text.Error_Handler
                 0x0000000000000000        0xa ./Core/Src/main.o
- .debug_info    0x0000000000000000      0x7e0 ./Core/Src/main.o
+ .debug_info    0x0000000000000000      0x7e1 ./Core/Src/main.o
  .debug_abbrev  0x0000000000000000      0x215 ./Core/Src/main.o
  .debug_aranges
                 0x0000000000000000       0x38 ./Core/Src/main.o
@@ -2469,8 +2469,8 @@ LOAD linker stubs
 LOAD C:/ST/STM32CubeIDE_1.13.1/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.11.3.rel1.win32_1.1.0.202305231506/tools/bin/../lib/gcc/arm-none-eabi/11.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc.a
 LOAD C:/ST/STM32CubeIDE_1.13.1/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.11.3.rel1.win32_1.1.0.202305231506/tools/bin/../lib/gcc/arm-none-eabi/11.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libm.a
 
-.debug_info     0x0000000000000000      0x557
- .debug_info    0x0000000000000000      0x557 ./Inc/lora_phy_api.o
+.debug_info     0x0000000000000000      0x558
+ .debug_info    0x0000000000000000      0x558 ./Inc/lora_phy_api.o
 
 .debug_abbrev   0x0000000000000000      0x169
  .debug_abbrev  0x0000000000000000      0x169 ./Inc/lora_phy_api.o

@@ -1,0 +1,62 @@
+/*
+ * spi.c
+ *
+ *  Created on: Nov 22, 2026
+ *      Author: Admin
+ */
+
+#include "spi.h"
+
+
+void spi_init_master(void);
+
+void spi_master_transmit_receive(void);
+
+
+/* Baud rate prescaler selections */
+#define SPI_CR1_BR_DIV2                  (0x0UL << SPI_CR1_BR_Pos)
+#define SPI_CR1_BR_DIV4                  (0x1UL << SPI_CR1_BR_Pos)
+#define SPI_CR1_BR_DIV8                  (0x2UL << SPI_CR1_BR_Pos)
+#define SPI_CR1_BR_DIV16                 (0x3UL << SPI_CR1_BR_Pos)
+#define SPI_CR1_BR_DIV32                 (0x4UL << SPI_CR1_BR_Pos)
+#define SPI_CR1_BR_DIV64                 (0x5UL << SPI_CR1_BR_Pos)
+#define SPI_CR1_BR_DIV128                (0x6UL << SPI_CR1_BR_Pos)
+#define SPI_CR1_BR_DIV256                (0x7UL << SPI_CR1_BR_Pos)
+
+
+/**
+ * Pin configure
+ */
+static spi_pin_config(void)
+{
+	gpio_pin_config(SCK_port, SCK_pin, GPIO_MODE_ALTFUNC_OUTPUT_PP, GPIO_AF_NONE,\
+			GPIO_OTYPE_PP,GPIO_SPEED_MEDIUM, GPIO_PULL_NONE);
+	gpio_pin_config(MOSI_port, MOSI_pin, GPIO_MODE_ALTFUNC_OUTPUT_PP, GPIO_AF_NONE,\
+			GPIO_OTYPE_PP,GPIO_SPEED_MEDIUM, GPIO_PULL_NONE);
+	gpio_pin_config(MISO_port, MISO_pin, GPIO_MODE_ALTFUNC_OUTPUT_OD, GPIO_AF_NONE,\
+			GPIO_OTYPE_OD,GPIO_SPEED_MEDIUM, GPIO_PULL_NONE);
+	gpio_pin_config(CS_port, CS_pin, GPIO_MODE_ALTFUNC_OUTPUT_PP, GPIO_AF_NONE,\
+			GPIO_OTYPE_PP,GPIO_SPEED_MEDIUM, GPIO_PULL_NONE);
+}
+
+// configure baudrate
+static void spi_baudrate_config(void)
+{
+	// get pclk2 frequency
+	uint32_t pclk2 = lora_phy_rcc_get_pclk2_freq();
+	if(pclk2/18000000 >= 1)
+	{
+		SPI1->CR1 &= ~SPI_CR1_BR_Msk;
+		SPI1->CR1 |= SPI_CR1_BR_DIV8;
+	}
+
+}
+
+// todo: select mode
+static void spi_init_master(void)
+{
+
+}
+
+// todo: select format 8/16 bits
+

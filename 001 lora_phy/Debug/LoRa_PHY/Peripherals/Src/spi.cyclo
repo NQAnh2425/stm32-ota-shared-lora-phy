@@ -1,0 +1,5 @@
+../LoRa_PHY/Peripherals/Src/spi.c:52:13:spi_pin_config	1
+../LoRa_PHY/Peripherals/Src/spi.c:73:13:spi_baudrate_config	3
+../LoRa_PHY/Peripherals/Src/spi.c:92:6:spi_init_master	1
+../LoRa_PHY/Peripherals/Src/spi.c:125:9:spi_master_transfer_byte	3
+../LoRa_PHY/Peripherals/Src/spi.c:149:6:spi_master_transmit_receive	5
