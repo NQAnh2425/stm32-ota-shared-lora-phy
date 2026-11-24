@@ -1,5 +1,6 @@
 ../LoRa_PHY/Peripherals/Src/spi.c:52:13:spi_pin_config	24	static
 ../LoRa_PHY/Peripherals/Src/spi.c:73:13:spi_baudrate_config	16	static
 ../LoRa_PHY/Peripherals/Src/spi.c:92:6:spi_init_master	8	static
-../LoRa_PHY/Peripherals/Src/spi.c:125:9:spi_master_transfer_byte	16	static
-../LoRa_PHY/Peripherals/Src/spi.c:149:6:spi_master_transmit_receive	32	static
+../LoRa_PHY/Peripherals/Src/spi.c:125:14:spi_master_transfer_byte	24	static
+../LoRa_PHY/Peripherals/Src/spi.c:158:14:spi_master_transmit_receive	32	static
+../LoRa_PHY/Peripherals/Src/spi.c:196:14:spi_master_receive	16	static

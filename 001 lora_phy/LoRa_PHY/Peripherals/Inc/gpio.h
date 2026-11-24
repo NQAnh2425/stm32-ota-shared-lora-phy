@@ -215,5 +215,6 @@ gpio_pin_state_e gpio_read_pin(GPIO_TypeDef *port, gpio_num_e pin);
  */
 void gpio_toggle_pin(GPIO_TypeDef *port, gpio_num_e pin);
 
+void gpio_init(void);
 
 #endif /* INC_GPIO_H_ */

@@ -1,0 +1,179 @@
+2026-11-24 08:18:57,873 [INFO] MainUpdater:2868 - connection check result : 10
+2026-11-24 08:18:57,886 [INFO] MainUpdater:2868 - connection check result : 10
+2026-11-24 08:18:57,988 [INFO] MicroXplorer:468 - Change Database Path : 
+2026-11-24 08:18:57,989 [INFO] MicroXplorer:498 - Change Database Version : DB.6.0.91
+2026-11-24 08:18:58,030 [WARN] ThirdParty:871 - waiting for thirdparty lock release [close project]
+2026-11-24 08:18:58,030 [INFO] ThirdParty:873 - entering critical section [close project]
+2026-11-24 08:18:58,030 [INFO] ThirdParty:883 - exiting critical section [close project]
+2026-11-24 08:18:58,032 [INFO] PinOutPanel:1499 - setPackage(No Configuration,No Configuration)
+2026-11-24 08:18:58,041 [INFO] UtilMem:75 - Begin LoadConfig() Used Memory: 851269496 Bytes (1073741824)
+2026-11-24 08:18:58,041 [INFO] MicroXplorer:468 - Change Database Path : 
+2026-11-24 08:18:58,042 [INFO] MicroXplorer:498 - Change Database Version : DB.6.0.91
+2026-11-24 08:18:58,042 [INFO] OpenFileManager:308 - Change cursor
+2026-11-24 08:18:58,050 [INFO] Mcu:1946 - Initializing MCU STM32F103C(8-B)Tx STM32F103C8Tx STM32F103C8T6
+2026-11-24 08:18:58,414 [INFO] Context:659 - Trying to add GPIOservice into a context  which must be forbidden
+2026-11-24 08:18:58,557 [INFO] RtosManager:555 - Registered RTOS mode: class=CMSIS, group=RTOS, mode=CMSIS_V1, owner=FREERTOS
+2026-11-24 08:18:58,557 [INFO] RtosManager:555 - Registered RTOS mode: class=CMSIS, group=RTOS2, mode=CMSIS_V2, owner=FREERTOS
+2026-11-24 08:18:58,557 [INFO] RtosManager:555 - Registered RTOS mode: class=RTOS, group=Core, mode=CMSIS_V1, owner=FREERTOS
+2026-11-24 08:18:58,557 [INFO] RtosManager:555 - Registered RTOS mode: class=RTOS, group=Core, mode=CMSIS_V2, owner=FREERTOS
+2026-11-24 08:18:58,557 [WARN] ModelIntegratedComponent:184 - Missing modes for component STMicroelectronics:FreeRTOS:0.0.1:STMicroelectronics:RTOS:FreeRTOS:Core:::10.2.0:
+2026-11-24 08:18:58,621 [WARN] ModelIntegratedComponent:63 - No mode defined for component null
+2026-11-24 08:18:58,621 [WARN] ModelIntegratedComponent:63 - No mode defined for component null
+2026-11-24 08:18:58,622 [WARN] ModelIntegratedComponent:63 - No mode defined for component null
+2026-11-24 08:18:58,622 [WARN] ModelIntegratedComponent:63 - No mode defined for component null
+2026-11-24 08:18:58,622 [WARN] ModelIntegratedComponent:63 - No mode defined for component null
+2026-11-24 08:18:58,622 [WARN] ModelIntegratedComponent:63 - No mode defined for component null
+2026-11-24 08:18:58,622 [WARN] ModelIntegratedComponent:63 - No mode defined for component null
+2026-11-24 08:18:58,622 [WARN] ModelIntegratedComponent:63 - No mode defined for component null
+2026-11-24 08:18:58,622 [WARN] ModelIntegratedComponent:63 - No mode defined for component null
+2026-11-24 08:18:58,622 [WARN] ModelIntegratedComponent:63 - No mode defined for component null
+2026-11-24 08:18:58,622 [WARN] ModelIntegratedComponent:63 - No mode defined for component null
+2026-11-24 08:18:58,622 [WARN] ModelIntegratedComponent:63 - No mode defined for component null
+2026-11-24 08:18:58,622 [WARN] ModelIntegratedComponent:63 - No mode defined for component null
+2026-11-24 08:18:58,622 [WARN] ModelIntegratedComponent:63 - No mode defined for component null
+2026-11-24 08:18:58,622 [WARN] ModelIntegratedComponent:63 - No mode defined for component null
+2026-11-24 08:18:58,622 [WARN] ModelIntegratedComponent:63 - No mode defined for component null
+2026-11-24 08:18:58,622 [WARN] ModelIntegratedComponent:63 - No mode defined for component null
+2026-11-24 08:18:58,622 [WARN] ModelIntegratedComponent:63 - No mode defined for component null
+2026-11-24 08:18:58,622 [WARN] ModelIntegratedComponent:63 - No mode defined for component null
+2026-11-24 08:18:58,622 [WARN] ModelIntegratedComponent:63 - No mode defined for component null
+2026-11-24 08:18:58,622 [WARN] ModelIntegratedComponent:63 - No mode defined for component null
+2026-11-24 08:18:58,622 [WARN] ModelIntegratedComponent:63 - No mode defined for component null
+2026-11-24 08:18:58,622 [WARN] ModelIntegratedComponent:63 - No mode defined for component null
+2026-11-24 08:18:58,623 [WARN] ModelIntegratedComponent:63 - No mode defined for component null
+2026-11-24 08:18:58,623 [WARN] ModelIntegratedComponent:63 - No mode defined for component null
+2026-11-24 08:18:58,623 [WARN] ModelIntegratedComponent:63 - No mode defined for component null
+2026-11-24 08:18:58,623 [WARN] ModelIntegratedComponent:63 - No mode defined for component null
+2026-11-24 08:18:58,623 [WARN] ModelIntegratedComponent:63 - No mode defined for component null
+2026-11-24 08:18:58,623 [WARN] ModelIntegratedComponent:63 - No mode defined for component null
+2026-11-24 08:18:58,623 [WARN] ModelIntegratedComponent:63 - No mode defined for component null
+2026-11-24 08:18:58,623 [WARN] ModelIntegratedComponent:63 - No mode defined for component null
+2026-11-24 08:18:58,623 [WARN] ModelIntegratedComponent:63 - No mode defined for component null
+2026-11-24 08:18:58,623 [WARN] ModelIntegratedComponent:63 - No mode defined for component null
+2026-11-24 08:18:58,694 [INFO] ThirdPartyModel:298 - Start build external matchings
+2026-11-24 08:18:58,956 [INFO] ThirdPartyModel:316 - End build external matchings
+2026-11-24 08:18:59,100 [INFO] UtilMem:75 - End LoadConfig() Used Memory: 874339320 Bytes (1073741824)
+2026-11-24 08:18:59,124 [WARN] ThirdParty:833 - waiting for thirdparty lock release [change project]
+2026-11-24 08:18:59,124 [INFO] ThirdParty:835 - entering critical section [change project]
+2026-11-24 08:18:59,124 [INFO] ThirdParty:1030 - CMSIS Pack Vendor :STMicroelectronics X-CUBE-AZRTOS-H7 3.5.0
+2026-11-24 08:18:59,124 [INFO] ThirdParty:1030 - CMSIS Pack Vendor :STMicroelectronics USBPD 4.1
+2026-11-24 08:18:59,124 [INFO] ThirdParty:1030 - CMSIS Pack Vendor :STMicroelectronics USB_HOST 2.0.0
+2026-11-24 08:18:59,124 [INFO] ThirdParty:1030 - CMSIS Pack Vendor :STMicroelectronics FP-ATR-ASTRA1 2.0.3
+2026-11-24 08:18:59,124 [INFO] ThirdParty:1030 - CMSIS Pack Vendor :STMicroelectronics X-CUBE-AZRTOS-F4 1.1.0
+2026-11-24 08:18:59,124 [INFO] ThirdParty:1030 - CMSIS Pack Vendor :STMicroelectronics LIBJPEG 8.0.0
+2026-11-24 08:18:59,124 [INFO] ThirdParty:1030 - CMSIS Pack Vendor :STMicroelectronics FP-ATR-ASTRA1 2.0.2
+2026-11-24 08:18:59,124 [INFO] ThirdParty:1030 - CMSIS Pack Vendor :STMicroelectronics X-CUBE-SMBUS 2.1.0
+2026-11-24 08:18:59,124 [INFO] ThirdParty:1030 - CMSIS Pack Vendor :wolfSSL I-CUBE-wolfMQTT 1.19.2
+2026-11-24 08:18:59,125 [INFO] ThirdParty:1030 - CMSIS Pack Vendor :STMicroelectronics USB_DEVICE 3.0.0
+2026-11-24 08:18:59,125 [INFO] ThirdParty:1030 - CMSIS Pack Vendor :STMicroelectronics X-CUBE-AZRTOS-F7 1.1.0
+2026-11-24 08:18:59,125 [INFO] ThirdParty:1030 - CMSIS Pack Vendor :STMicroelectronics X-CUBE-TOUCHGFX 4.27.0
+2026-11-24 08:18:59,125 [INFO] ThirdParty:1030 - CMSIS Pack Vendor :STMicroelectronics USB_DEVICE 2.0.0
+2026-11-24 08:18:59,125 [INFO] ThirdParty:1030 - CMSIS Pack Vendor :STMicroelectronics X-CUBE-ALGOBUILD 1.5.0
+2026-11-24 08:18:59,125 [INFO] ThirdParty:1030 - CMSIS Pack Vendor :STMicroelectronics FreeRTOS 0.0.1
+2026-11-24 08:18:59,125 [INFO] ThirdParty:1030 - CMSIS Pack Vendor :STMicroelectronics X-CUBE-AZRTOS-H7RS 1.3.0
+2026-11-24 08:18:59,125 [INFO] ThirdParty:1030 - CMSIS Pack Vendor :STMicroelectronics X-CUBE-AZRTOS-G0 1.1.0
+2026-11-24 08:18:59,125 [INFO] ThirdParty:1030 - CMSIS Pack Vendor :STMicroelectronics X-CUBE-NFC4 3.0.0
+2026-11-24 08:18:59,125 [INFO] ThirdParty:1030 - CMSIS Pack Vendor :STMicroelectronics X-CUBE-SUBG2 5.0.0
+2026-11-24 08:18:59,125 [INFO] ThirdParty:1030 - CMSIS Pack Vendor :STMicroelectronics STM32_WPAN 1.0.0
+2026-11-24 08:18:59,125 [INFO] ThirdParty:1030 - CMSIS Pack Vendor :STMicroelectronics lwIP 2.0.3
+2026-11-24 08:18:59,125 [INFO] ThirdParty:1030 - CMSIS Pack Vendor :STMicroelectronics X-CUBE-MEMS1 13.0.0
+2026-11-24 08:18:59,125 [INFO] ThirdParty:1030 - CMSIS Pack Vendor :STMicroelectronics USB_HOST 1.0.0
+2026-11-24 08:18:59,125 [INFO] ThirdParty:1030 - CMSIS Pack Vendor :STMicroelectronics X-CUBE-AZRTOS-G4 2.0.0
+2026-11-24 08:18:59,125 [INFO] ThirdParty:1030 - CMSIS Pack Vendor :STMicroelectronics PDM2PCM 3.1.0
+2026-11-24 08:18:59,125 [INFO] ThirdParty:1030 - CMSIS Pack Vendor :STMicroelectronics PDM2PCM 3.3.0
+2026-11-24 08:18:59,125 [INFO] ThirdParty:1030 - CMSIS Pack Vendor :wolfSSL I-CUBE-wolfTPM 3.8.0
+2026-11-24 08:18:59,125 [INFO] ThirdParty:1030 - CMSIS Pack Vendor :STMicroelectronics X-CUBE-AZRTOS-H7 3.6.0
+2026-11-24 08:18:59,125 [INFO] ThirdParty:1030 - CMSIS Pack Vendor :STMicroelectronics X-CUBE-DISPLAY 3.0.0
+2026-11-24 08:18:59,125 [INFO] ThirdParty:1030 - CMSIS Pack Vendor :wolfSSL I-CUBE-wolfSSH 1.4.20
+2026-11-24 08:18:59,125 [INFO] ThirdParty:1030 - CMSIS Pack Vendor :wolfSSL I-CUBE-wolfSSL 5.9.1
+2026-11-24 08:18:59,125 [INFO] ThirdParty:1030 - CMSIS Pack Vendor :STMicroelectronics FP-ATR-SIGFOX1 3.2.0
+2026-11-24 08:18:59,125 [INFO] ThirdParty:1030 - CMSIS Pack Vendor :STMicroelectronics HAL Drivers 0.0.0
+2026-11-24 08:18:59,125 [INFO] ThirdParty:1030 - CMSIS Pack Vendor :STMicroelectronics MBEDTLS 2.16.2
+2026-11-24 08:18:59,125 [INFO] ThirdParty:1030 - CMSIS Pack Vendor :emotas I-CUBE-CANOPEN 1.3.0
+2026-11-24 08:18:59,125 [INFO] ThirdParty:1030 - CMSIS Pack Vendor :STMicroelectronics MBEDTLS 2.14.1
+2026-11-24 08:18:59,125 [INFO] ThirdParty:1030 - CMSIS Pack Vendor :ITTIA_DB I-CUBE-ITTIADB 8.9.0
+2026-11-24 08:18:59,125 [INFO] ThirdParty:1030 - CMSIS Pack Vendor :STMicroelectronics X-CUBE-TOUCHGFX 4.26.1
+2026-11-24 08:18:59,125 [INFO] ThirdParty:1030 - CMSIS Pack Vendor :STMicroelectronics X-CUBE-AI 10.2.1
+2026-11-24 08:18:59,125 [INFO] ThirdParty:1030 - CMSIS Pack Vendor :STMicroelectronics ThreadX 1.0.0
+2026-11-24 08:18:59,125 [INFO] ThirdParty:1030 - CMSIS Pack Vendor :STMicroelectronics X-CUBE-MEMS1 12.1.0
+2026-11-24 08:18:59,125 [INFO] ThirdParty:1030 - CMSIS Pack Vendor :STMicroelectronics X-CUBE-AZRTOS-WL 2.0.0
+2026-11-24 08:18:59,125 [INFO] ThirdParty:1030 - CMSIS Pack Vendor :SEGGER I-CUBE-embOS 1.3.1
+2026-11-24 08:18:59,125 [INFO] ThirdParty:1030 - CMSIS Pack Vendor :STMicroelectronics X-CUBE-ALGOBUILD 1.4.0
+2026-11-24 08:18:59,125 [INFO] ThirdParty:1030 - CMSIS Pack Vendor :STMicroelectronics USB_DEVICE 1.0.0
+2026-11-24 08:18:59,125 [INFO] ThirdParty:1030 - CMSIS Pack Vendor :STMicroelectronics X-CUBE-AZRTOS-H7RS 1.2.0
+2026-11-24 08:18:59,125 [INFO] ThirdParty:1030 - CMSIS Pack Vendor :STMicroelectronics X-CUBE-AZRTOS-L4 2.0.0
+2026-11-24 08:18:59,125 [INFO] ThirdParty:1030 - CMSIS Pack Vendor :STMicroelectronics ThreadX 0.0.2
+2026-11-24 08:18:59,125 [INFO] ThirdParty:1030 - CMSIS Pack Vendor :STMicroelectronics lwIP 2.1.2
+2026-11-24 08:18:59,125 [INFO] ThirdParty:1030 - CMSIS Pack Vendor :STMicroelectronics X-CUBE-SFXS2LP1 4.0.0
+2026-11-24 08:18:59,126 [INFO] ThirdParty:1030 - CMSIS Pack Vendor :STMicroelectronics X-CUBE-BLE2 3.3.0
+2026-11-24 08:18:59,126 [INFO] ThirdParty:1030 - CMSIS Pack Vendor :STMicroelectronics X-CUBE-NFC13 1.0.0
+2026-11-24 08:18:59,126 [INFO] ThirdParty:1030 - CMSIS Pack Vendor :STMicroelectronics PDM2PCM 3.2.0
+2026-11-24 08:18:59,126 [INFO] ThirdParty:841 - exiting critical section [change project]
+2026-11-24 08:18:59,210 [INFO] PinOutPanel:1499 - setPackage(No Configuration,No Configuration)
+2026-11-24 08:18:59,211 [INFO] PinOutPanel:1499 - setPackage(STM32F103C8Tx,LQFP48)
+2026-11-24 08:18:59,343 [INFO] UtilMem:75 - Before build in PCC Used Memory: 751140896 Bytes (1073741824)
+2026-11-24 08:18:59,571 [INFO] UtilMem:75 - After build in PCC Used Memory: 746518136 Bytes (1073741824)
+2026-11-24 08:18:59,587 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-11-24 08:18:59,587 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-11-24 08:18:59,587 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-11-24 08:18:59,588 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-11-24 08:18:59,588 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-11-24 08:18:59,588 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-11-24 08:18:59,588 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-11-24 08:18:59,588 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-11-24 08:18:59,588 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-11-24 08:18:59,588 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-11-24 08:18:59,589 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-11-24 08:18:59,589 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-11-24 08:18:59,589 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-11-24 08:18:59,589 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-11-24 08:18:59,589 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-11-24 08:18:59,589 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-11-24 08:18:59,590 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-11-24 08:18:59,590 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-11-24 08:18:59,590 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-11-24 08:18:59,590 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-11-24 08:18:59,590 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-11-24 08:18:59,590 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-11-24 08:18:59,590 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-11-24 08:18:59,590 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-11-24 08:18:59,591 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-11-24 08:18:59,591 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-11-24 08:18:59,591 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-11-24 08:18:59,616 [INFO] CADModel:165 - CPN selected for project levelSTM32F103C8T6
+2026-11-24 08:18:59,616 [INFO] CADModel:114 - Register for checkConnection events
+2026-11-24 08:18:59,667 [INFO] OpenFileManager:328 - Restore cursor
+2026-11-24 08:19:05,958 [INFO] Gpio:273 - dependency for GPIO [SYS]
+2026-11-24 08:19:12,618 [INFO] Gpio:273 - dependency for GPIO [SYS]
+2026-11-24 08:19:19,814 [INFO] UtilMem:75 - End SaveConfig() Used Memory: 783226440 Bytes (1073741824)
+2026-11-24 08:19:19,860 [INFO] UtilMem:75 - End SaveConfig() Used Memory: 701714112 Bytes (1073741824)
+2026-11-24 08:19:20,287 [INFO] UtilMem:75 - End SaveConfig() Used Memory: 730411016 Bytes (1073741824)
+2026-11-24 08:19:20,622 [INFO] BlockDiagram:2759 - set Specific Code input for plugin: NVIC
+2026-11-24 08:19:20,622 [INFO] BlockDiagram:2759 - set Specific Code input for plugin: SYS
+2026-11-24 08:19:20,622 [INFO] BlockDiagram:2759 - set Specific Code input for plugin: GPIO
+2026-11-24 08:19:20,622 [INFO] BlockDiagram:2759 - set Specific Code input for plugin: RCC
+2026-11-24 08:19:20,623 [INFO] CodeGenerator:799 - code generatio: config db path: C:\ST\STM32CubeIDE_1.13.1\STM32CubeIDE\plugins\com.st.stm32cube.common.mx_6.9.1.202307191849\\db\
+2026-11-24 08:19:20,823 [INFO] CodeEngine:255 - oldGeneratedFile, C:\Users\Admin\Documents\GitHub\DATN\lora_phy_host_test\MXTmpFiles\license.tmp_save
+2026-11-24 08:19:21,114 [INFO] CodeEngine:279 - Generated code: C:\Users\Admin\Documents\GitHub\DATN\lora_phy_host_test\MXTmpFiles\license.tmp
+2026-11-24 08:19:21,206 [INFO] CodeEngine:255 - oldGeneratedFile, C:\Users\Admin\Documents\GitHub\DATN\lora_phy_host_test\MXTmpFiles\gpio.tmp_save
+2026-11-24 08:19:21,325 [INFO] CodeEngine:279 - Generated code: C:\Users\Admin\Documents\GitHub\DATN\lora_phy_host_test\MXTmpFiles\gpio.tmp
+2026-11-24 08:19:21,373 [INFO] CodeEngine:255 - oldGeneratedFile, C:\Users\Admin\Documents\GitHub\DATN\lora_phy_host_test\Core\Src\stm32f1xx_it.c_save
+2026-11-24 08:19:21,482 [INFO] CodeEngine:279 - Generated code: C:\Users\Admin\Documents\GitHub\DATN\lora_phy_host_test\Core\Src\stm32f1xx_it.c
+2026-11-24 08:19:21,489 [INFO] CodeEngine:255 - oldGeneratedFile, C:\Users\Admin\Documents\GitHub\DATN\lora_phy_host_test\Core\Inc\stm32f1xx_it.h_save
+2026-11-24 08:19:21,570 [INFO] CodeEngine:279 - Generated code: C:\Users\Admin\Documents\GitHub\DATN\lora_phy_host_test\Core\Inc\stm32f1xx_it.h
+2026-11-24 08:19:21,583 [INFO] CodeEngine:255 - oldGeneratedFile, C:\Users\Admin\Documents\GitHub\DATN\lora_phy_host_test\Core\Src\stm32f1xx_hal_msp.c_save
+2026-11-24 08:19:21,710 [INFO] CodeEngine:279 - Generated code: C:\Users\Admin\Documents\GitHub\DATN\lora_phy_host_test\Core\Src\stm32f1xx_hal_msp.c
+2026-11-24 08:19:21,714 [INFO] CodeEngine:255 - oldGeneratedFile, C:\Users\Admin\Documents\GitHub\DATN\lora_phy_host_test\MXTmpFiles\system.tmp_save
+2026-11-24 08:19:21,787 [INFO] CodeEngine:279 - Generated code: C:\Users\Admin\Documents\GitHub\DATN\lora_phy_host_test\MXTmpFiles\system.tmp
+2026-11-24 08:19:21,797 [INFO] CodeEngine:311 - oldGeneratedFile, C:\Users\Admin\Documents\GitHub\DATN\lora_phy_host_test\Core\Inc\stm32f1xx_hal_conf.h_save
+2026-11-24 08:19:21,857 [INFO] CodeEngine:335 - Generated code: C:\Users\Admin\Documents\GitHub\DATN\lora_phy_host_test\Core\Inc\stm32f1xx_hal_conf.h
+2026-11-24 08:19:21,932 [INFO] CodeEngine:255 - oldGeneratedFile, C:\Users\Admin\Documents\GitHub\DATN\lora_phy_host_test\Core\Inc\main.h_save
+2026-11-24 08:19:22,006 [INFO] CodeEngine:279 - Generated code: C:\Users\Admin\Documents\GitHub\DATN\lora_phy_host_test\Core\Inc\main.h
+2026-11-24 08:19:22,011 [INFO] CodeEngine:255 - oldGeneratedFile, C:\Users\Admin\Documents\GitHub\DATN\lora_phy_host_test\Core\Src\main.c_save
+2026-11-24 08:19:22,143 [INFO] CodeEngine:279 - Generated code: C:\Users\Admin\Documents\GitHub\DATN\lora_phy_host_test\Core\Src\main.c
+2026-11-24 08:19:22,585 [INFO] ProjectBuilder:3064 - Time for Copy HAL[1] : 147mS.
+2026-11-24 08:19:22,592 [INFO] ProjectBuilder:4404 - Project Generator version: 4.1.0
+2026-11-24 08:19:22,797 [INFO] ConfigFileManager:1457 - The Die is : DIE410
+2026-11-24 08:19:22,805 [INFO] ApiDbMcu:507 - Load IP Config File for FATFS
+2026-11-24 08:19:22,810 [INFO] ApiDbMcu:507 - Load IP Config File for FREERTOS
+2026-11-24 08:19:22,815 [INFO] ApiDbMcu:507 - Load IP Config File for USB_DEVICE

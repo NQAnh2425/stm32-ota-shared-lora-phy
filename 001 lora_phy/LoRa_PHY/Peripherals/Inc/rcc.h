@@ -54,5 +54,6 @@ uint32_t lora_phy_rcc_get_pclk2_freq(void);
 
 uint32_t lora_phy_rcc_get_hclk_freq(void);
 
+uint32_t lora_phy_rcc_get_tim2_freq(void);
 
 #endif /* PERIPHERALS_INC_RCC_H_ */

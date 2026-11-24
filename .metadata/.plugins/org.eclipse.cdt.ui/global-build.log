@@ -1,28 +1,59 @@
-05:24:45 **** Incremental Build of configuration Debug for project 001 lora_phy ****
+08:44:25 **** Incremental Build of configuration Debug for project lora_phy_host_test ****
 make -j16 all 
-arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F1 -DSTM32F103C8Tx -DSTM32F103xB -c -I"C:/Users/Admin/Documents/GitHub/DATN/001 lora_phy/Config" -I"C:/Users/Admin/Documents/GitHub/DATN/001 lora_phy/Core" -I"C:/Users/Admin/Documents/GitHub/DATN/001 lora_phy/LoRa_PHY/Peripherals/Inc" -I"C:/Users/Admin/Documents/GitHub/DATN/001 lora_phy/LoRa_PHY/Inc" -I"C:/Users/Admin/Documents/GitHub/DATN/001 lora_phy/CMSIS" -I"C:/Users/Admin/Documents/GitHub/DATN/001 lora_phy/Core/Inc" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/main.o"
-arm-none-eabi-gcc -o "001 lora_phy.elf" @"objects.list"   -mcpu=cortex-m3 -T"C:\Users\Admin\Documents\GitHub\DATN\001 lora_phy\STM32F103C8TX_FLASH.ld" --specs=nosys.specs -Wl,-Map="001 lora_phy.map" -Wl,--gc-sections -static -L"C:\Users\Admin\Documents\GitHub\DATN\001 lora_phy\Core\Inc" -L"C:\Users\Admin\Documents\GitHub\DATN\001 lora_phy\Config" --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
-Finished building target: 001 lora_phy.elf
- 
-arm-none-eabi-size   001\ lora_phy.elf 
-arm-none-eabi-objdump -h -S  001\ lora_phy.elf  > "001 lora_phy.list"
+arm-none-eabi-size   lora_phy_host_test.elf 
    text	   data	    bss	    dec	    hex	filename
-   2032	      8	   1576	   3616	    e20	001 lora_phy.elf
+   8200	    124	   2420	  10744	   29f8	lora_phy_host_test.elf
 Finished building: default.size.stdout
  
-Finished building: 001 lora_phy.list
- 
-05:33:58 **** Incremental Build of configuration Debug for project 001 lora_phy ****
+08:44:28 **** Incremental Build of configuration Debug for project lora_phy_host_test ****
 make -j16 all 
-arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F1 -DSTM32F103C8Tx -DSTM32F103xB -c -I"C:/Users/Admin/Documents/GitHub/DATN/001 lora_phy/Config" -I"C:/Users/Admin/Documents/GitHub/DATN/001 lora_phy/Core" -I"C:/Users/Admin/Documents/GitHub/DATN/001 lora_phy/LoRa_PHY/Peripherals/Inc" -I"C:/Users/Admin/Documents/GitHub/DATN/001 lora_phy/LoRa_PHY/Inc" -I"C:/Users/Admin/Documents/GitHub/DATN/001 lora_phy/CMSIS" -I"C:/Users/Admin/Documents/GitHub/DATN/001 lora_phy/Core/Inc" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/main.o"
-arm-none-eabi-gcc -o "001 lora_phy.elf" @"objects.list"   -mcpu=cortex-m3 -T"C:\Users\Admin\Documents\GitHub\DATN\001 lora_phy\STM32F103C8TX_FLASH.ld" --specs=nosys.specs -Wl,-Map="001 lora_phy.map" -Wl,--gc-sections -static -L"C:\Users\Admin\Documents\GitHub\DATN\001 lora_phy\Core\Inc" -L"C:\Users\Admin\Documents\GitHub\DATN\001 lora_phy\Config" --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
-Finished building target: 001 lora_phy.elf
- 
-arm-none-eabi-size   001\ lora_phy.elf 
-arm-none-eabi-objdump -h -S  001\ lora_phy.elf  > "001 lora_phy.list"
+arm-none-eabi-size   lora_phy_host_test.elf 
    text	   data	    bss	    dec	    hex	filename
-   2736	     16	   1584	   4336	   10f0	001 lora_phy.elf
+   8200	    124	   2420	  10744	   29f8	lora_phy_host_test.elf
 Finished building: default.size.stdout
  
-Finished building: 001 lora_phy.list
+08:47:40 **** Incremental Build of configuration Debug for project lora_phy_host_test ****
+make -j16 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103xB -c -I../Core/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc -o "lora_phy_host_test.elf" @"objects.list"   -mcpu=cortex-m3 -T"C:\Users\Admin\Documents\GitHub\DATN\lora_phy_host_test\STM32F103C8TX_FLASH.ld" --specs=nosys.specs -Wl,-Map="lora_phy_host_test.map" -Wl,--gc-sections -static --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: lora_phy_host_test.elf
+ 
+arm-none-eabi-size   lora_phy_host_test.elf 
+arm-none-eabi-objdump -h -S  lora_phy_host_test.elf  > "lora_phy_host_test.list"
+   text	   data	    bss	    dec	    hex	filename
+   8212	    124	   2420	  10756	   2a04	lora_phy_host_test.elf
+Finished building: default.size.stdout
+ 
+Finished building: lora_phy_host_test.list
+ 
+08:47:55 **** Incremental Build of configuration Debug for project lora_phy_host_test ****
+make -j16 all 
+arm-none-eabi-size   lora_phy_host_test.elf 
+   text	   data	    bss	    dec	    hex	filename
+   8212	    124	   2420	  10756	   2a04	lora_phy_host_test.elf
+Finished building: default.size.stdout
+ 
+08:54:39 **** Incremental Build of configuration Debug for project lora_phy_host_test ****
+make -j16 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103xB -c -I../Core/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:147:23: warning: variable 'tim2_freq_hz' set but not used [-Wunused-but-set-variable]
+  147 |     volatile uint32_t tim2_freq_hz = 0;
+      |                       ^~~~~~~~~~~~
+../Core/Src/main.c:146:23: warning: unused variable 'tim2_psc' [-Wunused-variable]
+  146 |     volatile uint32_t tim2_psc     = TIM2->PSC;
+      |                       ^~~~~~~~
+../Core/Src/main.c:145:23: warning: unused variable 'tim2_cr1' [-Wunused-variable]
+  145 |     volatile uint32_t tim2_cr1     = TIM2->CR1;
+      |                       ^~~~~~~~
+arm-none-eabi-gcc -o "lora_phy_host_test.elf" @"objects.list"   -mcpu=cortex-m3 -T"C:\Users\Admin\Documents\GitHub\DATN\lora_phy_host_test\STM32F103C8TX_FLASH.ld" --specs=nosys.specs -Wl,-Map="lora_phy_host_test.map" -Wl,--gc-sections -static --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: lora_phy_host_test.elf
+ 
+arm-none-eabi-size   lora_phy_host_test.elf 
+arm-none-eabi-objdump -h -S  lora_phy_host_test.elf  > "lora_phy_host_test.list"
+   text	   data	    bss	    dec	    hex	filename
+   8324	    124	   2420	  10868	   2a74	lora_phy_host_test.elf
+Finished building: default.size.stdout
+ 
+Finished building: lora_phy_host_test.list
  

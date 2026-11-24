@@ -1,0 +1,4 @@
+../LoRa_PHY/Peripherals/Src/tim.c:6:6:lora_phy_tim_init	16	static
+../LoRa_PHY/Peripherals/Src/tim.c:28:10:lora_phy_tim_get_tick	4	static
+../LoRa_PHY/Peripherals/Src/tim.c:33:6:lora_phy_tim_is_timeout	24	static
+../LoRa_PHY/Peripherals/Src/tim.c:39:6:lora_phy_tim_delay_ms	24	static,ignoring_inline_asm

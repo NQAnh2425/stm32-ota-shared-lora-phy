@@ -1,0 +1,106 @@
+/*
+ * lora_phy.h
+ *
+ *
+ */
+
+#ifndef INC_LORA_PHY_H_
+#define INC_LORA_PHY_H_
+
+/* =========================================================
+ * 1. ABI VERSION & FLASH LAYOUT
+ * ========================================================= */
+#define LORA_PHY_TEST_API
+
+#define LORA_PHY_ABI_MAJOR          1U
+#define LORA_PHY_ABI_MINOR          0U
+
+#define LORA_PHY_MAGIC              0x4C505859UL /* LPXY */
+
+#define LORA_PHY_FLASH_BASE          0x08004000UL
+#define LORA_PHY_RESERVED_SIZE       0x00002000UL /* 8 KB */
+
+#define LORA_PHY_METADATA_OFFSET     0x00000000UL
+#define LORA_PHY_API_OFFSET         0x00000020UL
+
+/* =========================================================
+ * 2. ERROR CODES
+ * ========================================================= */
+
+#define LORA_PHY_OK                  0
+#define LORA_PHY_ERR_INVALID         -1
+#define LORA_PHY_ERR_TIMEOUT         -2
+#define LORA_PHY_ERR_BUSY            -3
+#define LORA_PHY_ERR_IO              -4
+#define LORA_PHY_ERR_UNSUPPORTED     -5
+#define LORA_PHY_ERR_STATE           -6
+#define LORA_PHY_ERR_CRC             -7
+#define LORA_PHY_ERR_BUFFER          -8
+
+/* =========================================================
+ * CONFIGURATION STRUCTURE
+ * LoRa physic layer configurable index
+ * ========================================================= */
+
+
+
+typedef struct
+{
+    uint32_t frequency_hz;
+
+    uint8_t spreading_factor;
+    uint8_t bandwidth;
+    uint8_t coding_rate;
+
+    uint8_t tx_power_reg;
+
+    uint16_t preamble_length;
+    uint16_t ocp_ma;
+
+    uint8_t sync_word;
+    uint8_t payload_crc_enable;
+
+    uint8_t reserved[2];
+
+} lora_phy_config_t;
+
+
+/* =========================================================
+ * 2. CONTEXT
+ * Caller allocated
+ * *@brief Opaque runtime context structure for a LoRa PHY instance.
+ *
+ * @details Caller-allocated memory block used by the underlying flash-resident
+ *          driver to maintain instance-specific runtime state without relying
+ *          on static/global RAM (.bss/.data). Internally maps to private driver
+ *          structures containing:
+ *          - Radio transceiver state machine (Sleep, Standby, TX, RX, CAD)
+ *          - Hardware interface descriptors and peripheral data pointers
+ *          - Active RF modulation parameters and packet tracking counters
+ * @warning The memory must remain valid and persistent for the entire lifetime
+ *          of the driver session, and must be initialized via @ref lora_phy_init
+ *          before calling any other API function.
+ * ========================================================= */
+
+#define LORA_PHY_CONTEXT_SIZE         128U
+
+typedef struct
+{
+    uint32_t storage[LORA_PHY_CONTEXT_SIZE / 4U];
+
+} lora_phy_context_t;
+
+
+/* =========================================================
+ * 14. FIXED FLASH POINTERS
+ * ========================================================= */
+
+#define LORA_PHY_METADATA \
+    ((const lora_phy_metadata_t *)LORA_PHY_FLASH_BASE)
+
+#define LORA_PHY_API \
+    ((const lora_phy_api_t *) \
+    (LORA_PHY_FLASH_BASE + LORA_PHY_API_OFFSET))
+
+
+#endif /* INC_LORA_PHY_H_ */

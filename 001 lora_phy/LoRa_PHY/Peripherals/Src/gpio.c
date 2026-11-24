@@ -278,8 +278,6 @@ void gpio_pin_config(GPIO_TypeDef *port, gpio_num_e pin, gpio_mode_e mode, gpio_
     gpio_set_pin_pull(port, pin, mode, pull);
 }
 
-
-
 /**
  * function : gpio_write_pin
  * @input   : port  - Con trỏ tới thanh ghi của Port GPIO (GPIOA..GPIOE).
@@ -342,3 +340,14 @@ void gpio_toggle_pin(GPIO_TypeDef *port, gpio_num_e pin)
     uint32_t mask = (1U << (uint32_t)pin);
     port->BSRR = ((port->ODR & mask) != 0U) ? (mask << 16U) : mask;
 }
+
+
+
+void gpio_init(void)
+{
+	gpio_pin_config(CS_port, CS_pin, GPIO_MODE_OUTPUT_PP, GPIO_AF_REMAP_NONE, GPIO_OTYPE_PP, GPIO_SPEED_LOW, GPIO_PULL_NONE);
+	gpio_pin_config(RS_port,RS_pin , GPIO_MODE_OUTPUT_PP, GPIO_AF_REMAP_NONE, GPIO_OTYPE_PP, GPIO_SPEED_LOW, GPIO_PULL_NONE);
+	gpio_write_pin(CS_port, CS_pin,1);
+	gpio_write_pin(RS_port, RS_pin,1);
+}
+

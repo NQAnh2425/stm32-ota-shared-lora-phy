@@ -10,7 +10,8 @@ LoRa_PHY/Peripherals/Src/spi.o: ../LoRa_PHY/Peripherals/Src/spi.c \
  C:/Users/Admin/Documents/GitHub/DATN/001\ lora_phy/LoRa_PHY/Peripherals/Inc/gpio.h \
  C:/Users/Admin/Documents/GitHub/DATN/001\ lora_phy/LoRa_PHY/Peripherals/Inc/rcc.h \
  C:/Users/Admin/Documents/GitHub/DATN/001\ lora_phy/LoRa_PHY/Peripherals/Inc/rcc_def.h \
- C:/Users/Admin/Documents/GitHub/DATN/001\ lora_phy/LoRa_PHY/Peripherals/Inc/gpio_def.h
+ C:/Users/Admin/Documents/GitHub/DATN/001\ lora_phy/LoRa_PHY/Peripherals/Inc/gpio_def.h \
+ C:/Users/Admin/Documents/GitHub/DATN/001\ lora_phy/LoRa_PHY/Peripherals/Inc/tim.h
 C:/Users/Admin/Documents/GitHub/DATN/001\ lora_phy/LoRa_PHY/Peripherals/Inc/spi.h:
 C:/Users/Admin/Documents/GitHub/DATN/001\ lora_phy/Config/mcu.h:
 C:/Users/Admin/Documents/GitHub/DATN/001\ lora_phy/Core/Inc/stm32f103xb.h:
@@ -23,3 +24,4 @@ C:/Users/Admin/Documents/GitHub/DATN/001\ lora_phy/LoRa_PHY/Peripherals/Inc/gpio
 C:/Users/Admin/Documents/GitHub/DATN/001\ lora_phy/LoRa_PHY/Peripherals/Inc/rcc.h:
 C:/Users/Admin/Documents/GitHub/DATN/001\ lora_phy/LoRa_PHY/Peripherals/Inc/rcc_def.h:
 C:/Users/Admin/Documents/GitHub/DATN/001\ lora_phy/LoRa_PHY/Peripherals/Inc/gpio_def.h:
+C:/Users/Admin/Documents/GitHub/DATN/001\ lora_phy/LoRa_PHY/Peripherals/Inc/tim.h:

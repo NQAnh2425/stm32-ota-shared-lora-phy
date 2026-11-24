@@ -1,1 +1,5 @@
 1795311703871	Delete resource '001 lora_phy/LoRa_PHY/Peripherals/Inc/gpio_defs.h'
+1795406350056	Delete resource '001 lora_phy/LoRa_PHY/Drivers'
+1795413562158	Delete resource '001 lora_phy/LoRa_PHY/Inc/lora_phy_abi.h'
+1795475512020	Delete resource '001 lora_phy/LoRa_PHY/Src/LoRa.c'
+1795482374327	Delete resource 'lora_phy_host_test/Core/Inc/lora_phy_interface.h'

@@ -22,6 +22,8 @@
 #include "gpio.h"
 #include "gpio_def.h"
 #include "spi.h"
+#include "tim.h"
+#include "lora_phy.h"
 
 #if !defined(__SOFT_FP__) && defined(__ARM_FP)
   #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use."
@@ -30,22 +32,63 @@
 uint32_t clk;
 Sysclk_Source clk_src;
 
-uint8_t data_tx[5] = {0xAA, 0xAA, 0x55, 0x55, 0xAA};
-uint8_t data_rx[5] = {0};
+lora_phy_context_t context;
+lora_phy_config_t config;
+
+int32_t stt;
+
+/* Buffer caller tu cap phat cho context (vd 256 byte) */
+static uint8_t tx_buffer[256] = {0xaa, 0xaa};
+static uint8_t rx_buffer[256];
+
+
 int main(void)
 {
+	/* ---------- Gan gia tri cho config ---------- */
+	config.frequency_hz        = 433000000UL;   /* 433 MHz */
+	config.spreading_factor    = SF_10;         /* SF_7 .. SF_12 */
+	config.bandwidth           = BW_125KHz;     /* BW_7_8KHz .. BW_500KHz */
+	config.coding_rate         = CR_4_5;        /* CR_4_5 .. CR_4_8 */
+	config.tx_power_reg        = POWER_11db;    /* POWER_11db .. POWER_20db */
+	config.preamble_length     = 8U;
+	config.ocp_ma               = 100U;          /* dong bao ve toi da, mA */
+	config.sync_word           = 0x12U;         /* sync word mac dinh SX1278 (co the doi theo mang luoi) */
+	config.payload_crc_enable  = 1U;            /* 1 = bat CRC */
+	config.reserved[0]         = 0U;
+	config.reserved[1]         = 0U;
+
+	/* ---------- Gan gia tri cho context ---------- */
+	context.current_mode = SLEEP_MODE;
+	context.last_status  = LORA_OK;
+
+	context.data_tx     = tx_buffer;
+	context.tx_buf_size = sizeof(tx_buffer);
+	context.tx_len      = 0U;
+
+	context.data_rx     = rx_buffer;
+	context.rx_buf_size = sizeof(rx_buffer);
+	context.rx_len      = 0U;
+
+
+	lora_phy_rcc_init();
+
+	spi_init_master();
+
+	lora_phy_tim_init();
 
 	clk_src = lora_phy_rcc_get_sysclk_source();
 	clk = lora_phy_rcc_get_sysclk_freq();
 	clk = lora_phy_rcc_get_hclk_freq();
-	spi_init_master();
-	gpio_pin_config(GPIOC, GPIO_PIN_13, GPIO_MODE_OUTPUT_PP, GPIO_AF_REMAP_NONE, GPIO_OTYPE_PP, GPIO_SPEED_LOW, GPIO_PULL_NONE);
+	clk = lora_phy_rcc_get_tim2_freq();
+
+	stt = lora_phy_init(&context,&config);
+
+	stt = lora_phy_send(&context, tx_buffer, 40, 1000);
+
 
 	while(1)
 	{
-		gpio_write_pin(CS_port, CS_pin, 0);
-		spi_master_transmit_receive(data_tx, data_rx, sizeof(data_tx));
-		gpio_write_pin(CS_port, CS_pin, 1);
+
 	}
 
 }

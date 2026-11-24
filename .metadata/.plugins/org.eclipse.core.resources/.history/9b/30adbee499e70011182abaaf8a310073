@@ -1,0 +1,21 @@
+#ifndef LORA_PHY_INTERFACE_H
+#define LORA_PHY_INTERFACE_H
+
+#include <stdint.h>
+#include <stddef.h>
+
+#include "lora_phy.h"
+#include "rcc.h"
+#include "rcc_def.h"
+#include "gpio.h"
+#include "gpio_def.h"
+#include "tim.h"
+#include "spi.h"
+
+
+
+int32_t lora_phy_init(lora_phy_context_t *ctx, const lora_phy_config_t *config);
+
+
+
+#endif /* LORA_PHY_INTERFACE_H */

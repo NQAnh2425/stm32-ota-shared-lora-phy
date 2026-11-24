@@ -1,0 +1,105 @@
+#include <lora_phy.h>
+
+
+
+
+/* =========================================================
+ * TEST API 1: CONTROL LED
+ * ========================================================= */
+
+static void lora_phy_test_led(uint8_t state)
+{
+}
+
+/* =========================================================
+ * TEST API 2: BLINK LED
+ * ========================================================= */
+
+static void lora_phy_test_blink(uint32_t count)
+{
+
+}
+
+/* =========================================================
+ * TEST API 3: RETURN TEST VALUE
+ * ========================================================= */
+
+static uint32_t lora_phy_test_value(void)
+{
+    return 0x12345678UL;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================================
+ * TEST API TABLE
+ * ========================================================= */
+
+#ifdef LORA_PHY_TEST_API
+
+__attribute__((section(".phy_api"), used, aligned(4))) // pin API table to section name .phy_api in flash
+
+const lora_phy_api_t lora_phy_test_api =
+{
+    .table_size         = sizeof(lora_phy_api_t),
+    .abi_major          = LORA_PHY_ABI_MAJOR,
+    .abi_minor          = LORA_PHY_ABI_MINOR,
+
+    .reset              = NULL,
+    .init               = NULL,
+    .set_mode           = NULL,
+    .read_regs          = NULL,
+    .write_regs         = NULL,
+    .send               = NULL,
+    .receive_start      = NULL,
+    .receive            = NULL,
+    .get_rssi           = NULL,
+    .get_crc_error      = NULL,
+    .get_irq_flags      = NULL,
+
+    .test_func1         = lora_phy_test_led,
+    .test_func2         = lora_phy_test_blink,
+    .test_func3         = lora_phy_test_value
+};
+
+#endif

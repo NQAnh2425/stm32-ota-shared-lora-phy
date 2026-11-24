@@ -81,7 +81,7 @@
 						<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="CMSIS"/>
 						<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="Config"/>
 						<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="Core"/>
-						<entry excluding="Peripherials" flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="LoRa_PHY"/>
+						<entry excluding="Drivers|Peripherials" flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="LoRa_PHY"/>
 						<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="Startup"/>
 					</sourceEntries>
 				</configuration>
@@ -154,7 +154,7 @@
 						<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="CMSIS"/>
 						<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="Config"/>
 						<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="Core"/>
-						<entry excluding="Peripherials" flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="LoRa_PHY"/>
+						<entry excluding="Drivers|Peripherials" flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="LoRa_PHY"/>
 						<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="Startup"/>
 					</sourceEntries>
 				</configuration>

@@ -1,6 +1,7 @@
-../LoRa_PHY/Peripherals/Src/rcc.c:11:15:lora_phy_rcc_get_sysclk_source	4
-../LoRa_PHY/Peripherals/Src/rcc.c:37:6:lora_phy_rcc_init	1
-../LoRa_PHY/Peripherals/Src/rcc.c:53:10:lora_phy_rcc_get_sysclk_freq	7
-../LoRa_PHY/Peripherals/Src/rcc.c:95:10:lora_phy_rcc_get_hclk_freq	17
-../LoRa_PHY/Peripherals/Src/rcc.c:126:10:lora_phy_rcc_get_pclk1_freq	9
-../LoRa_PHY/Peripherals/Src/rcc.c:149:10:lora_phy_rcc_get_pclk2_freq	9
+../LoRa_PHY/Peripherals/Src/rcc.c:6:15:lora_phy_rcc_get_sysclk_source	4
+../LoRa_PHY/Peripherals/Src/rcc.c:15:10:lora_phy_rcc_get_sysclk_freq	7
+../LoRa_PHY/Peripherals/Src/rcc.c:52:10:lora_phy_rcc_get_hclk_freq	17
+../LoRa_PHY/Peripherals/Src/rcc.c:72:10:lora_phy_rcc_get_pclk1_freq	9
+../LoRa_PHY/Peripherals/Src/rcc.c:88:10:lora_phy_rcc_get_pclk2_freq	9
+../LoRa_PHY/Peripherals/Src/rcc.c:105:10:lora_phy_rcc_get_tim2_freq	2
+../LoRa_PHY/Peripherals/Src/rcc.c:115:6:lora_phy_rcc_init	1

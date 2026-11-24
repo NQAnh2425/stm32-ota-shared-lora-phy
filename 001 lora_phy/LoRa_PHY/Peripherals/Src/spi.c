@@ -121,40 +121,54 @@ void spi_init_master(void)
     SPI_ENABLE(SPI1);
 }
 
-// TODO: Doi kieu tra ve thanh trang thai loi (vd: spi_status_t) va truyen con tro *rx_data de phan biet du lieu nhan voi ma loi timeout
-uint8_t spi_master_transfer_byte(uint8_t tx_data)
+// Cap nhat ham truyen 1 byte de tra ve trang thai timeout
+spi_status_t spi_master_transfer_byte(uint8_t tx_byte, uint8_t *rx_byte)
 {
-    // TODO: Lay moc thoi gian bat dau tu ham timer (vd: uint32_t start_tick = timer_get_tick();)
-    // Doi bo dem truyen trong (TXE = 1)
+    uint16_t start_tick = lora_phy_tim_get_tick();
+
+    // Doi bo dem phat TXE trong
     while (!(SPI1->SR & SPI_SR_TXE_Msk))
     {
-        // TODO: Kiem tra (timer_get_tick() - start_tick >= SPI_TIMEOUT_MS) -> tra ve loi timeout
+        if (lora_phy_tim_is_timeout(start_tick, SPI_TIMEOUT_MS))
+        {
+            return SPI_ERR_TIMEOUT;
+        }
     }
+    SPI1->DR = tx_byte;
 
-    // Ghi du lieu vao DR (ep kieu 8-bit de tranh ghi du 16-bit)
-    *(__IO uint8_t *)&SPI1->DR = tx_data;
-
-    // TODO: Cap nhat lai moc thoi gian cho qua trinh nhan (start_tick = timer_get_tick();)
-    // Doi bo dem nhan co du lieu (RXNE = 1)
+    // Doi bo dem nhan RXNE co du lieu
+    start_tick = lora_phy_tim_get_tick();
     while (!(SPI1->SR & SPI_SR_RXNE_Msk))
     {
-        // TODO: Kiem tra (timer_get_tick() - start_tick >= SPI_TIMEOUT_MS) -> tra ve loi timeout
+        if (lora_phy_tim_is_timeout(start_tick, SPI_TIMEOUT_MS))
+        {
+            return SPI_ERR_TIMEOUT;
+        }
     }
 
-    // Doc DR de lay byte nhan ve dong thoi xoa co RXNE (tranh loi OVR)
-    return *(__IO uint8_t *)&SPI1->DR;
+    uint8_t data = (uint8_t)SPI1->DR;
+    if (rx_byte != NULL)
+    {
+        *rx_byte = data;
+    }
+
+    return SPI_OK;
 }
 
-// TODO: Doi kieu tra ve thanh spi_status_t (hoac int) de bao loi len tang tren
-void spi_master_transmit_receive(const uint8_t *tx_buf, uint8_t *rx_buf, uint16_t len)
+spi_status_t spi_master_transmit_receive(const uint8_t *tx_buf, uint8_t *rx_buf, uint16_t len)
 {
     for (uint16_t i = 0; i < len; i++)
     {
         // Neu chi doc (tx_buf == NULL), gui byte rac 0xFF de tao xung SCK
         uint8_t tx_byte = (tx_buf != NULL) ? tx_buf[i] : 0xFF;
+        uint8_t rx_byte = 0;
 
-        // TODO: Kiem tra ma tra ve cua spi_master_transfer_byte(); neu bi timeout thi thoat som va tra ve loi
-        uint8_t rx_byte = spi_master_transfer_byte(tx_byte);
+        // Kiem tra ma tra ve; neu timeout thi thoat som va tra ve loi
+        spi_status_t status = spi_master_transfer_byte(tx_byte, &rx_byte);
+        if (status != SPI_OK)
+        {
+            return status;
+        }
 
         // Neu chi ghi (rx_buf == NULL), bo qua rx_byte (da duoc doc de xoa RXNE)
         if (rx_buf != NULL)
@@ -163,12 +177,29 @@ void spi_master_transmit_receive(const uint8_t *tx_buf, uint8_t *rx_buf, uint16_
         }
     }
 
-    // TODO: Lay moc thoi gian bat dau cho co BSY (uint32_t start_tick = timer_get_tick();)
+    // Lay moc thoi gian bat dau cho co BSY (don vi: tick 0.5ms)
+    uint16_t start_tick = lora_phy_tim_get_tick();
+
     // Doi SPI hoan tat qua trinh truyen bit cuoi cung truoc khi nha chan CS
     while (SPI1->SR & SPI_SR_BSY_Msk)
     {
-        // TODO: Kiem tra (timer_get_tick() - start_tick >= SPI_TIMEOUT_MS) -> tra ve loi timeout
+        if (lora_phy_tim_is_timeout(start_tick, SPI_TIMEOUT_MS))
+        {
+            return SPI_ERR_TIMEOUT;
+        }
     }
 
-    // TODO: Tra ve SPI_OK
+    return SPI_OK;
+}
+
+
+spi_status_t spi_master_receive(uint8_t *rx_buf, uint16_t len)
+{
+    if (rx_buf == NULL || len == 0)
+    {
+        return SPI_OK;
+    }
+
+    // Truyen tx_buf = NULL de SPI tu dong gui 0xFF tao xung SCK va doc du lieu vao rx_buf
+    return spi_master_transmit_receive(NULL, rx_buf, len);
 }

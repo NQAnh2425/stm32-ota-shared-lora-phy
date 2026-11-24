@@ -4,6 +4,7 @@
 ../LoRa_PHY/Peripherals/Src/gpio.c:161:13:gpio_set_pin_pull	4
 ../LoRa_PHY/Peripherals/Src/gpio.c:185:13:gpio_set_alt_func	11
 ../LoRa_PHY/Peripherals/Src/gpio.c:245:6:gpio_pin_config	8
-../LoRa_PHY/Peripherals/Src/gpio.c:290:6:gpio_write_pin	4
-../LoRa_PHY/Peripherals/Src/gpio.c:315:9:gpio_read_pin	4
-../LoRa_PHY/Peripherals/Src/gpio.c:333:6:gpio_toggle_pin	4
+../LoRa_PHY/Peripherals/Src/gpio.c:288:6:gpio_write_pin	4
+../LoRa_PHY/Peripherals/Src/gpio.c:313:9:gpio_read_pin	4
+../LoRa_PHY/Peripherals/Src/gpio.c:331:6:gpio_toggle_pin	4
+../LoRa_PHY/Peripherals/Src/gpio.c:346:6:gpio_init	1

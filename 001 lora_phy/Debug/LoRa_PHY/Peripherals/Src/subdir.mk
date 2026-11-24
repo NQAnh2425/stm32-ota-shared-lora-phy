@@ -7,17 +7,20 @@
 C_SRCS += \
 ../LoRa_PHY/Peripherals/Src/gpio.c \
 ../LoRa_PHY/Peripherals/Src/rcc.c \
-../LoRa_PHY/Peripherals/Src/spi.c 
+../LoRa_PHY/Peripherals/Src/spi.c \
+../LoRa_PHY/Peripherals/Src/tim.c 
 
 OBJS += \
 ./LoRa_PHY/Peripherals/Src/gpio.o \
 ./LoRa_PHY/Peripherals/Src/rcc.o \
-./LoRa_PHY/Peripherals/Src/spi.o 
+./LoRa_PHY/Peripherals/Src/spi.o \
+./LoRa_PHY/Peripherals/Src/tim.o 
 
 C_DEPS += \
 ./LoRa_PHY/Peripherals/Src/gpio.d \
 ./LoRa_PHY/Peripherals/Src/rcc.d \
-./LoRa_PHY/Peripherals/Src/spi.d 
+./LoRa_PHY/Peripherals/Src/spi.d \
+./LoRa_PHY/Peripherals/Src/tim.d 
 
 
 # Each subdirectory must supply rules for building sources it contributes
@@ -27,7 +30,7 @@ LoRa_PHY/Peripherals/Src/%.o LoRa_PHY/Peripherals/Src/%.su LoRa_PHY/Peripherals/
 clean: clean-LoRa_PHY-2f-Peripherals-2f-Src
 
 clean-LoRa_PHY-2f-Peripherals-2f-Src:
-	-$(RM) ./LoRa_PHY/Peripherals/Src/gpio.cyclo ./LoRa_PHY/Peripherals/Src/gpio.d ./LoRa_PHY/Peripherals/Src/gpio.o ./LoRa_PHY/Peripherals/Src/gpio.su ./LoRa_PHY/Peripherals/Src/rcc.cyclo ./LoRa_PHY/Peripherals/Src/rcc.d ./LoRa_PHY/Peripherals/Src/rcc.o ./LoRa_PHY/Peripherals/Src/rcc.su ./LoRa_PHY/Peripherals/Src/spi.cyclo ./LoRa_PHY/Peripherals/Src/spi.d ./LoRa_PHY/Peripherals/Src/spi.o ./LoRa_PHY/Peripherals/Src/spi.su
+	-$(RM) ./LoRa_PHY/Peripherals/Src/gpio.cyclo ./LoRa_PHY/Peripherals/Src/gpio.d ./LoRa_PHY/Peripherals/Src/gpio.o ./LoRa_PHY/Peripherals/Src/gpio.su ./LoRa_PHY/Peripherals/Src/rcc.cyclo ./LoRa_PHY/Peripherals/Src/rcc.d ./LoRa_PHY/Peripherals/Src/rcc.o ./LoRa_PHY/Peripherals/Src/rcc.su ./LoRa_PHY/Peripherals/Src/spi.cyclo ./LoRa_PHY/Peripherals/Src/spi.d ./LoRa_PHY/Peripherals/Src/spi.o ./LoRa_PHY/Peripherals/Src/spi.su ./LoRa_PHY/Peripherals/Src/tim.cyclo ./LoRa_PHY/Peripherals/Src/tim.d ./LoRa_PHY/Peripherals/Src/tim.o ./LoRa_PHY/Peripherals/Src/tim.su
 
 .PHONY: clean-LoRa_PHY-2f-Peripherals-2f-Src
 
