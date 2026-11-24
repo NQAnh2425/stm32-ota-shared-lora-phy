@@ -22,9 +22,9 @@ Thư viện được cấp phát cố định **8 KB** tại địa chỉ `0x080
 
 ---
 
-## 2. Cấu trúc tệp chính
+## 2. Cấu trúc project
 
-### A. Project thư viện độc lập (`001_lora_phy` — `0x08004000`)
+### A. thư viện độc lập (`001_lora_phy` — `0x08004000`)
 
 ```text
 001_lora_phy/
@@ -61,7 +61,7 @@ Thư viện được cấp phát cố định **8 KB** tại địa chỉ `0x080
 └── STM32F103C8TX_FLASH.ld          # Linker script khóa cứng vùng nhớ tại 0x08004000 (Zero RAM)
 ```
 
-### B. Project kiểm thử gọi hàm (`lora_phy_host_test` — `0x08000000`)
+### B. application (`lora_phy_host_test` — `0x08000000`)
 
 ```text
 lora_phy_host_test/
