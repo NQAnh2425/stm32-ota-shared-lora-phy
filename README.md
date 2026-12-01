@@ -111,7 +111,7 @@ void app_check_phy(void)
 CHECK LIST 02/12/2026:
 - hoàn thành thư viện lora_phy, latency test: troubleshooting: lora_send timeout: lỗi do lỏng dây/ sụt nguồn (đọc Regopmode luôn trả về last_mode)
 - firmware header embedded in application: chứa magic number, version, size, crc32
-- tích hợp tool tính crc32 (python) trong project/002 application/tool: lưu ý khi tính crc32: FW size và crc = 0xffffffff, cần đồng bộ crc trên vđk
+- tích hợp tool tính crc32 (python) trong project/002 application/tool: lưu ý khi tính bằng công cụ python crc32: FW size và crc = 0xffffffff, cần đồng bộ với cách tính crc32 trên vđk
 - linker script cho application project: địa chỉ bắt đầu, kích thước, gắn FW header tại offset 0x140
 - thử debug với entry point bất kỳ(cụ thể là tại slot A và slot B thay vì FLASH_BASE)
 - OTA test (point to point, ACK): host esp32s3: đang lỗi crc32 liên tục chưa fix
