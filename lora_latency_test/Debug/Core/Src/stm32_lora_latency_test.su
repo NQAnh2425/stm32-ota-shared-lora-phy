@@ -1,0 +1,10 @@
+../Core/Src/stm32_lora_latency_test.c:28:13:dwt_cyccnt_init	16	static,ignoring_inline_asm
+../Core/Src/stm32_lora_latency_test.c:46:24:dwt_get_cycles	4	static
+../Core/Src/stm32_lora_latency_test.c:54:13:queue_reset	16	static
+../Core/Src/stm32_lora_latency_test.c:61:13:queue_push	16	static
+../Core/Src/stm32_lora_latency_test.c:72:13:queue_pop	16	static
+../Core/Src/stm32_lora_latency_test.c:86:6:STM32_LoRa_LatencyTest_Dio0IrqHandler	4	static
+../Core/Src/stm32_lora_latency_test.c:95:35:measure_rx_packet_and_eval_send	464	static
+../Core/Src/stm32_lora_latency_test.c:285:13:compute_record_metrics	16	static
+../Core/Src/stm32_lora_latency_test.c:301:13:store_results_to_global_debug	168	static
+../Core/Src/stm32_lora_latency_test.c:353:6:STM32_LoRa_RunFullOtaLatencyTest	200	static

@@ -19,9 +19,10 @@
 ../LoRa_PHY/Src/lora_phy_api.c:500:16:lora_phy_receive	7
 ../LoRa_PHY/Src/lora_phy_api.c:556:16:lora_phy_get_rssi	4
 ../LoRa_PHY/Src/lora_phy_api.c:580:9:lora_phy_set_payload_crc	4
-../LoRa_PHY/Src/lora_phy_api.c:605:16:lora_phy_get_crc_error	4
-../LoRa_PHY/Src/lora_phy_api.c:624:16:lora_phy_get_irq_flags	3
-../LoRa_PHY/Src/lora_phy_api.c:645:16:lora_phy_cad_scan	6
-../LoRa_PHY/Src/lora_phy_api.c:711:13:lora_phy_test_led	2
-../LoRa_PHY/Src/lora_phy_api.c:724:13:lora_phy_test_blink	2
-../LoRa_PHY/Src/lora_phy_api.c:736:17:lora_phy_test_value	1
+../LoRa_PHY/Src/lora_phy_api.c:605:9:lora_phy_set_dio0_irq	11
+../LoRa_PHY/Src/lora_phy_api.c:688:16:lora_phy_get_crc_error	4
+../LoRa_PHY/Src/lora_phy_api.c:707:16:lora_phy_get_irq_flags	3
+../LoRa_PHY/Src/lora_phy_api.c:728:16:lora_phy_cad_scan	6
+../LoRa_PHY/Src/lora_phy_api.c:794:13:lora_phy_test_led	2
+../LoRa_PHY/Src/lora_phy_api.c:807:13:lora_phy_test_blink	2
+../LoRa_PHY/Src/lora_phy_api.c:819:17:lora_phy_test_value	1

@@ -108,9 +108,9 @@ Discarded input sections
                 0x0000000000000000      0x100 ./Core/Src/main.o
  .bss.rx_buffer
                 0x0000000000000000      0x100 ./Core/Src/main.o
- .text.main     0x0000000000000000       0xf4 ./Core/Src/main.o
- .debug_info    0x0000000000000000      0x353 ./Core/Src/main.o
- .debug_abbrev  0x0000000000000000      0x13d ./Core/Src/main.o
+ .text.main     0x0000000000000000       0xd0 ./Core/Src/main.o
+ .debug_info    0x0000000000000000      0x2fd ./Core/Src/main.o
+ .debug_abbrev  0x0000000000000000      0x115 ./Core/Src/main.o
  .debug_aranges
                 0x0000000000000000       0x20 ./Core/Src/main.o
  .debug_rnglists
@@ -136,9 +136,9 @@ Discarded input sections
  .debug_macro   0x0000000000000000       0x22 ./Core/Src/main.o
  .debug_macro   0x0000000000000000       0x2e ./Core/Src/main.o
  .debug_macro   0x0000000000000000      0x174 ./Core/Src/main.o
- .debug_macro   0x0000000000000000      0x1ec ./Core/Src/main.o
- .debug_line    0x0000000000000000      0x6a2 ./Core/Src/main.o
- .debug_str     0x0000000000000000    0x55886 ./Core/Src/main.o
+ .debug_macro   0x0000000000000000      0x211 ./Core/Src/main.o
+ .debug_line    0x0000000000000000      0x697 ./Core/Src/main.o
+ .debug_str     0x0000000000000000    0x558eb ./Core/Src/main.o
  .comment       0x0000000000000000       0x44 ./Core/Src/main.o
  .debug_frame   0x0000000000000000       0x2c ./Core/Src/main.o
  .ARM.attributes
@@ -545,7 +545,7 @@ Discarded input sections
  .debug_macro   0x0000000000000000       0x6a ./LoRa_PHY/Src/lora_phy_api.o
  .debug_macro   0x0000000000000000      0x1df ./LoRa_PHY/Src/lora_phy_api.o
  .debug_macro   0x0000000000000000      0x174 ./LoRa_PHY/Src/lora_phy_api.o
- .debug_macro   0x0000000000000000      0x1ec ./LoRa_PHY/Src/lora_phy_api.o
+ .debug_macro   0x0000000000000000      0x211 ./LoRa_PHY/Src/lora_phy_api.o
  .debug_macro   0x0000000000000000       0x22 ./LoRa_PHY/Src/lora_phy_api.o
  .debug_macro   0x0000000000000000       0x1c ./LoRa_PHY/Src/lora_phy_api.o
  .debug_macro   0x0000000000000000       0x22 ./LoRa_PHY/Src/lora_phy_api.o
@@ -884,191 +884,194 @@ LOAD C:/ST/STM32CubeIDE_1.13.1/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.ext
                 0x0000000000000001                ASSERT (((. - ORIGIN (FLASH)) <= 0x20), Error: .lora_phy_metadata exceeds 32 bytes (0x20))
                 0x0000000008004020                . = (ORIGIN (FLASH) + 0x20)
 
-.phy_api        0x0000000008004020       0x48
+.phy_api        0x0000000008004020       0x4c
                 0x0000000008004020                . = ALIGN (0x4)
  *(.lora_phy_api_table)
  .lora_phy_api_table
-                0x0000000008004020       0x48 ./LoRa_PHY/Src/lora_phy_api.o
+                0x0000000008004020       0x4c ./LoRa_PHY/Src/lora_phy_api.o
                 0x0000000008004020                lora_phy_api
-                0x0000000008004068                . = ALIGN (0x4)
+                0x000000000800406c                . = ALIGN (0x4)
 
-.text           0x0000000008004068     0x195c
-                0x0000000008004068                . = ALIGN (0x4)
+.text           0x000000000800406c     0x1a98
+                0x000000000800406c                . = ALIGN (0x4)
  *(.text)
- .text          0x0000000008004068       0x30 C:/ST/STM32CubeIDE_1.13.1/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.11.3.rel1.win32_1.1.0.202305231506/tools/bin/../lib/gcc/arm-none-eabi/11.3.1/thumb/v7-m/nofp\libgcc.a(_aeabi_uldivmod.o)
-                0x0000000008004068                __aeabi_uldivmod
- .text          0x0000000008004098      0x2cc C:/ST/STM32CubeIDE_1.13.1/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.11.3.rel1.win32_1.1.0.202305231506/tools/bin/../lib/gcc/arm-none-eabi/11.3.1/thumb/v7-m/nofp\libgcc.a(_udivmoddi4.o)
-                0x0000000008004098                __udivmoddi4
- .text          0x0000000008004364        0x4 C:/ST/STM32CubeIDE_1.13.1/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.11.3.rel1.win32_1.1.0.202305231506/tools/bin/../lib/gcc/arm-none-eabi/11.3.1/thumb/v7-m/nofp\libgcc.a(_dvmd_tls.o)
-                0x0000000008004364                __aeabi_idiv0
-                0x0000000008004364                __aeabi_ldiv0
+ .text          0x000000000800406c       0x30 C:/ST/STM32CubeIDE_1.13.1/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.11.3.rel1.win32_1.1.0.202305231506/tools/bin/../lib/gcc/arm-none-eabi/11.3.1/thumb/v7-m/nofp\libgcc.a(_aeabi_uldivmod.o)
+                0x000000000800406c                __aeabi_uldivmod
+ .text          0x000000000800409c      0x2cc C:/ST/STM32CubeIDE_1.13.1/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.11.3.rel1.win32_1.1.0.202305231506/tools/bin/../lib/gcc/arm-none-eabi/11.3.1/thumb/v7-m/nofp\libgcc.a(_udivmoddi4.o)
+                0x000000000800409c                __udivmoddi4
+ .text          0x0000000008004368        0x4 C:/ST/STM32CubeIDE_1.13.1/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.11.3.rel1.win32_1.1.0.202305231506/tools/bin/../lib/gcc/arm-none-eabi/11.3.1/thumb/v7-m/nofp\libgcc.a(_dvmd_tls.o)
+                0x0000000008004368                __aeabi_idiv0
+                0x0000000008004368                __aeabi_ldiv0
  *(.text*)
  .text.gpio_port_clock_enable
-                0x0000000008004368       0x98 ./LoRa_PHY/Peripherals/Src/gpio.o
+                0x000000000800436c       0x98 ./LoRa_PHY/Peripherals/Src/gpio.o
  .text.gpio_set_pin_mode
-                0x0000000008004400       0xbc ./LoRa_PHY/Peripherals/Src/gpio.o
+                0x0000000008004404       0xbc ./LoRa_PHY/Peripherals/Src/gpio.o
  .text.gpio_set_pin_speed
-                0x00000000080044bc       0x7c ./LoRa_PHY/Peripherals/Src/gpio.o
+                0x00000000080044c0       0x7c ./LoRa_PHY/Peripherals/Src/gpio.o
  .text.gpio_set_pin_pull
-                0x0000000008004538       0x50 ./LoRa_PHY/Peripherals/Src/gpio.o
+                0x000000000800453c       0x50 ./LoRa_PHY/Peripherals/Src/gpio.o
  .text.gpio_set_alt_func
-                0x0000000008004588       0xd8 ./LoRa_PHY/Peripherals/Src/gpio.o
+                0x000000000800458c       0xd8 ./LoRa_PHY/Peripherals/Src/gpio.o
  .text.gpio_pin_config
-                0x0000000008004660       0x94 ./LoRa_PHY/Peripherals/Src/gpio.o
-                0x0000000008004660                gpio_pin_config
+                0x0000000008004664       0x94 ./LoRa_PHY/Peripherals/Src/gpio.o
+                0x0000000008004664                gpio_pin_config
  .text.gpio_write_pin
-                0x00000000080046f4       0x46 ./LoRa_PHY/Peripherals/Src/gpio.o
-                0x00000000080046f4                gpio_write_pin
- *fill*         0x000000000800473a        0x2 
+                0x00000000080046f8       0x46 ./LoRa_PHY/Peripherals/Src/gpio.o
+                0x00000000080046f8                gpio_write_pin
+ *fill*         0x000000000800473e        0x2 
  .text.gpio_init
-                0x000000000800473c       0x58 ./LoRa_PHY/Peripherals/Src/gpio.o
-                0x000000000800473c                gpio_init
+                0x0000000008004740       0x58 ./LoRa_PHY/Peripherals/Src/gpio.o
+                0x0000000008004740                gpio_init
  .text.lora_phy_rcc_get_sysclk_source
-                0x0000000008004794       0x40 ./LoRa_PHY/Peripherals/Src/rcc.o
-                0x0000000008004794                lora_phy_rcc_get_sysclk_source
+                0x0000000008004798       0x40 ./LoRa_PHY/Peripherals/Src/rcc.o
+                0x0000000008004798                lora_phy_rcc_get_sysclk_source
  .text.lora_phy_rcc_get_sysclk_freq
-                0x00000000080047d4       0x90 ./LoRa_PHY/Peripherals/Src/rcc.o
-                0x00000000080047d4                lora_phy_rcc_get_sysclk_freq
+                0x00000000080047d8       0x90 ./LoRa_PHY/Peripherals/Src/rcc.o
+                0x00000000080047d8                lora_phy_rcc_get_sysclk_freq
  .text.lora_phy_rcc_get_hclk_freq
-                0x0000000008004864       0xbc ./LoRa_PHY/Peripherals/Src/rcc.o
-                0x0000000008004864                lora_phy_rcc_get_hclk_freq
+                0x0000000008004868       0xbc ./LoRa_PHY/Peripherals/Src/rcc.o
+                0x0000000008004868                lora_phy_rcc_get_hclk_freq
  .text.lora_phy_rcc_get_pclk1_freq
-                0x0000000008004920       0x80 ./LoRa_PHY/Peripherals/Src/rcc.o
-                0x0000000008004920                lora_phy_rcc_get_pclk1_freq
+                0x0000000008004924       0x80 ./LoRa_PHY/Peripherals/Src/rcc.o
+                0x0000000008004924                lora_phy_rcc_get_pclk1_freq
  .text.lora_phy_rcc_get_pclk2_freq
-                0x00000000080049a0       0x80 ./LoRa_PHY/Peripherals/Src/rcc.o
-                0x00000000080049a0                lora_phy_rcc_get_pclk2_freq
+                0x00000000080049a4       0x80 ./LoRa_PHY/Peripherals/Src/rcc.o
+                0x00000000080049a4                lora_phy_rcc_get_pclk2_freq
  .text.lora_phy_rcc_get_tim2_freq
-                0x0000000008004a20       0x2c ./LoRa_PHY/Peripherals/Src/rcc.o
-                0x0000000008004a20                lora_phy_rcc_get_tim2_freq
+                0x0000000008004a24       0x2c ./LoRa_PHY/Peripherals/Src/rcc.o
+                0x0000000008004a24                lora_phy_rcc_get_tim2_freq
  .text.spi_pin_config
-                0x0000000008004a4c       0x78 ./LoRa_PHY/Peripherals/Src/spi.o
+                0x0000000008004a50       0x78 ./LoRa_PHY/Peripherals/Src/spi.o
  .text.spi_baudrate_config
-                0x0000000008004ac4       0x60 ./LoRa_PHY/Peripherals/Src/spi.o
+                0x0000000008004ac8       0x60 ./LoRa_PHY/Peripherals/Src/spi.o
  .text.spi_init_master
-                0x0000000008004b24       0x90 ./LoRa_PHY/Peripherals/Src/spi.o
-                0x0000000008004b24                spi_init_master
+                0x0000000008004b28       0x90 ./LoRa_PHY/Peripherals/Src/spi.o
+                0x0000000008004b28                spi_init_master
  .text.spi_master_transfer_byte
-                0x0000000008004bb4       0x88 ./LoRa_PHY/Peripherals/Src/spi.o
-                0x0000000008004bb4                spi_master_transfer_byte
+                0x0000000008004bb8       0x88 ./LoRa_PHY/Peripherals/Src/spi.o
+                0x0000000008004bb8                spi_master_transfer_byte
  .text.spi_master_transmit_receive
-                0x0000000008004c3c       0xa0 ./LoRa_PHY/Peripherals/Src/spi.o
-                0x0000000008004c3c                spi_master_transmit_receive
+                0x0000000008004c40       0xa0 ./LoRa_PHY/Peripherals/Src/spi.o
+                0x0000000008004c40                spi_master_transmit_receive
  .text.spi_master_receive
-                0x0000000008004cdc       0x32 ./LoRa_PHY/Peripherals/Src/spi.o
-                0x0000000008004cdc                spi_master_receive
- *fill*         0x0000000008004d0e        0x2 
+                0x0000000008004ce0       0x32 ./LoRa_PHY/Peripherals/Src/spi.o
+                0x0000000008004ce0                spi_master_receive
+ *fill*         0x0000000008004d12        0x2 
  .text.lora_phy_tim_init
-                0x0000000008004d10       0x90 ./LoRa_PHY/Peripherals/Src/tim.o
-                0x0000000008004d10                lora_phy_tim_init
+                0x0000000008004d14       0x90 ./LoRa_PHY/Peripherals/Src/tim.o
+                0x0000000008004d14                lora_phy_tim_init
  .text.lora_phy_tim_get_tick
-                0x0000000008004da0       0x14 ./LoRa_PHY/Peripherals/Src/tim.o
-                0x0000000008004da0                lora_phy_tim_get_tick
+                0x0000000008004da4       0x14 ./LoRa_PHY/Peripherals/Src/tim.o
+                0x0000000008004da4                lora_phy_tim_get_tick
  .text.lora_phy_tim_is_timeout
-                0x0000000008004db4       0x32 ./LoRa_PHY/Peripherals/Src/tim.o
-                0x0000000008004db4                lora_phy_tim_is_timeout
+                0x0000000008004db8       0x32 ./LoRa_PHY/Peripherals/Src/tim.o
+                0x0000000008004db8                lora_phy_tim_is_timeout
  .text.lora_phy_delay_ms
-                0x0000000008004de6       0x36 ./LoRa_PHY/Src/lora_phy_api.o
+                0x0000000008004dea       0x36 ./LoRa_PHY/Src/lora_phy_api.o
  .text.lora_phy_cs_low
-                0x0000000008004e1c       0x18 ./LoRa_PHY/Src/lora_phy_api.o
+                0x0000000008004e20       0x18 ./LoRa_PHY/Src/lora_phy_api.o
  .text.lora_phy_cs_high
-                0x0000000008004e34       0x18 ./LoRa_PHY/Src/lora_phy_api.o
+                0x0000000008004e38       0x18 ./LoRa_PHY/Src/lora_phy_api.o
  .text.lora_phy_reg_read
-                0x0000000008004e4c       0x52 ./LoRa_PHY/Src/lora_phy_api.o
+                0x0000000008004e50       0x52 ./LoRa_PHY/Src/lora_phy_api.o
  .text.lora_phy_reg_write
-                0x0000000008004e9e       0x58 ./LoRa_PHY/Src/lora_phy_api.o
- *fill*         0x0000000008004ef6        0x2 
+                0x0000000008004ea2       0x58 ./LoRa_PHY/Src/lora_phy_api.o
+ *fill*         0x0000000008004efa        0x2 
  .text.lora_phy_reset
-                0x0000000008004ef8       0x2c ./LoRa_PHY/Src/lora_phy_api.o
+                0x0000000008004efc       0x2c ./LoRa_PHY/Src/lora_phy_api.o
  .text.lora_phy_set_mode
-                0x0000000008004f24       0xe0 ./LoRa_PHY/Src/lora_phy_api.o
+                0x0000000008004f28       0xe0 ./LoRa_PHY/Src/lora_phy_api.o
  .text.lora_phy_read_regs
-                0x0000000008005004       0x7c ./LoRa_PHY/Src/lora_phy_api.o
+                0x0000000008005008       0x7c ./LoRa_PHY/Src/lora_phy_api.o
  .text.lora_phy_write_regs
-                0x0000000008005080       0x7e ./LoRa_PHY/Src/lora_phy_api.o
- *fill*         0x00000000080050fe        0x2 
+                0x0000000008005084       0x7e ./LoRa_PHY/Src/lora_phy_api.o
+ *fill*         0x0000000008005102        0x2 
  .text.lora_phy_set_frequency
-                0x0000000008005100       0x80 ./LoRa_PHY/Src/lora_phy_api.o
+                0x0000000008005104       0x80 ./LoRa_PHY/Src/lora_phy_api.o
  .text.lora_phy_set_power
-                0x0000000008005180       0x22 ./LoRa_PHY/Src/lora_phy_api.o
- *fill*         0x00000000080051a2        0x2 
+                0x0000000008005184       0x22 ./LoRa_PHY/Src/lora_phy_api.o
+ *fill*         0x00000000080051a6        0x2 
  .text.lora_phy_set_ocp
-                0x00000000080051a4       0x6c ./LoRa_PHY/Src/lora_phy_api.o
+                0x00000000080051a8       0x6c ./LoRa_PHY/Src/lora_phy_api.o
  .text.lora_phy_set_low_data_rate_opt
-                0x0000000008005210       0x48 ./LoRa_PHY/Src/lora_phy_api.o
+                0x0000000008005214       0x48 ./LoRa_PHY/Src/lora_phy_api.o
  .text.lora_phy_set_auto_ldo
-                0x0000000008005258       0x54 ./LoRa_PHY/Src/lora_phy_api.o
+                0x000000000800525c       0x54 ./LoRa_PHY/Src/lora_phy_api.o
  .text.lora_phy_set_spreading_factor
-                0x00000000080052ac       0x6a ./LoRa_PHY/Src/lora_phy_api.o
+                0x00000000080052b0       0x6a ./LoRa_PHY/Src/lora_phy_api.o
  .text.lora_phy_init
-                0x0000000008005316      0x18e ./LoRa_PHY/Src/lora_phy_api.o
-                0x0000000008005316                lora_phy_init
+                0x000000000800531a      0x18e ./LoRa_PHY/Src/lora_phy_api.o
+                0x000000000800531a                lora_phy_init
  .text.lora_phy_send
-                0x00000000080054a4      0x156 ./LoRa_PHY/Src/lora_phy_api.o
-                0x00000000080054a4                lora_phy_send
+                0x00000000080054a8      0x156 ./LoRa_PHY/Src/lora_phy_api.o
+                0x00000000080054a8                lora_phy_send
  .text.lora_phy_receive_start
-                0x00000000080055fa       0x26 ./LoRa_PHY/Src/lora_phy_api.o
+                0x00000000080055fe       0x26 ./LoRa_PHY/Src/lora_phy_api.o
  .text.lora_phy_receive
-                0x0000000008005620      0x102 ./LoRa_PHY/Src/lora_phy_api.o
+                0x0000000008005624      0x102 ./LoRa_PHY/Src/lora_phy_api.o
  .text.lora_phy_get_rssi
-                0x0000000008005722       0x4e ./LoRa_PHY/Src/lora_phy_api.o
+                0x0000000008005726       0x4e ./LoRa_PHY/Src/lora_phy_api.o
  .text.lora_phy_set_payload_crc
-                0x0000000008005770       0x6c ./LoRa_PHY/Src/lora_phy_api.o
-                0x0000000008005770                lora_phy_set_payload_crc
+                0x0000000008005774       0x6c ./LoRa_PHY/Src/lora_phy_api.o
+                0x0000000008005774                lora_phy_set_payload_crc
+ .text.lora_phy_set_dio0_irq
+                0x00000000080057e0      0x13c ./LoRa_PHY/Src/lora_phy_api.o
+                0x00000000080057e0                lora_phy_set_dio0_irq
  .text.lora_phy_get_crc_error
-                0x00000000080057dc       0x50 ./LoRa_PHY/Src/lora_phy_api.o
+                0x000000000800591c       0x50 ./LoRa_PHY/Src/lora_phy_api.o
  .text.lora_phy_get_irq_flags
-                0x000000000800582c       0x36 ./LoRa_PHY/Src/lora_phy_api.o
+                0x000000000800596c       0x36 ./LoRa_PHY/Src/lora_phy_api.o
  .text.lora_phy_cad_scan
-                0x0000000008005862       0xca ./LoRa_PHY/Src/lora_phy_api.o
+                0x00000000080059a2       0xca ./LoRa_PHY/Src/lora_phy_api.o
  .text.lora_phy_test_led
-                0x000000000800592c       0x30 ./LoRa_PHY/Src/lora_phy_api.o
+                0x0000000008005a6c       0x30 ./LoRa_PHY/Src/lora_phy_api.o
  .text.lora_phy_test_blink
-                0x000000000800595c       0x42 ./LoRa_PHY/Src/lora_phy_api.o
- *fill*         0x000000000800599e        0x2 
+                0x0000000008005a9c       0x42 ./LoRa_PHY/Src/lora_phy_api.o
+ *fill*         0x0000000008005ade        0x2 
  .text.lora_phy_test_value
-                0x00000000080059a0       0x14 ./LoRa_PHY/Src/lora_phy_api.o
- .text.memset   0x00000000080059b4       0x10 C:/ST/STM32CubeIDE_1.13.1/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.11.3.rel1.win32_1.1.0.202305231506/tools/bin/../lib/gcc/arm-none-eabi/11.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-memset.o)
-                0x00000000080059b4                memset
+                0x0000000008005ae0       0x14 ./LoRa_PHY/Src/lora_phy_api.o
+ .text.memset   0x0000000008005af4       0x10 C:/ST/STM32CubeIDE_1.13.1/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.11.3.rel1.win32_1.1.0.202305231506/tools/bin/../lib/gcc/arm-none-eabi/11.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-memset.o)
+                0x0000000008005af4                memset
  *(.glue_7)
- .glue_7        0x00000000080059c4        0x0 linker stubs
+ .glue_7        0x0000000008005b04        0x0 linker stubs
  *(.glue_7t)
- .glue_7t       0x00000000080059c4        0x0 linker stubs
-                0x00000000080059c4                . = ALIGN (0x4)
-                0x00000000080059c4                _etext = .
+ .glue_7t       0x0000000008005b04        0x0 linker stubs
+                0x0000000008005b04                . = ALIGN (0x4)
+                0x0000000008005b04                _etext = .
 
-.vfp11_veneer   0x00000000080059c4        0x0
- .vfp11_veneer  0x00000000080059c4        0x0 linker stubs
+.vfp11_veneer   0x0000000008005b04        0x0
+ .vfp11_veneer  0x0000000008005b04        0x0 linker stubs
 
-.v4_bx          0x00000000080059c4        0x0
- .v4_bx         0x00000000080059c4        0x0 linker stubs
+.v4_bx          0x0000000008005b04        0x0
+ .v4_bx         0x0000000008005b04        0x0 linker stubs
 
-.iplt           0x00000000080059c4        0x0
- .iplt          0x00000000080059c4        0x0 ./LoRa_PHY/Peripherals/Src/gpio.o
+.iplt           0x0000000008005b04        0x0
+ .iplt          0x0000000008005b04        0x0 ./LoRa_PHY/Peripherals/Src/gpio.o
 
-.rodata         0x00000000080059c4       0x28
-                0x00000000080059c4                . = ALIGN (0x4)
+.rodata         0x0000000008005b04       0x28
+                0x0000000008005b04                . = ALIGN (0x4)
  *(.rodata)
  *(.rodata*)
  .rodata.bw_x10.0
-                0x00000000080059c4       0x28 ./LoRa_PHY/Src/lora_phy_api.o
-                0x00000000080059ec                . = ALIGN (0x4)
-                0x00000000000019ec                _lora_phy_image_size = (. - ORIGIN (FLASH))
+                0x0000000008005b04       0x28 ./LoRa_PHY/Src/lora_phy_api.o
+                0x0000000008005b2c                . = ALIGN (0x4)
+                0x0000000000001b2c                _lora_phy_image_size = (. - ORIGIN (FLASH))
 
-.rel.dyn        0x00000000080059ec        0x0
- .rel.iplt      0x00000000080059ec        0x0 ./LoRa_PHY/Peripherals/Src/gpio.o
+.rel.dyn        0x0000000008005b2c        0x0
+ .rel.iplt      0x0000000008005b2c        0x0 ./LoRa_PHY/Peripherals/Src/gpio.o
 
-.data           0x0000000020000000        0x0 load address 0x00000000080059ec
+.data           0x0000000020000000        0x0 load address 0x0000000008005b2c
  *(.data)
  *(.data*)
  *(.RamFunc)
  *(.RamFunc*)
                 0x0000000000000001                ASSERT ((SIZEOF (.data) == 0x0), Error: lora_phy must not use initialized .data RAM)
 
-.igot.plt       0x0000000020000000        0x0 load address 0x00000000080059ec
+.igot.plt       0x0000000020000000        0x0 load address 0x0000000008005b2c
  .igot.plt      0x0000000020000000        0x0 ./LoRa_PHY/Peripherals/Src/gpio.o
 
-.bss            0x0000000020000000        0x0 load address 0x00000000080059ec
+.bss            0x0000000020000000        0x0 load address 0x0000000008005b2c
  *(.bss)
  *(.bss*)
  *(COMMON)
@@ -1112,21 +1115,21 @@ LOAD linker stubs
 LOAD C:/ST/STM32CubeIDE_1.13.1/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.11.3.rel1.win32_1.1.0.202305231506/tools/bin/../lib/gcc/arm-none-eabi/11.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc.a
 LOAD C:/ST/STM32CubeIDE_1.13.1/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.11.3.rel1.win32_1.1.0.202305231506/tools/bin/../lib/gcc/arm-none-eabi/11.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libm.a
 
-.debug_info     0x0000000000000000     0x2226
+.debug_info     0x0000000000000000     0x22c8
  .debug_info    0x0000000000000000      0x691 ./LoRa_PHY/Peripherals/Src/gpio.o
  .debug_info    0x0000000000000691      0x287 ./LoRa_PHY/Peripherals/Src/rcc.o
  .debug_info    0x0000000000000918      0x5ce ./LoRa_PHY/Peripherals/Src/spi.o
  .debug_info    0x0000000000000ee6      0x30d ./LoRa_PHY/Peripherals/Src/tim.o
- .debug_info    0x00000000000011f3     0x1033 ./LoRa_PHY/Src/lora_phy_api.o
+ .debug_info    0x00000000000011f3     0x10d5 ./LoRa_PHY/Src/lora_phy_api.o
 
-.debug_abbrev   0x0000000000000000      0x8fc
+.debug_abbrev   0x0000000000000000      0x8fb
  .debug_abbrev  0x0000000000000000      0x1e4 ./LoRa_PHY/Peripherals/Src/gpio.o
  .debug_abbrev  0x00000000000001e4      0x119 ./LoRa_PHY/Peripherals/Src/rcc.o
  .debug_abbrev  0x00000000000002fd      0x1ba ./LoRa_PHY/Peripherals/Src/spi.o
  .debug_abbrev  0x00000000000004b7      0x152 ./LoRa_PHY/Peripherals/Src/tim.o
- .debug_abbrev  0x0000000000000609      0x2f3 ./LoRa_PHY/Src/lora_phy_api.o
+ .debug_abbrev  0x0000000000000609      0x2f2 ./LoRa_PHY/Src/lora_phy_api.o
 
-.debug_aranges  0x0000000000000000      0x228
+.debug_aranges  0x0000000000000000      0x230
  .debug_aranges
                 0x0000000000000000       0x68 ./LoRa_PHY/Peripherals/Src/gpio.o
  .debug_aranges
@@ -1136,10 +1139,10 @@ LOAD C:/ST/STM32CubeIDE_1.13.1/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.ext
  .debug_aranges
                 0x0000000000000100       0x38 ./LoRa_PHY/Peripherals/Src/tim.o
  .debug_aranges
-                0x0000000000000138       0xf0 ./LoRa_PHY/Src/lora_phy_api.o
+                0x0000000000000138       0xf8 ./LoRa_PHY/Src/lora_phy_api.o
 
 .debug_rnglists
-                0x0000000000000000      0x197
+                0x0000000000000000      0x19e
  .debug_rnglists
                 0x0000000000000000       0x4d ./LoRa_PHY/Peripherals/Src/gpio.o
  .debug_rnglists
@@ -1149,7 +1152,7 @@ LOAD C:/ST/STM32CubeIDE_1.13.1/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.ext
  .debug_rnglists
                 0x00000000000000bc       0x26 ./LoRa_PHY/Peripherals/Src/tim.o
  .debug_rnglists
-                0x00000000000000e2       0xb5 ./LoRa_PHY/Src/lora_phy_api.o
+                0x00000000000000e2       0xbc ./LoRa_PHY/Src/lora_phy_api.o
 
 .debug_macro    0x0000000000000000      0x87f
  .debug_macro   0x0000000000000000      0x124 ./LoRa_PHY/Peripherals/Src/gpio.o
@@ -1163,24 +1166,24 @@ LOAD C:/ST/STM32CubeIDE_1.13.1/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.ext
  .debug_macro   0x000000000000084f       0x10 ./LoRa_PHY/Src/lora_phy_api.o
  .debug_macro   0x000000000000085f       0x20 ./LoRa_PHY/Src/lora_phy_api.o
 
-.debug_line     0x0000000000000000     0x2e00
+.debug_line     0x0000000000000000     0x2e95
  .debug_line    0x0000000000000000      0x90a ./LoRa_PHY/Peripherals/Src/gpio.o
  .debug_line    0x000000000000090a      0x71e ./LoRa_PHY/Peripherals/Src/rcc.o
  .debug_line    0x0000000000001028      0x78a ./LoRa_PHY/Peripherals/Src/spi.o
  .debug_line    0x00000000000017b2      0x68e ./LoRa_PHY/Peripherals/Src/tim.o
- .debug_line    0x0000000000001e40      0xfc0 ./LoRa_PHY/Src/lora_phy_api.o
+ .debug_line    0x0000000000001e40     0x1055 ./LoRa_PHY/Src/lora_phy_api.o
 
-.debug_str      0x0000000000000000    0x59913
- .debug_str     0x0000000000000000    0x55187 ./LoRa_PHY/Peripherals/Src/gpio.o
+.debug_str      0x0000000000000000    0x599ed
+ .debug_str     0x0000000000000000    0x55182 ./LoRa_PHY/Peripherals/Src/gpio.o
                                       0x55489 (size before relaxing)
- .debug_str     0x0000000000055187      0x148 ./LoRa_PHY/Peripherals/Src/rcc.o
+ .debug_str     0x0000000000055182      0x148 ./LoRa_PHY/Peripherals/Src/rcc.o
                                       0x54c34 (size before relaxing)
- .debug_str     0x00000000000552cf      0x716 ./LoRa_PHY/Peripherals/Src/spi.o
+ .debug_str     0x00000000000552ca      0x716 ./LoRa_PHY/Peripherals/Src/spi.o
                                       0x559b4 (size before relaxing)
- .debug_str     0x00000000000559e5       0xca ./LoRa_PHY/Peripherals/Src/tim.o
+ .debug_str     0x00000000000559e0       0xca ./LoRa_PHY/Peripherals/Src/tim.o
                                       0x54c88 (size before relaxing)
- .debug_str     0x0000000000055aaf     0x3e64 ./LoRa_PHY/Src/lora_phy_api.o
-                                      0x5911d (size before relaxing)
+ .debug_str     0x0000000000055aaa     0x3f43 ./LoRa_PHY/Src/lora_phy_api.o
+                                      0x59209 (size before relaxing)
 
 .comment        0x0000000000000000       0x43
  .comment       0x0000000000000000       0x43 ./LoRa_PHY/Peripherals/Src/gpio.o
@@ -1190,12 +1193,12 @@ LOAD C:/ST/STM32CubeIDE_1.13.1/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.ext
  .comment       0x0000000000000043       0x44 ./LoRa_PHY/Peripherals/Src/tim.o
  .comment       0x0000000000000043       0x44 ./LoRa_PHY/Src/lora_phy_api.o
 
-.debug_frame    0x0000000000000000      0x868
+.debug_frame    0x0000000000000000      0x88c
  .debug_frame   0x0000000000000000      0x198 ./LoRa_PHY/Peripherals/Src/gpio.o
  .debug_frame   0x0000000000000198      0x10c ./LoRa_PHY/Peripherals/Src/rcc.o
  .debug_frame   0x00000000000002a4       0xe0 ./LoRa_PHY/Peripherals/Src/spi.o
  .debug_frame   0x0000000000000384       0x9c ./LoRa_PHY/Peripherals/Src/tim.o
- .debug_frame   0x0000000000000420      0x3c8 ./LoRa_PHY/Src/lora_phy_api.o
- .debug_frame   0x00000000000007e8       0x20 C:/ST/STM32CubeIDE_1.13.1/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.11.3.rel1.win32_1.1.0.202305231506/tools/bin/../lib/gcc/arm-none-eabi/11.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-memset.o)
- .debug_frame   0x0000000000000808       0x2c C:/ST/STM32CubeIDE_1.13.1/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.11.3.rel1.win32_1.1.0.202305231506/tools/bin/../lib/gcc/arm-none-eabi/11.3.1/thumb/v7-m/nofp\libgcc.a(_aeabi_uldivmod.o)
- .debug_frame   0x0000000000000834       0x34 C:/ST/STM32CubeIDE_1.13.1/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.11.3.rel1.win32_1.1.0.202305231506/tools/bin/../lib/gcc/arm-none-eabi/11.3.1/thumb/v7-m/nofp\libgcc.a(_udivmoddi4.o)
+ .debug_frame   0x0000000000000420      0x3ec ./LoRa_PHY/Src/lora_phy_api.o
+ .debug_frame   0x000000000000080c       0x20 C:/ST/STM32CubeIDE_1.13.1/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.11.3.rel1.win32_1.1.0.202305231506/tools/bin/../lib/gcc/arm-none-eabi/11.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-memset.o)
+ .debug_frame   0x000000000000082c       0x2c C:/ST/STM32CubeIDE_1.13.1/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.11.3.rel1.win32_1.1.0.202305231506/tools/bin/../lib/gcc/arm-none-eabi/11.3.1/thumb/v7-m/nofp\libgcc.a(_aeabi_uldivmod.o)
+ .debug_frame   0x0000000000000858       0x34 C:/ST/STM32CubeIDE_1.13.1/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.11.3.rel1.win32_1.1.0.202305231506/tools/bin/../lib/gcc/arm-none-eabi/11.3.1/thumb/v7-m/nofp\libgcc.a(_udivmoddi4.o)

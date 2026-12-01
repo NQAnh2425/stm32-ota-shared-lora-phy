@@ -1,0 +1,13 @@
+/*
+ * stm32_lora_latency_test.h
+ *
+ *  Created on: Nov 29, 2026
+ *      Author: Admin
+ */
+
+#ifndef INC_STM32_LORA_LATENCY_TEST_H_
+#define INC_STM32_LORA_LATENCY_TEST_H_
+
+
+
+#endif /* INC_STM32_LORA_LATENCY_TEST_H_ */

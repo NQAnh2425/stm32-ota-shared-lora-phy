@@ -1,0 +1,398 @@
+/* USER CODE BEGIN Header */
+/**
+  ******************************************************************************
+  * @file           : main.c
+  * @brief          : Main program body
+  ******************************************************************************
+  * @attention
+  *
+  * Copyright (c) 2026 STMicroelectronics.
+  * All rights reserved.
+  *
+  * This software is licensed under terms that can be found in the LICENSE file
+  * in the root directory of this software component.
+  * If no LICENSE file comes with this software, it is provided AS-IS.
+  *
+  ******************************************************************************
+  */
+/* USER CODE END Header */
+/* Includes ------------------------------------------------------------------*/
+#include "main.h"
+
+/* Private includes ----------------------------------------------------------*/
+/* USER CODE BEGIN Includes */
+#include "boot_ota.h"
+#include "app_ota.h"
+#include "app_version.h"
+#include "lora.h"
+/* USER CODE END Includes */
+
+/* Private typedef -----------------------------------------------------------*/
+/* USER CODE BEGIN PTD */
+
+/* USER CODE END PTD */
+
+/* Private define ------------------------------------------------------------*/
+/* USER CODE BEGIN PD */
+
+/* USER CODE END PD */
+
+/* Private macro -------------------------------------------------------------*/
+/* USER CODE BEGIN PM */
+
+/* USER CODE END PM */
+
+/* Private variables ---------------------------------------------------------*/
+UART_HandleTypeDef huart1;
+
+/* USER CODE BEGIN PV */
+
+/* USER CODE END PV */
+
+/* Private function prototypes -----------------------------------------------*/
+void SystemClock_Config(void);
+static void MX_GPIO_Init(void);
+static void MX_USART1_UART_Init(void);
+/* USER CODE BEGIN PFP */
+void DWT_Init(void) {
+    CoreDebug->DEMCR |= CoreDebug_DEMCR_TRCENA_Msk; // Bật Trace
+    DWT->CYCCNT = 0;                                // Reset bộ đếm về 0
+    DWT->CTRL |= DWT_CTRL_CYCCNTENA_Msk;            // Bật bộ đếm chu kỳ
+}
+
+/* =========================================================
+ * 1. HAM GHI METADATA VAO FLASH NOI (0x0800FC00 - BARE METAL)
+ * ========================================================= */
+static bool Flash_WriteMetadata(const ota_metadata_t *meta)
+{
+    /* Mo khoa Flash FPEC */
+    if ((FLASH->CR & FLASH_CR_LOCK) != 0U) {
+        FLASH->KEYR = 0x45670123UL;
+        FLASH->KEYR = 0xCDEF89ABUL;
+    }
+
+    while ((FLASH->SR & FLASH_SR_BSY) != 0U) {}
+    FLASH->SR = FLASH_SR_EOP | FLASH_SR_PGERR | FLASH_SR_WRPRTERR;
+
+    /* Xoa Page Metadata (1 KB tai 0x0800FC00) */
+    FLASH->CR |= FLASH_CR_PER;
+    FLASH->AR  = METADATA_ADDR;
+    FLASH->CR |= FLASH_CR_STRT;
+    while ((FLASH->SR & FLASH_SR_BSY) != 0U) {}
+    FLASH->CR &= ~FLASH_CR_PER;
+
+    if ((FLASH->SR & (FLASH_SR_PGERR | FLASH_SR_WRPRTERR)) != 0U) {
+        FLASH->CR |= FLASH_CR_LOCK;
+        return false;
+    }
+
+    /* Ghi tung half-word (16-bit) */
+    const uint16_t *src = (const uint16_t *)meta;
+    volatile uint16_t *dst = (volatile uint16_t *)METADATA_ADDR;
+    uint32_t half_words = sizeof(ota_metadata_t) / 2U;
+
+    FLASH->CR |= FLASH_CR_PG;
+    for (uint32_t i = 0U; i < half_words; i++) {
+        dst[i] = src[i];
+        while ((FLASH->SR & FLASH_SR_BSY) != 0U) {}
+        if (dst[i] != src[i]) {
+            FLASH->CR &= ~FLASH_CR_PG;
+            FLASH->CR |= FLASH_CR_LOCK;
+            return false;
+        }
+    }
+    FLASH->CR &= ~FLASH_CR_PG;
+    FLASH->CR |= FLASH_CR_LOCK;
+    return true;
+}
+
+/* =========================================================
+ * 2. GUI GOI PHAN HOI ACK / NACK VE ESP32-S3
+ * ========================================================= */
+static void Test_SendResponse(uint8_t status, uint16_t frame_idx, ota_err_t err_code)
+{
+    ota_resp_pkt_t resp = {
+        .sof             = OTA_PACKET_SOF,
+        .status          = status,
+        .node_id         = OTA_NODE_ID,
+        .ack_frame_index = frame_idx,
+        .error_code      = (uint8_t)err_code,
+        .reserved        = 0x00U
+    };
+
+    s_phy->send(s_lora_ctx_buf, (const uint8_t *)&resp, sizeof(resp), 1000U);
+}
+
+/* =========================================================
+ * 3. XU LY GOI OTA_CMD_START NHU APPLICATION
+ * ========================================================= */
+static bool Test_HandleStartCommand(const uint8_t *rx_buf, uint16_t rx_len)
+{
+    if (rx_len < sizeof(ota_cmd_start_pkt_t)) {
+        return false;
+    }
+
+    ota_cmd_start_pkt_t start_pkt;
+    memcpy(&start_pkt, rx_buf, sizeof(ota_cmd_start_pkt_t));
+
+    /* Loc dung SOF, lenh START va Node ID */
+    if ((start_pkt.sof != OTA_PACKET_SOF) ||
+        (start_pkt.cmd != OTA_CMD_START) ||
+        (start_pkt.node_id != OTA_NODE_ID)) {
+        return false;
+    }
+
+    /* Kiem tra kich thuoc firmware khong vuot qua 19 KB (Slot B) */
+    if ((start_pkt.fw_size == 0U) || (start_pkt.fw_size > SLOT_MAX_SIZE)) {
+        Test_SendResponse(OTA_RESP_NACK, 0x0000U, OTA_ERR_INVALID_HEADER);
+        return false;
+    }
+
+    /* Doc metadata hien tai tai 0x0800FC00 de giu nguyen active_slot & kiem tra version */
+    const ota_metadata_t *curr_meta = (const ota_metadata_t *)METADATA_ADDR;
+    uint32_t current_slot = OTA_SLOT_A;
+
+    if ((curr_meta->active_slot == OTA_SLOT_A) || (curr_meta->active_slot == OTA_SLOT_B)) {
+        current_slot = curr_meta->active_slot;
+
+        /* Tu choi neu version moi <= version dang chay (tru khi Flash dang trang 0xFFFFFFFF) */
+        if ((curr_meta->fw_version != 0xFFFFFFFFUL) &&
+            (start_pkt.fw_version <= curr_meta->fw_version)) {
+            Test_SendResponse(OTA_RESP_NACK, 0x0000U, OTA_ERR_INVALID_VERSION);
+            return false;
+        }
+    }
+
+    /* Chuan bi struct Metadata moi voi magic 0xDEADBEEF de bao hieu Bootloader */
+    ota_metadata_t next_meta = {
+        .magic_number = OTA_MAGIC_VALUE,      /* 0xDEADBEEF: kich hoat che do nhan OTA */
+        .active_slot  = current_slot,         /* Bootloader se nap vao slot con lai */
+        .fw_size      = start_pkt.fw_size,
+        .fw_crc32     = start_pkt.fw_crc32,
+        .fw_version   = start_pkt.fw_version,
+        .last_error   = (uint32_t)OTA_ERR_NONE
+    };
+
+    if (!Flash_WriteMetadata(&next_meta)) {
+        Test_SendResponse(OTA_RESP_NACK, 0x0000U, OTA_ERR_FLASH_WRITE);
+        return false;
+    }
+
+    /* Gui ACK bao cho ESP32-S3 biet STM32 da san sang chuyen sang Bootloader */
+    Test_SendResponse(OTA_RESP_ACK, 0x0000U, OTA_ERR_NONE);
+    return true;
+}
+/* USER CODE END PFP */
+
+/* Private user code ---------------------------------------------------------*/
+/* USER CODE BEGIN 0 */
+
+/* USER CODE END 0 */
+
+/**
+  * @brief  The application entry point.
+  * @retval int
+  */
+int main(void)
+{
+  /* USER CODE BEGIN 1 */
+
+  /* USER CODE END 1 */
+
+  /* MCU Configuration--------------------------------------------------------*/
+
+  /* Reset of all peripherals, Initializes the Flash interface and the Systick. */
+  HAL_Init();
+
+  /* USER CODE BEGIN Init */
+
+  /* USER CODE END Init */
+
+  /* Configure the system clock */
+  SystemClock_Config();
+
+  /* USER CODE BEGIN SysInit */
+
+  /* USER CODE END SysInit */
+
+  /* Initialize all configured peripherals */
+  MX_GPIO_Init();
+  MX_USART1_UART_Init();
+  /* USER CODE BEGIN 2 */
+
+  /* Khoi tao SX1278 qua lora_phy (433MHz, SF7, BW250k, CR4/5, Sync 0x12) */
+      lora_config_t cfg = {
+          .frequency_hz       = 433000000UL,
+          .spreading_factor   = LORA_SF_7,
+          .bandwidth          = LORA_BW_250KHZ,
+          .coding_rate        = LORA_CR_4_5,
+          .tx_power_reg       = LORA_POWER_11DB,
+          .preamble_length    = 8U,
+          .ocp_ma             = 120U,
+          .sync_word          = 0x12U,
+          .payload_crc_enable = 1U
+      };
+
+      if (s_phy->init(s_lora_ctx_buf, &cfg) != LORA_OK) {
+          while (1) {} /* Loi khoi tao SX1278 */
+      }
+
+      s_phy->receive_start(s_lora_ctx_buf);
+
+      uint8_t  rx_buf[64];
+      uint16_t rx_len = 0U;
+  /* USER CODE END 2 */
+
+  /* Infinite loop */
+  /* USER CODE BEGIN WHILE */
+  while (1)
+  {
+	  if (s_phy->receive(s_lora_ctx_buf, rx_buf, sizeof(rx_buf), &rx_len, 100U) == LORA_OK) {
+	              if (Test_HandleStartCommand(rx_buf, rx_len)) {
+	                  /* Da ghi xong 0xDEADBEEF + metadata va gui ACK -> nhay vao BOOT() ngay */
+	                  BOOT();
+	              }
+	              /* Neu goi khong phai START hoac bi NACK, bat lai RX de cho goi khac */
+	              s_phy->receive_start(s_lora_ctx_buf);
+    /* USER CODE END WHILE */
+
+    /* USER CODE BEGIN 3 */
+  }
+  /* USER CODE END 3 */
+}
+
+/**
+  * @brief System Clock Configuration
+  * @retval None
+  */
+void SystemClock_Config(void)
+{
+  RCC_OscInitTypeDef RCC_OscInitStruct = {0};
+  RCC_ClkInitTypeDef RCC_ClkInitStruct = {0};
+
+  /** Initializes the RCC Oscillators according to the specified parameters
+  * in the RCC_OscInitTypeDef structure.
+  */
+  RCC_OscInitStruct.OscillatorType = RCC_OSCILLATORTYPE_HSI;
+  RCC_OscInitStruct.HSIState = RCC_HSI_ON;
+  RCC_OscInitStruct.HSICalibrationValue = RCC_HSICALIBRATION_DEFAULT;
+  RCC_OscInitStruct.PLL.PLLState = RCC_PLL_ON;
+  RCC_OscInitStruct.PLL.PLLSource = RCC_PLLSOURCE_HSI_DIV2;
+  RCC_OscInitStruct.PLL.PLLMUL = RCC_PLL_MUL16;
+  if (HAL_RCC_OscConfig(&RCC_OscInitStruct) != HAL_OK)
+  {
+    Error_Handler();
+  }
+
+  /** Initializes the CPU, AHB and APB buses clocks
+  */
+  RCC_ClkInitStruct.ClockType = RCC_CLOCKTYPE_HCLK|RCC_CLOCKTYPE_SYSCLK
+                              |RCC_CLOCKTYPE_PCLK1|RCC_CLOCKTYPE_PCLK2;
+  RCC_ClkInitStruct.SYSCLKSource = RCC_SYSCLKSOURCE_PLLCLK;
+  RCC_ClkInitStruct.AHBCLKDivider = RCC_SYSCLK_DIV1;
+  RCC_ClkInitStruct.APB1CLKDivider = RCC_HCLK_DIV2;
+  RCC_ClkInitStruct.APB2CLKDivider = RCC_HCLK_DIV1;
+
+  if (HAL_RCC_ClockConfig(&RCC_ClkInitStruct, FLASH_LATENCY_2) != HAL_OK)
+  {
+    Error_Handler();
+  }
+}
+
+/**
+  * @brief USART1 Initialization Function
+  * @param None
+  * @retval None
+  */
+static void MX_USART1_UART_Init(void)
+{
+
+  /* USER CODE BEGIN USART1_Init 0 */
+
+  /* USER CODE END USART1_Init 0 */
+
+  /* USER CODE BEGIN USART1_Init 1 */
+
+  /* USER CODE END USART1_Init 1 */
+  huart1.Instance = USART1;
+  huart1.Init.BaudRate = 115200;
+  huart1.Init.WordLength = UART_WORDLENGTH_8B;
+  huart1.Init.StopBits = UART_STOPBITS_1;
+  huart1.Init.Parity = UART_PARITY_NONE;
+  huart1.Init.Mode = UART_MODE_TX_RX;
+  huart1.Init.HwFlowCtl = UART_HWCONTROL_NONE;
+  huart1.Init.OverSampling = UART_OVERSAMPLING_16;
+  if (HAL_UART_Init(&huart1) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  /* USER CODE BEGIN USART1_Init 2 */
+
+  /* USER CODE END USART1_Init 2 */
+
+}
+
+/**
+  * @brief GPIO Initialization Function
+  * @param None
+  * @retval None
+  */
+static void MX_GPIO_Init(void)
+{
+  GPIO_InitTypeDef GPIO_InitStruct = {0};
+/* USER CODE BEGIN MX_GPIO_Init_1 */
+/* USER CODE END MX_GPIO_Init_1 */
+
+  /* GPIO Ports Clock Enable */
+  __HAL_RCC_GPIOC_CLK_ENABLE();
+  __HAL_RCC_GPIOA_CLK_ENABLE();
+
+  /*Configure GPIO pin Output Level */
+  HAL_GPIO_WritePin(GPIOC, GPIO_PIN_13, GPIO_PIN_SET);
+
+  /*Configure GPIO pin : PC13 */
+  GPIO_InitStruct.Pin = GPIO_PIN_13;
+  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+  HAL_GPIO_Init(GPIOC, &GPIO_InitStruct);
+
+/* USER CODE BEGIN MX_GPIO_Init_2 */
+/* USER CODE END MX_GPIO_Init_2 */
+}
+
+/* USER CODE BEGIN 4 */
+
+/* USER CODE END 4 */
+
+/**
+  * @brief  This function is executed in case of error occurrence.
+  * @retval None
+  */
+void Error_Handler(void)
+{
+  /* USER CODE BEGIN Error_Handler_Debug */
+  /* User can add his own implementation to report the HAL error return state */
+  __disable_irq();
+  while (1)
+  {
+  }
+  /* USER CODE END Error_Handler_Debug */
+}
+
+#ifdef  USE_FULL_ASSERT
+/**
+  * @brief  Reports the name of the source file and the source line number
+  *         where the assert_param error has occurred.
+  * @param  file: pointer to the source file name
+  * @param  line: assert_param error line source number
+  * @retval None
+  */
+void assert_failed(uint8_t *file, uint32_t line)
+{
+  /* USER CODE BEGIN 6 */
+  /* User can add his own implementation to report the file name and line number,
+     ex: printf("Wrong parameters value: file %s on line %d\r\n", file, line) */
+  /* USER CODE END 6 */
+}
+#endif /* USE_FULL_ASSERT */

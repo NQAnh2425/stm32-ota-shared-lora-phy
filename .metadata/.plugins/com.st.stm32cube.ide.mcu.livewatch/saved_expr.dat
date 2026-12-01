@@ -1,2 +1,8 @@
 clk_src
 clk
+data_tx
+data_rx
+stt
+context
+config
+rx_buf

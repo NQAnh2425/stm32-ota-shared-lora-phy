@@ -1,0 +1,66 @@
+#ifndef STM32_LORA_LATENCY_TEST_H
+#define STM32_LORA_LATENCY_TEST_H
+
+#include <stdint.h>
+#include <stdbool.h>
+#include "lora_phy.h"
+#include "ota_protocol.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+#define STM32_RX_TEST_ITERATIONS    10U
+
+/* Cau truc luu cac moc chu ky DWT (CYCCNT) cho 1 vong nghe OTA_CMD_DATA (140B) -> gui ACK (8B) */
+typedef struct {
+    uint8_t  iter;                  /* Lan lap (1 .. 10) */
+    uint16_t rx_frame_index;        /* frame_index doc duoc tu goi OTA_CMD_DATA */
+    uint16_t rx_payload_len;        /* payload_len doc duoc (ky vong 128) */
+    bool     success;               /* true neu nhan dung CMD_DATA va gui xong ACK */
+    int32_t  err_step;              /* 0 neu OK, nguoc lai la ma buoc loi/timeout */
+
+    /* 7 moc chu ky DWT goc */
+    uint32_t c_rx_setup_start;      /* 1. Bat dau chuyen sang RX & cau hinh DIO0 RX_DONE */
+    uint32_t c_wait_cmd_start;      /* 2. Bat dau cho goi OTA_CMD_DATA */
+    uint32_t c_rx_done_irq;         /* 3. Co RX done (ngat EXTI PB9 DIO0 RX_DONE) */
+    uint32_t c_fifo_read_done;      /* 4. Doc xong 140B FIFO & xac thuc goi OTA_CMD_DATA */
+    uint32_t c_build_ack_start;     /* 5. Bat dau tao frame phan hoi OTA_RESP_ACK */
+    uint32_t c_tx_ack_start;        /* 6. Bat dau qua trinh gui ACK (nap FIFO + bat TX) */
+    uint32_t c_tx_ack_done;         /* 7. Co TX done (ngat EXTI PB9 DIO0 TX_DONE gui xong ACK) */
+
+    /* Thoi gian quy doi (us) de xem nhanh tren Live Expressions / Watch */
+    uint32_t us_rx_setup;           /* Moc 1 -> 2 */
+    uint32_t us_wait_cmd;           /* Moc 2 -> 3 */
+    uint32_t us_fifo_read_parse;    /* Moc 3 -> 4 (doc 140B qua SPI + parse) */
+    uint32_t us_tx_ack_air_time;    /* Moc 6 -> 7 (nap 8B FIFO + phat ACK tren khong trung) */
+    uint32_t us_turnaround_time;    /* Moc 3 -> 7 (tong thoi gian STM32 xu ly & phan hoi ACK) */
+    uint32_t cyc_turnaround_time;   /* Moc 3 -> 7 (tinh bang chu ky CPU) */
+} stm32_lora_rx_ack_record_t;
+
+/* Bien toan cuc luu ket qua 10 lan do de xem tren Debugger */
+typedef struct {
+    bool     test_completed;        /* true khi da chay xong du 10 lan */
+    uint32_t sys_core_clock_hz;     /* Tan so CPU (Hz) */
+    uint32_t ok_count;              /* So lan thanh cong (0 .. 10) */
+    uint32_t fail_count;            /* So lan loi/timeout */
+    uint32_t avg_turnaround_cycles; /* Chu ky phan hoi trung binh (Moc 3 -> 7) */
+    uint32_t avg_turnaround_us;     /* Thoi gian phan hoi trung binh (us) */
+    stm32_lora_rx_ack_record_t records[STM32_RX_TEST_ITERATIONS];
+} stm32_lora_rx_ack_debug_t;
+
+extern volatile stm32_lora_rx_ack_debug_t g_lora_rx_ack_debug;
+
+/* Goi ham nay trong HAL_GPIO_EXTI_Callback() khi chan PB9 (DIO0) co suon len */
+void STM32_LoRa_LatencyTest_Dio0IrqHandler(void);
+
+/* Chay vong lap 10 lan nghe OTA_CMD_DATA (140B) va gui OTA_RESP_ACK (8B) */
+void STM32_LoRa_RunRxDataAckTest(const lora_phy_api_t *api,
+                                 lora_phy_context_t *ctx,
+                                 uint8_t my_node_id);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif /* STM32_LORA_LATENCY_TEST_H */

@@ -34,7 +34,7 @@
 /* Private define ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
 /* Chon vai tro cho node: 1 = Node Phat (TX), 0 = Node Thu (RX) */
-#define LORA_NODE_IS_TX         1
+#define LORA_NODE_IS_TX         0
 /* USER CODE END PD */
 
 /* Private macro -------------------------------------------------------------*/
@@ -121,7 +121,7 @@ int main(void)
       .spreading_factor   = SF_7,
       .bandwidth          = BW_125KHz,
       .coding_rate        = CR_4_5,
-      .tx_power_reg       = POWER_17db,
+      .tx_power_reg       = POWER_11db,
       .preamble_length    = 8U,
       .ocp_ma             = 120U,         /* Cap dong bao ve >= 120mA cho muc 17dBm */
       .sync_word          = 0x12U,        /* 0x12: mang LoRa rieng, 0x34: LoRaWAN */

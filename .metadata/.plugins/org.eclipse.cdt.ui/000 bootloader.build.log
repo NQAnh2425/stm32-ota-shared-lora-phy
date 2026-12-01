@@ -1,0 +1,10 @@
+02:34:55 **** Incremental Build of configuration Debug for project 000 bootloader ****
+make -j16 all 
+arm-none-eabi-size   000\ bootloader.elf 
+   text	   data	    bss	    dec	    hex	filename
+  15400	    124	   2552	  18076	   469c	000 bootloader.elf
+Finished building: default.size.stdout
+ 
+
+02:34:55 Build Finished. 0 errors, 0 warnings. (took 193ms)
+

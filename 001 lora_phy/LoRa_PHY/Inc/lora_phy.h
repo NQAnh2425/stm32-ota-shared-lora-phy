@@ -95,6 +95,12 @@
 #define LORA_PHY_IRQ_FHSS_CHANGE      0x02U
 #define LORA_PHY_IRQ_CAD_DETECTED     0x01U
 
+/* DIO0 IRQ configuration modes */
+#define LORA_PHY_IRQ_NONE             0x00U   /* Che tat ca ngat & ngat anh xa DIO0 */
+#define LORA_PHY_DIO0_RX_DONE         0x01U   /* DIO0 = 00: RxDone */
+#define LORA_PHY_DIO0_TX_DONE         0x02U   /* DIO0 = 01: TxDone */
+#define LORA_PHY_DIO0_CAD_DONE        0x03U   /* DIO0 = 10: CadDone */
+
 /* =========================================================
  * 9. SX1278 REGISTER ADDRESSES
  * ========================================================= */
@@ -110,6 +116,7 @@
 #define RegFiFoTxBaseAddr           0x0E
 #define RegFiFoRxBaseAddr           0x0F
 #define RegFiFoRxCurrentAddr        0x10
+#define RegIrqFlagsMask             0x11
 #define RegIrqFlags                 0x12
 #define RegRxNbBytes                0x13
 #define RegPktRssiValue             0x1A
@@ -226,6 +233,11 @@ typedef int32_t (*lora_phy_receive_fn)(
     uint16_t *received_length,
     uint32_t timeout_ms);
 
+/* Configure DIO0 interrupt mode (RX_DONE, TX_DONE, CAD_DONE, or IRQ_NONE) */
+typedef int32_t (*lora_phy_set_dio0_irq_fn)(
+    lora_phy_context_t *ctx,
+    uint8_t irq_mode);
+
 /* Get RSSI */
 typedef int32_t (*lora_phy_get_rssi_fn)(
     lora_phy_context_t *ctx,
@@ -281,6 +293,7 @@ typedef struct
     lora_phy_get_irq_flags_fn get_irq_flags;
 
     lora_phy_cad_scan_fn cad_scan;
+    lora_phy_set_dio0_irq_fn set_dio0_irq;
 
 #ifdef LORA_PHY_TEST_API
     lora_phy_test_led_fn test_func1;
@@ -311,18 +324,9 @@ typedef struct
 /* =========================================================
  * 15. FIXED FLASH POINTERS
  * ========================================================= */
-#define LORA_PHY_METADATA \
-    ((const lora_phy_metadata_t *)LORA_PHY_FLASH_BASE)
+#define LORA_PHY_METADATA 	((const lora_phy_metadata_t *)LORA_PHY_FLASH_BASE)
 
-#define LORA_PHY_API \
-    ((const lora_phy_api_t *) \
-    (LORA_PHY_FLASH_BASE + LORA_PHY_API_OFFSET))
-
-
-// todo: test functions prototypes, must be deleted after debugging
-int32_t lora_phy_init(lora_phy_context_t *ctx, const lora_phy_config_t *config);
-int32_t lora_phy_send(lora_phy_context_t *ctx, const uint8_t *data,
-                              uint16_t length, uint32_t timeout_ms);
+#define LORA_PHY_API		((const lora_phy_api_t *)(LORA_PHY_FLASH_BASE + LORA_PHY_API_OFFSET))
 
 
 

@@ -431,6 +431,7 @@ int32_t lora_phy_send(lora_phy_context_t *ctx, const uint8_t *data,
 
     /* Dam bao dang o LoRa mode (bit7 RegOpMode) */
     lora_phy_reg_read(RegOpMode, &mode_r1);
+
     if ((mode_r1 & 0x80U) == 0U)
     {
         lora_phy_reg_write(RegOpMode, 0x88U);
@@ -479,7 +480,6 @@ int32_t lora_phy_send(lora_phy_context_t *ctx, const uint8_t *data,
             ctx->last_status = LORA_UNAVAILABLE;
             return LORA_UNAVAILABLE;
         }
-
         lora_phy_delay_ms(LORA_PHY_POLL_PERIOD_MS);
     }
 }
@@ -515,9 +515,6 @@ static int32_t lora_phy_receive(lora_phy_context_t *ctx, uint8_t *data,
     *received_length = 0U;
     memset(data, 0, capacity);
 
-    /* Ngan FIFO bi ghi de trong luc xu ly goi hien tai */
-    lora_phy_set_mode(ctx, STNBY_MODE);
-
     start_tick = lora_phy_tim_get_tick();
     for (;;)
     {
@@ -534,6 +531,9 @@ static int32_t lora_phy_receive(lora_phy_context_t *ctx, uint8_t *data,
         }
         lora_phy_delay_ms(LORA_PHY_POLL_PERIOD_MS);
     }
+
+    /* Ngan FIFO bi ghi de trong luc xu ly goi hien tai */
+    lora_phy_set_mode(ctx, STNBY_MODE);
 
     lora_phy_reg_write(RegIrqFlags, 0xFFU);
     lora_phy_reg_read(RegRxNbBytes, &number_of_bytes);
@@ -600,6 +600,89 @@ int32_t lora_phy_set_payload_crc(lora_phy_context_t *ctx, uint8_t enable)
     status = lora_phy_reg_write(RegModemConfig2, data);
     ctx->last_status = status;
     return status;
+}
+
+int32_t lora_phy_set_dio0_irq(lora_phy_context_t *ctx, uint8_t irq_mode)
+{
+    uint8_t irq_mask   = 0xFFU;
+    uint8_t dio0_bits  = 0xC0U;
+    uint8_t dio_map1   = 0x00U;
+    uint8_t clear_all  = 0xFFU;
+    int32_t ret;
+
+    if (ctx == NULL)
+    {
+        return LORA_UNAVAILABLE;
+    }
+
+    switch (irq_mode)
+    {
+        case LORA_PHY_IRQ_NONE:
+            irq_mask  = 0xFFU; /* Che toan bo 8 nguon ngat */
+            dio0_bits = 0xC0U; /* DIO0[7:6] = 11: Khong anh xa */
+            break;
+
+        case LORA_PHY_DIO0_RX_DONE:
+            irq_mask  = (uint8_t)(~LORA_PHY_IRQ_RX_DONE);
+            dio0_bits = 0x00U; /* DIO0[7:6] = 00: RxDone */
+            break;
+
+        case LORA_PHY_DIO0_TX_DONE:
+            irq_mask  = (uint8_t)(~LORA_PHY_IRQ_TX_DONE);
+            dio0_bits = 0x40U; /* DIO0[7:6] = 01: TxDone */
+            break;
+
+        case LORA_PHY_DIO0_CAD_DONE:
+            irq_mask  = (uint8_t)(~LORA_PHY_IRQ_CAD_DONE);
+            dio0_bits = 0x80U; /* DIO0[7:6] = 10: CadDone */
+            break;
+
+        default:
+            ctx->last_status = LORA_NOT_FOUND;
+            return LORA_NOT_FOUND;
+    }
+
+    /* 1. Che tam thoi toan bo ngat va xoa co ton dong de tranh kich ngat gia */
+    ret = lora_phy_write_regs(ctx, RegIrqFlagsMask, &clear_all, 1U);
+    if (ret != LORA_OK)
+    {
+        ctx->last_status = ret;
+        return ret;
+    }
+
+    ret = lora_phy_write_regs(ctx, RegIrqFlags, &clear_all, 1U);
+    if (ret != LORA_OK)
+    {
+        ctx->last_status = ret;
+        return ret;
+    }
+
+    /* 2. Doc-sua-ghi RegDioMapping1 (giu nguyen cau hinh cac chan DIO1..DIO3 o bit [5:0]) */
+    ret = lora_phy_read_regs(ctx, RegDioMapping1, &dio_map1, 1U);
+    if (ret != LORA_OK)
+    {
+        ctx->last_status = ret;
+        return ret;
+    }
+
+    dio_map1 = (uint8_t)((dio_map1 & 0x3FU) | dio0_bits);
+    ret = lora_phy_write_regs(ctx, RegDioMapping1, &dio_map1, 1U);
+    if (ret != LORA_OK)
+    {
+        ctx->last_status = ret;
+        return ret;
+    }
+
+    /* 3. Ap dung mat na ngat moi cho RegIrqFlagsMask */
+    ret = lora_phy_write_regs(ctx, RegIrqFlagsMask, &irq_mask, 1U);
+    if (ret != LORA_OK)
+    {
+        ctx->last_status = ret;
+        return ret;
+    }
+
+    ctx->last_status = LORA_OK;
+    return LORA_OK;
 }
 
 static int32_t lora_phy_get_crc_error(lora_phy_context_t *ctx, uint8_t *crc_error)
@@ -768,6 +851,7 @@ const lora_phy_api_t lora_phy_api =
     .get_irq_flags   = lora_phy_get_irq_flags,
 
     .cad_scan        = lora_phy_cad_scan,
+	.set_dio0_irq    = lora_phy_set_dio0_irq,
 
 #ifdef LORA_PHY_TEST_API
     .test_func1      = lora_phy_test_led,

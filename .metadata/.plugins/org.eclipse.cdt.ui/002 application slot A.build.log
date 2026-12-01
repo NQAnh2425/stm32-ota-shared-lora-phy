@@ -1,0 +1,17 @@
+00:30:10 **** Incremental Build of configuration Debug for project 002 application slot A ****
+make -j16 all 
+arm-none-eabi-size   002\ application\ slot\ A.elf 
+   text	   data	    bss	    dec	    hex	filename
+   4640	     20	   1572	   6232	   1858	002 application slot A.elf
+Finished building: default.size.stdout
+ 
+python "C:/Users/Admin/Documents/GitHub/DATN/002 application slot A/tools/patch_fw.py" "002 application slot A.bin"
+------------------------------------
+Firmware : 002 application slot A.bin
+Size     : 4712 bytes
+CRC32    : 0x3370B82F
+------------------------------------
+ 
+
+00:30:11 Build Finished. 0 errors, 0 warnings. (took 611ms)
+

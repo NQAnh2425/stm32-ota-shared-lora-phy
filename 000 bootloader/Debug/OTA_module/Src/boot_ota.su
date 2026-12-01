@@ -1,0 +1,13 @@
+../OTA_module/Src/boot_ota.c:23:13:BOOT_Log_UART1	184	static
+../OTA_module/Src/boot_ota.c:43:20:BOOT_GetErrorString	16	static
+../OTA_module/Src/boot_ota.c:56:13:BOOT_PrintBenchmarkReport	48	static
+../OTA_module/Src/boot_ota.c:79:13:BOOT_Watchdog_Init	24	static
+../OTA_module/Src/boot_ota.c:89:20:BOOT_Watchdog_Refresh	4	static
+../OTA_module/Src/boot_ota.c:93:13:BOOT_SendResponse	24	static
+../OTA_module/Src/boot_ota.c:106:13:BOOT_IsValidAppImage	24	static
+../OTA_module/Src/boot_ota.c:111:13:BOOT_ReadEmbeddedHeader	24	static
+../OTA_module/Src/boot_ota.c:124:13:BOOT_RollbackRestoreMetadata	32	static
+../OTA_module/Src/boot_ota.c:145:13:BOOT_FailAndReset	16	static
+../OTA_module/Src/boot_ota.c:162:18:BOOT_ReceiveFirmwareLoop	440	static
+../OTA_module/Src/boot_ota.c:282:6:BOOT_JumpToApplication	32	static,ignoring_inline_asm
+../OTA_module/Src/boot_ota.c:307:6:BOOT_Main_Handler	80	static,ignoring_inline_asm

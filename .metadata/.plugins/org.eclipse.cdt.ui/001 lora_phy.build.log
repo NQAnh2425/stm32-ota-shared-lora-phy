@@ -1,10 +1,10 @@
-08:42:58 **** Incremental Build of configuration Debug for project 001 lora_phy ****
+01:42:32 **** Incremental Build of configuration Debug for project 001 lora_phy ****
 make -j16 all 
 arm-none-eabi-size   001\ lora_phy.elf 
    text	   data	    bss	    dec	    hex	filename
-   6636	      0	      0	   6636	   19ec	001 lora_phy.elf
+   6956	      0	      0	   6956	   1b2c	001 lora_phy.elf
 Finished building: default.size.stdout
  
 
-08:42:58 Build Finished. 0 errors, 0 warnings. (took 136ms)
+01:42:32 Build Finished. 0 errors, 0 warnings. (took 204ms)
 

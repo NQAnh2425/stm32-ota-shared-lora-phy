@@ -1,0 +1,7 @@
+../OTA_module/Src/ota_common.c:13:6:OTA_Flash_ErasePages	3
+../OTA_module/Src/ota_common.c:33:6:OTA_Flash_WriteChunk	7
+../OTA_module/Src/ota_common.c:60:6:OTA_Meta_Read	2
+../OTA_module/Src/ota_common.c:66:6:OTA_Meta_Write	3
+../OTA_module/Src/ota_common.c:76:6:OTA_Meta_ClearMagic	1
+../OTA_module/Src/ota_common.c:86:10:OTA_Calc_CRC32	5
+../OTA_module/Src/ota_common.c:110:6:OTA_Reset_Via_IWDG	1

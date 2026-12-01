@@ -1,0 +1,290 @@
+#include "stm32_lora_latency_test.h"
+#include "main.h"
+#include <string.h>
+
+volatile stm32_lora_rx_ack_debug_t g_lora_rx_ack_debug;
+
+typedef struct {
+    stm32_lora_rx_ack_record_t buf[STM32_RX_TEST_ITERATIONS];
+    uint8_t head;
+    uint8_t tail;
+    uint8_t count;
+} rx_latency_queue_t;
+
+static rx_latency_queue_t s_rx_queue;
+static volatile uint8_t   s_dio0_irq_triggered = 0U;
+static volatile uint32_t  s_dio0_irq_timestamp = 0U;
+
+#define TEST_WAIT_CMD_TIMEOUT_MS    5000U
+#define TEST_TX_ACK_TIMEOUT_MS      1500U
+
+static bool dwt_cyccnt_init(void)
+{
+    CoreDebug->DEMCR |= CoreDebug_DEMCR_TRCENA_Msk;
+#if defined(DWT_LAR_KEY) || (defined(__CORTEX_M) && (__CORTEX_M == 7U))
+    DWT->LAR = 0xC5ACCE55UL;
+#endif
+    DWT->CYCCNT = 0UL;
+    DWT->CTRL  |= DWT_CTRL_CYCCNTENA_Msk;
+
+    uint32_t c1 = DWT->CYCCNT;
+    __NOP(); __NOP(); __NOP();
+    return (DWT->CYCCNT > c1);
+}
+
+static inline uint32_t dwt_get_cycles(void)
+{
+    return DWT->CYCCNT;
+}
+
+static void queue_reset(rx_latency_queue_t *q)
+{
+    q->head = 0U; q->tail = 0U; q->count = 0U;
+}
+
+static bool queue_push(rx_latency_queue_t *q, const stm32_lora_rx_ack_record_t *item)
+{
+    if (q->count >= STM32_RX_TEST_ITERATIONS) {
+        return false;
+    }
+    q->buf[q->tail] = *item;
+    q->tail = (uint8_t)((q->tail + 1U) % STM32_RX_TEST_ITERATIONS);
+    q->count++;
+    return true;
+}
+
+static bool queue_pop(rx_latency_queue_t *q, stm32_lora_rx_ack_record_t *out_item)
+{
+    if (q->count == 0U) {
+        return false;
+    }
+    *out_item = q->buf[q->head];
+    q->head = (uint8_t)((q->head + 1U) % STM32_RX_TEST_ITERATIONS);
+    q->count--;
+    return true;
+}
+
+/* Ghi lai chinh xac chu ky DWT ngay khi chan DIO0 (PB9) co suon len */
+void STM32_LoRa_LatencyTest_Dio0IrqHandler(void)
+{
+    s_dio0_irq_timestamp = DWT->CYCCNT;
+    s_dio0_irq_triggered = 1U;
+}
+
+static stm32_lora_rx_ack_record_t measure_rx_cmd_and_send_ack(const lora_phy_api_t *api,
+                                                                lora_phy_context_t *ctx,
+                                                                uint8_t my_node_id,
+                                                                uint8_t iter_idx)
+{
+	uint8_t irq_msk = 0;
+    stm32_lora_rx_ack_record_t rec;
+    memset(&rec, 0, sizeof(rec));
+    rec.iter = (uint8_t)(iter_idx + 1U);
+
+    uint8_t irq_flags     = 0U;
+    uint8_t clear_irq     = 0xFFU;
+    bool    infinite_wait = (iter_idx == 0U); /* Luot dau tien cho vo han */
+
+    /* 1. Bat dau chuyen sang che do nhan & bat ngat DIO0 RX_DONE */
+    rec.c_rx_setup_start = dwt_get_cycles();
+
+    if (api->set_mode(ctx, STNBY_MODE) != LORA_OK) {
+        rec.err_step = -10;
+        return rec;
+    }
+
+    s_dio0_irq_triggered = 0U;
+    if (api->set_dio0_irq(ctx, LORA_PHY_DIO0_RX_DONE) != LORA_OK) {
+        rec.err_step = -11;
+        return rec;
+    }
+
+    if (api->set_mode(ctx, RXCONTIN_MODE) != LORA_OK) {
+        rec.err_step = -12;
+        return rec;
+    }
+
+    /* 2. Bat dau cho lenh OTA_CMD_START tu ESP32 */
+    rec.c_wait_cmd_start = dwt_get_cycles();
+
+    uint32_t wait_start_cyc   = rec.c_wait_cmd_start;
+    uint32_t wait_timeout_cyc = (SystemCoreClock / 1000UL) * TEST_WAIT_CMD_TIMEOUT_MS;
+
+    while (1) {
+        if ((!infinite_wait) && ((dwt_get_cycles() - wait_start_cyc) >= wait_timeout_cyc)) {
+            rec.err_step = -20;
+            api->set_dio0_irq(ctx, LORA_PHY_IRQ_NONE);
+            api->set_mode(ctx, STNBY_MODE);
+            return rec;
+        }
+
+        if (s_dio0_irq_triggered == 0U) {
+            continue;
+        }
+
+        /* 3. Co RX done */
+        rec.c_rx_done_irq    = s_dio0_irq_timestamp;
+        s_dio0_irq_triggered = 0U;
+
+        api->get_irq_flags(ctx, &irq_flags);
+        api->write_regs(ctx, RegIrqFlags, &clear_irq, 1U);
+
+        if ((irq_flags & LORA_PHY_IRQ_RX_DONE) == 0U) {
+            continue;
+        }
+        if ((irq_flags & LORA_PHY_IRQ_PAYLOAD_CRC_ERR) != 0U) {
+            continue;
+        }
+
+        uint8_t rx_bytes = 0U;
+        uint8_t fifo_rx_addr = 0U;
+        uint8_t rx_buf[64] = {0};
+
+        api->read_regs(ctx, RegRxNbBytes, &rx_bytes, 1U);
+        api->read_regs(ctx, RegFiFoRxCurrentAddr, &fifo_rx_addr, 1U);
+        api->write_regs(ctx, RegFiFoAddPtr, &fifo_rx_addr, 1U);
+
+        uint16_t read_len = (rx_bytes <= sizeof(rx_buf)) ? rx_bytes : sizeof(rx_buf);
+        if (read_len >= sizeof(ota_cmd_start_pkt_t)) {
+            api->read_regs(ctx, RegFiFo, rx_buf, read_len);
+
+            ota_cmd_start_pkt_t start_pkt;
+            memcpy(&start_pkt, rx_buf, sizeof(ota_cmd_start_pkt_t));
+
+            if ((start_pkt.sof == OTA_PACKET_SOF) &&
+                (start_pkt.cmd == OTA_CMD_START) &&
+                (start_pkt.node_id == my_node_id)) {
+                /* 4. Doc xong FIFO & xac thuc goi OTA_CMD_START */
+                rec.c_fifo_read_done = dwt_get_cycles();
+                break;
+            }
+        }
+    }
+
+    /* 5. Bat dau tao frame phan hoi OTA_RESP_ACK (8 bytes) */
+    rec.c_build_ack_start = dwt_get_cycles();
+
+    ota_resp_pkt_t ack_pkt = {
+        .sof             = OTA_PACKET_SOF,
+        .status          = OTA_RESP_ACK,
+        .node_id         = my_node_id,
+        .ack_frame_index = 0U,
+        .error_code      = OTA_ERR_NONE,
+        .reserved        = 0U
+    };
+
+    /* 6. Bat DIO0 TX_DONE de trigger Logic Analyzer & do hieu nang ham api->send() */
+    s_dio0_irq_triggered = 0U;
+    s_dio0_irq_timestamp = 0UL;
+
+    if (api->set_dio0_irq(ctx, LORA_PHY_DIO0_TX_DONE) != LORA_OK) {
+        rec.err_step = -60;
+        api->set_mode(ctx, STNBY_MODE);
+        return rec;
+    }
+
+    api->read_regs(RegIrqFlagsMask);
+    rec.c_tx_ack_start = dwt_get_cycles();
+
+    /* Ham send() thuc hien nap FIFO, bat TX, va polling co TX_DONE trong RegIrqFlags */
+    int32_t send_ret = api->send(ctx,
+                                 (const uint8_t *)&ack_pkt,
+                                 (uint16_t)sizeof(ack_pkt),
+                                 TEST_TX_ACK_TIMEOUT_MS);
+
+    /* 7b. Thoat ham api->send() */
+    rec.c_send_api_return = dwt_get_cycles();
+
+    /* 7a. Moc suon len DIO0 (do EXTI PB9 bat duoc luc phan cung vua phat xong) */
+    rec.c_dio0_tx_done_hw = (s_dio0_irq_triggered != 0U) ? s_dio0_irq_timestamp : rec.c_send_api_return;
+
+    if (send_ret == LORA_OK) {
+        rec.success  = true;
+        rec.err_step = 0;
+    } else {
+        rec.err_step = -70;
+    }
+
+    /* Tat anh xa DIO0 & dua chip ve Standby */
+    api->set_dio0_irq(ctx, LORA_PHY_IRQ_NONE);
+    api->set_mode(ctx, STNBY_MODE);
+
+    return rec;
+}
+
+static void store_results_to_global_debug(void)
+{
+    stm32_lora_rx_ack_record_t rec;
+    uint64_t sum_send_cycles  = 0ULL;
+    uint64_t sum_poll_us      = 0ULL;
+    uint32_t ok_count         = 0UL;
+    uint32_t fail_count       = 0UL;
+    uint32_t idx              = 0UL;
+    uint32_t cycles_per_us    = SystemCoreClock / 1000000UL;
+
+    if (cycles_per_us == 0UL) {
+        cycles_per_us = 1UL;
+    }
+
+    while (queue_pop(&s_rx_queue, &rec) && (idx < STM32_RX_TEST_ITERATIONS)) {
+        rec.us_rx_setup = (rec.c_wait_cmd_start - rec.c_rx_setup_start) / cycles_per_us;
+
+        if (rec.success) {
+            rec.us_wait_cmd         = (rec.c_rx_done_irq     - rec.c_wait_cmd_start) / cycles_per_us;
+            rec.us_parse_and_build  = (rec.c_tx_ack_start    - rec.c_rx_done_irq)    / cycles_per_us;
+            rec.us_hw_tx_air_time   = (rec.c_dio0_tx_done_hw - rec.c_tx_ack_start)   / cycles_per_us;
+            rec.us_sw_poll_overhead = (rec.c_send_api_return - rec.c_dio0_tx_done_hw)/ cycles_per_us;
+
+            rec.cyc_send_total      = (rec.c_send_api_return - rec.c_tx_ack_start);
+            rec.us_send_total       = rec.cyc_send_total / cycles_per_us;
+            rec.us_turnaround_time  = (rec.c_send_api_return - rec.c_rx_done_irq)    / cycles_per_us;
+
+            sum_send_cycles += rec.cyc_send_total;
+            sum_poll_us     += rec.us_sw_poll_overhead;
+            ok_count++;
+        } else {
+            fail_count++;
+        }
+
+        g_lora_rx_ack_debug.records[idx] = rec;
+        idx++;
+    }
+
+    g_lora_rx_ack_debug.sys_core_clock_hz = SystemCoreClock;
+    g_lora_rx_ack_debug.ok_count          = ok_count;
+    g_lora_rx_ack_debug.fail_count        = fail_count;
+
+    if (ok_count > 0UL) {
+        g_lora_rx_ack_debug.avg_send_cycles      = (uint32_t)(sum_send_cycles / ok_count);
+        g_lora_rx_ack_debug.avg_send_us          = g_lora_rx_ack_debug.avg_send_cycles / cycles_per_us;
+        g_lora_rx_ack_debug.avg_poll_overhead_us = (uint32_t)(sum_poll_us / ok_count);
+    }
+
+    g_lora_rx_ack_debug.test_completed = true;
+}
+
+void STM32_LoRa_RunRxStartAckTest(const lora_phy_api_t *api,
+                                  lora_phy_context_t *ctx,
+                                  uint8_t my_node_id)
+{
+    memset((void *)&g_lora_rx_ack_debug, 0, sizeof(g_lora_rx_ack_debug));
+
+    if ((api == NULL) || (ctx == NULL)) {
+        g_lora_rx_ack_debug.records[0].err_step = -1;
+        return;
+    }
+
+    if (!dwt_cyccnt_init()) {
+        g_lora_rx_ack_debug.records[0].err_step = -2;
+        return;
+    }
+
+    queue_reset(&s_rx_queue);
+
+    for (uint8_t i = 0U; i < STM32_RX_TEST_ITERATIONS; i++) {
+        stm32_lora_rx_ack_record_t rec = measure_rx_cmd_and_send_ack(api, ctx, my_node_id, i);
+        queue_push(&s_rx_queue, &rec);
+    }
+
+    store_results_to_global_debug();
+}

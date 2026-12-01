@@ -1,0 +1,11 @@
+/*
+ * ota_common.h
+ * Khai báo các hàm giao tiếp với Flash, Metadata, tính toán CRC32, cấu hình IWDG Reset
+ */
+
+#ifndef INC_OTA_COMMON_H_
+#define INC_OTA_COMMON_H_
+
+
+
+#endif /* INC_OTA_COMMON_H_ */

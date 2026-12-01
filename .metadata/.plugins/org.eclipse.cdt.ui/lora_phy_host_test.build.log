@@ -1,27 +1,10 @@
-08:54:39 **** Incremental Build of configuration Debug for project lora_phy_host_test ****
+00:30:12 **** Incremental Build of configuration Debug for project lora_phy_host_test ****
 make -j16 all 
-arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103xB -c -I../Core/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/main.o"
-../Core/Src/main.c: In function 'main':
-../Core/Src/main.c:147:23: warning: variable 'tim2_freq_hz' set but not used [-Wunused-but-set-variable]
-  147 |     volatile uint32_t tim2_freq_hz = 0;
-      |                       ^~~~~~~~~~~~
-../Core/Src/main.c:146:23: warning: unused variable 'tim2_psc' [-Wunused-variable]
-  146 |     volatile uint32_t tim2_psc     = TIM2->PSC;
-      |                       ^~~~~~~~
-../Core/Src/main.c:145:23: warning: unused variable 'tim2_cr1' [-Wunused-variable]
-  145 |     volatile uint32_t tim2_cr1     = TIM2->CR1;
-      |                       ^~~~~~~~
-arm-none-eabi-gcc -o "lora_phy_host_test.elf" @"objects.list"   -mcpu=cortex-m3 -T"C:\Users\Admin\Documents\GitHub\DATN\lora_phy_host_test\STM32F103C8TX_FLASH.ld" --specs=nosys.specs -Wl,-Map="lora_phy_host_test.map" -Wl,--gc-sections -static --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
-Finished building target: lora_phy_host_test.elf
- 
 arm-none-eabi-size   lora_phy_host_test.elf 
-arm-none-eabi-objdump -h -S  lora_phy_host_test.elf  > "lora_phy_host_test.list"
    text	   data	    bss	    dec	    hex	filename
-   8324	    124	   2420	  10868	   2a74	lora_phy_host_test.elf
+   5932	     44	   2084	   8060	   1f7c	lora_phy_host_test.elf
 Finished building: default.size.stdout
  
-Finished building: lora_phy_host_test.list
- 
 
-08:54:40 Build Finished. 0 errors, 3 warnings. (took 489ms)
+00:30:12 Build Finished. 0 errors, 0 warnings. (took 252ms)
 

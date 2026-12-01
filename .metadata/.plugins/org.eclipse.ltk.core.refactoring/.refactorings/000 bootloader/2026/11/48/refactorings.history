@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">&#x0A;<refactoring comment="Rename resource &apos;000 bootloader/OTA_module/Inc/ota_protocol&apos; to &apos;ota_protocol.h&apos;" description="Rename resource &apos;ota_protocol&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="OTA_module/Inc/ota_protocol" name="ota_protocol.h" stamp="1795570367653" updateReferences="true"/>&#x0A;<refactoring comment="Rename resource &apos;000 bootloader/OTA_module/Inc/app_ota&apos; to &apos;app_ota.h&apos;" description="Rename resource &apos;app_ota&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="OTA_module/Inc/app_ota" name="app_ota.h" stamp="1795570455307" updateReferences="true"/>
+</session>

@@ -1,0 +1,111 @@
+/*
+ * app_ota.c
+ *
+ * Xử lý nhận lệnh OTA_CMD_START từ ESP32-S3 và nhúng Image Header cho Application
+ */
+
+#include "app_ota.h"
+#include "lora.h"
+#include "stm32f1xx_hal.h"
+#include <string.h>
+
+/* Thay đổi macro này mỗi khi phát hành phiên bản firmware mới (VD: v1.0.1 -> 0x00010001) */
+#ifndef APP_FW_VERSION
+#define APP_FW_VERSION          0x00010000UL
+#endif
+
+/* ================= NHÚNG IMAGE HEADER VÀO OFFSET 0x140 ================= */
+__attribute__((section(".fw_header"), used))
+const fw_image_header_t g_fw_header = {
+    .image_magic = FW_IMAGE_MAGIC,
+    .fw_version  = APP_FW_VERSION,
+    .fw_size     = 0xFFFFFFFFUL,    /* Điền tự động bởi script post-build */
+    .fw_crc32    = 0xFFFFFFFFUL     /* Điền tự động bởi script post-build */
+};
+
+/* ================= HÀM HỖ TRỢ ================= */
+static void APP_OTA_SendResponse(uint8_t status, uint8_t err_code) {
+    ota_resp_pkt_t resp = {
+        .sof             = OTA_PACKET_SOF,
+        .status          = status,
+        .node_id         = OTA_NODE_ID,
+        .ack_frame_index = 0xFFFFU,
+        .error_code      = err_code,
+        .reserved        = 0U
+    };
+    lora_send((uint8_t *)&resp, sizeof(resp), 500U);
+}
+
+uint32_t APP_OTA_GetCurrentVersion(void) {
+    return g_fw_header.fw_version;
+}
+
+/* ================= KHỞI TẠO & POLLING OTA ================= */
+void APP_OTA_Init(void) {
+    /* Đảm bảo đã bind lớp lora_phy và đưa module vào chế độ nhận */
+    // todo: set true when debug complete
+    lora_bind_phy(false);
+    lora_set_payload_crc(1U);
+    lora_receive_start();
+}
+
+void APP_OTA_Poll(void) {
+    uint8_t rx_buf[LORA_APP_MAX_PACKET_SIZE];
+    uint16_t rx_len = 0U;
+
+    /* Kiểm tra gói tin tới */
+    if (lora_receive(rx_buf, sizeof(rx_buf), &rx_len, 500U) != LORA_APP_OK) {
+        return;
+    }
+
+    uint8_t crc_err = 0U;
+    lora_get_crc_error(&crc_err);
+    if (crc_err != 0U || rx_len < sizeof(ota_cmd_start_pkt_t)) {
+        lora_receive_start();
+        return;
+    }
+
+    ota_cmd_start_pkt_t cmd_pkt;
+    memcpy(&cmd_pkt, rx_buf, sizeof(ota_cmd_start_pkt_t));
+
+    if (cmd_pkt.sof != OTA_PACKET_SOF ||
+        cmd_pkt.cmd != OTA_CMD_START ||
+        cmd_pkt.node_id != OTA_NODE_ID) {
+        lora_receive_start();
+        return;
+    }
+
+    /* Kiểm tra kích thước firmware hợp lệ (lớn hơn Header và không vượt quá 19 KB) */
+    if (cmd_pkt.fw_size <= (FW_HEADER_OFFSET + sizeof(fw_image_header_t)) ||
+        cmd_pkt.fw_size > SLOT_MAX_SIZE) {
+        APP_OTA_SendResponse(OTA_RESP_NACK, OTA_ERR_INVALID_APP);
+        lora_receive_start();
+        return;
+    }
+
+    /* Đọc metadata hiện tại để giữ nguyên active_slot đang chạy */
+    ota_metadata_t meta;
+    OTA_Meta_Read(&meta);
+    if (meta.active_slot != OTA_SLOT_A && meta.active_slot != OTA_SLOT_B) {
+        meta.active_slot = OTA_SLOT_A;  /* Mặc định lần đầu chạy ở Slot A */
+    }
+
+    /* Ghi thông tin bản cập nhật mới vào Metadata (Bootloader sẽ tự xóa Flash target_addr) */
+    meta.magic_number = OTA_MAGIC_VALUE;
+    meta.fw_size      = cmd_pkt.fw_size;
+    meta.fw_crc32     = cmd_pkt.fw_crc32;
+    meta.fw_version   = cmd_pkt.fw_version;
+    meta.last_error   = OTA_ERR_NONE;   /* Bắt buộc xóa lỗi cũ để Bootloader không Rollback nhầm */
+
+    if (OTA_Meta_Write(&meta)) {
+        /* Phản hồi ACK sẵn sàng vào Bootloader */
+        APP_OTA_SendResponse(OTA_RESP_ACK, OTA_ERR_NONE);
+        HAL_Delay(20U);
+
+        /* Reset bằng IWDG để nhảy vào Bootloader */
+        OTA_Reset_Via_IWDG();
+    } else {
+        APP_OTA_SendResponse(OTA_RESP_NACK, OTA_ERR_FLASH_WRITE);
+        lora_receive_start();
+    }
+}

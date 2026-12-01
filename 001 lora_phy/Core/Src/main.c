@@ -81,9 +81,6 @@ int main(void)
 	clk = lora_phy_rcc_get_hclk_freq();
 	clk = lora_phy_rcc_get_tim2_freq();
 
-	stt = lora_phy_init(&context,&config);
-
-	stt = lora_phy_send(&context, tx_buffer, 40, 1000);
 
 
 	while(1)

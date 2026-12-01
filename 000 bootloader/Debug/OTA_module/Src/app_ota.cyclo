@@ -1,0 +1,6 @@
+../OTA_module/Src/app_ota.c:24:13:APP_OTA_SendResponse	1
+../OTA_module/Src/app_ota.c:37:10:APP_OTA_GetVersionRaw	1
+../OTA_module/Src/app_ota.c:42:6:APP_OTA_GetVersionString	3
+../OTA_module/Src/app_ota.c:51:13:APP_OTA_IsVersionAllowed	1
+../OTA_module/Src/app_ota.c:62:6:APP_OTA_Init	1
+../OTA_module/Src/app_ota.c:70:6:APP_OTA_Poll	13
