@@ -6,3 +6,8 @@ stt
 context
 config
 rx_buf
+s_lora_tx_buf
+s_lora_rx_buf
+s_rx_queue
+g_lora_rx_ack_debug
+SCB->VTOR

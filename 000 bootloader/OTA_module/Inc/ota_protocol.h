@@ -10,18 +10,31 @@
 #include <stdint.h>
 #include <stdbool.h>
 
+/* uncomment nếu firmware không dùng pingpong */
+//#define PING_PONG_FIRMWARE_NONE
+
 /* ================= PHÂN VÙNG BỘ NHỚ FLASH ================= */
 #define FLASH_PAGE_SIZE_BYTES   0x00000400UL    /* 1 KB / page trên STM32F103 */
 #define BOOTLOADER_ADDR         0x08000000UL    /* 16 KB: 0x08000000 - 0x08003FFF */
 #define LORA_PHY_ADDR           0x08004000UL    /* 8 KB:  0x08004000 - 0x08005FFF */
+
+#ifndef PING_PONG_FIRMWARE_NONE
 #define SLOT_A_ADDR             0x08006000UL    /* 20 KB: 0x08006000 - 0x0800AFFF */
 #define SLOT_B_ADDR             0x0800B000UL    /* 19 KB: 0x0800B000 - 0x0800FBFF */
+#else
+#define APP_ADDR				0x08006000UL	/* 39 KB: 0x08006000 - 0x0800FBFF */
+#endif
 #define METADATA_ADDR           0x0800FC00UL    /* 1 KB:  0x0800FC00 - 0x0800FFFF */
 
+#ifndef PING_PONG_FIRMWARE_NONE
 /* Giới hạn kích thước tối đa mỗi bản firmware (lấy theo slot nhỏ hơn là 19 KB) */
 #define SLOT_A_MAX_SIZE         0x00005000UL    /* 20 KB = 20480 bytes */
 #define SLOT_B_MAX_SIZE         0x00004C00UL    /* 19 KB = 19456 bytes */
 #define SLOT_MAX_SIZE           SLOT_B_MAX_SIZE /* Đảm bảo mọi file .bin đều nạp vừa cả 2 slot */
+#else
+#define APP_MAX_SIZE			0x08009C00UL	/* 39 KB: 0x08006000 - 0x0800FBFF */
+#endif
+
 
 /* ================= CẤU HÌNH IMAGE HEADER (NHÚNG TRONG .BIN) ================= */
 #define FW_IMAGE_MAGIC          0x55AA55AAUL    /* Mã nhận diện Image Header hợp lệ */
@@ -29,8 +42,13 @@
 
 /* ================= CẤU HÌNH GIAO THỨC OTA ================= */
 #define OTA_MAGIC_VALUE         0xDEADBEEFUL
+
+#ifndef PING_PONG_FIRMWARE_NONE
 #define OTA_SLOT_A              0x00000000UL
 #define OTA_SLOT_B              0x00000001UL
+#else
+#define OTA_SLOT_NONE			0x00000002UL
+#endif
 
 #define OTA_PACKET_SOF          0xAA55U
 #define OTA_CMD_START           0x01U
@@ -51,8 +69,8 @@ typedef enum {
     OTA_ERR_FLASH_WRITE     = 0x03U,    /* Lỗi xóa/ghi Flash nội */
     OTA_ERR_CRC_MISMATCH    = 0x04U,    /* Sai CRC32 toàn bộ firmware mới */
     OTA_ERR_INVALID_APP     = 0x05U,    /* Hỏng Vector Table / Stack Pointer (Brick) */
-    OTA_ERR_INVALID_HEADER  = 0x06U,     /* Sai image_magic hoặc hỏng Image Header */
-	OTA_ERR_INVALID_VERSION = 0x07U
+    OTA_ERR_INVALID_HEADER  = 0x06U,    /* Sai image_magic hoặc hỏng Image Header */
+	OTA_ERR_INVALID_VERSION = 0x07U		/* Phiên bản cũ hoặc fw header không hợp lệ */
 } ota_err_t;
 
 
@@ -84,7 +102,7 @@ typedef struct __attribute__((packed)) {
 /* Metadata lưu tại METADATA_ADDR (0x0800FC00) */
 typedef struct __attribute__((packed)) {
     uint32_t magic_number;      /* 0xDEADBEEF: Đang OTA; 0xFFFFFFFF: Chạy bình thường */
-    uint32_t active_slot;       /* OTA_SLOT_A hoặc OTA_SLOT_B */
+    uint32_t active_slot;       /* OTA_SLOT_A hoặc OTA_SLOT_B hoặc OTA_SLOT_NONE nếu không dùng pingpong firmware*/
     uint32_t fw_size;           /* Tổng kích thước firmware hiện hành (byte) */
     uint32_t fw_crc32;          /* Mã CRC32 toàn cục */
     uint32_t fw_version;        /* Phiên bản firmware hiện hành */

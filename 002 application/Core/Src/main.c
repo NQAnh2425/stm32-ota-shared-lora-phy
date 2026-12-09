@@ -23,6 +23,7 @@
 /* USER CODE BEGIN Includes */
 #include "app_ota.h"
 #include "app_version.h"
+#include "lora.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -87,10 +88,51 @@ int main(void)
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
   /* USER CODE BEGIN 2 */
+  IWDG->KR = 0xAAAAU;
   uint32_t vs = 0;
+
   (void)vs;
+
   vs = *(uint32_t *)(SLOT_B_ADDR + FW_HEADER_OFFSET +4);
   vs = APP_OTA_GetVersionRaw();
+
+  // lora configuration
+  static const lora_phy_config_t s_lora_cfg = {
+      .frequency_hz       = 433000000UL,
+      .spreading_factor   = SF_7,
+      .bandwidth          = BW_250KHz,
+      .coding_rate        = CR_4_5,
+      .tx_power_reg       = POWER_11db,
+      .preamble_length    = 8U,
+      .ocp_ma             = 100U,
+      .sync_word          = 0x12U,
+      .payload_crc_enable = 1U,
+      .reserved           = {0U, 0U}
+  };
+
+  static ota_metadata_t s_meta_slot_b_normal = {
+      .magic_number = 0xFFFFFFFFUL,       /* Chạy bình thường, không trong trạng thái OTA */
+      .active_slot  = OTA_SLOT_B,         /* Đang chạy ứng dụng từ Slot B (0x0800B000) */
+      .fw_size      = 12288U,             /* Thay bằng kích thước thực của binary Slot B (byte) */
+      .fw_crc32     = 0x12345678UL,       /* Thay bằng mã CRC32 thực của binary Slot B */
+      .fw_version   = 0x00000000,       /* Ví dụ: v1.0.1-b0 */
+      .last_error   = (uint32_t)OTA_ERR_NONE
+  };
+
+  OTA_Meta_ClearMagic();
+
+  OTA_Meta_Write(&s_meta_slot_b_normal);
+
+  uint32_t last_tick = 0;
+
+  if (lora_bind_phy(false) != LORA_APP_OK) {
+      while (1) {}
+  }
+  if (lora_init(&s_lora_cfg) != LORA_APP_OK) {
+      while (1) {}
+  }
+
+  APP_OTA_Init();
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -98,10 +140,16 @@ int main(void)
   while (1)
   {
 	  IWDG->KR = 0xAAAAU;
-	  HAL_GPIO_WritePin(GPIOC, GPIO_PIN_13, 0);
-	  HAL_Delay(300);
-	  HAL_GPIO_WritePin(GPIOC, GPIO_PIN_13, 1);
-	  HAL_Delay(300);
+
+	    uint32_t current_tick = HAL_GetTick();
+
+	    if ((uint32_t)(current_tick - last_tick) >= 500U)
+	    {
+	        last_tick = current_tick;
+	        HAL_GPIO_TogglePin(GPIOC, GPIO_PIN_13);
+	    }
+
+	    APP_OTA_Poll();
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */

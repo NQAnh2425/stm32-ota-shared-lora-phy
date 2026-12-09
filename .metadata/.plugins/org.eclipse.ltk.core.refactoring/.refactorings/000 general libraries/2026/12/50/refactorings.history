@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename resource &apos;000 general libraries/Common/OTA_module/Src&apos; to &apos;OTA_Src&apos;" description="Rename resource &apos;Src&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="Common/OTA_module/Src" name="OTA_Src" stamp="1796812004849" updateReferences="true"/>
+</session>

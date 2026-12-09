@@ -12,7 +12,7 @@
 #include "ota_protocol.h"
 
 /* Thay đổi thông số phiên bản tại đây trước khi Build */
-#define APP_VER_MAJOR           1U
+#define APP_VER_MAJOR           0U
 #define APP_VER_MINOR           0U
 #define APP_VER_PATCH           0U
 #define APP_VER_BUILD           0U      /* 0: Release, 1..255: Beta/RC */

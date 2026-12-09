@@ -1,13 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <section name="Workbench">
 	<section name="org.eclipse.ui.texteditor.FindReplaceDialog">
-		<item key="selection" value="GPIO"/>
+		<item key="selection" value="ota_cmd_start_pkt_t"/>
 		<item key="wrap" value="true"/>
 		<item key="casesensitive" value="false"/>
 		<item key="wholeword" value="true"/>
 		<item key="incremental" value="false"/>
 		<item key="isRegEx" value="false"/>
 		<list key="findhistory">
+			<item value="ota_start_pkt_t"/>
+			<item value="BOOT_Log_UART1(&quot;\r\n[OTA][FAIL] Phat hien loi sau Reset! Ma loi: 0x%02X (%s)\r\n&quot;,\&#x0A;        err_code, BOOT_GetErrorString(err_code));"/>
+			<item value="OTA_Flash_ErasePages"/>
+			<item value="PING_PONG_FIRMWARE"/>
+			<item value=".isr_vector"/>
+			<item value=".fw_header"/>
 			<item value="GPIO_BASE"/>
 			<item value="GPIO"/>
 			<item value="RCC_TypeDef"/>
@@ -18,6 +24,8 @@
 			<item value="lora_phy_context_t"/>
 		</list>
 		<list key="replacehistory">
+			<item value="ota_cmd_start_pkt_t"/>
+			<item value="PING_PONG_FIRMWARE_NONE"/>
 		</list>
 	</section>
 	<section name="org.eclipse.ui.texteditor.FindReplaceDialog_dialogBounds">

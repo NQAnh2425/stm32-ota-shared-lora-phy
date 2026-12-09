@@ -1,0 +1,10 @@
+18:04:47 **** Incremental Build of configuration Debug for project common_lib_test ****
+make -j16 all 
+arm-none-eabi-size   common_lib_test.elf 
+   text	   data	    bss	    dec	    hex	filename
+   3572	     20	   1572	   5164	   142c	common_lib_test.elf
+Finished building: default.size.stdout
+ 
+
+18:04:48 Build Finished. 0 errors, 0 warnings. (took 195ms)
+

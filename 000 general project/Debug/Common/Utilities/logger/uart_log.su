@@ -1,0 +1,6 @@
+../Drivers/CMSIS/Include/core_cm3.h:1511:22:__NVIC_EnableIRQ	16	static
+../Common/Utilities/logger/uart_log.c:35:6:AsyncLog_Init	8	static
+../Common/Utilities/logger/uart_log.c:46:6:AsyncLog_Push	40	static,ignoring_inline_asm
+../Common/Utilities/logger/uart_log.c:72:6:AsyncLog_RxByteCallback	24	static
+../Common/Utilities/logger/uart_log.c:89:13:AsyncLog_Pop	32	static,ignoring_inline_asm
+../Common/Utilities/logger/uart_log.c:111:6:AsyncLog_Process	40	static

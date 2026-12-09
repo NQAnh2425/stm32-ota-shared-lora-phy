@@ -1,0 +1,28 @@
+/*
+ * uart_log.c
+ *
+ *  Created on: Dec 4, 2026
+ *      Author: Admin
+ */
+#include "uart_log.h"
+#include "stdarg.h"
+#include "string.h"
+void Log_UART1(const char *fmt, ...) {
+    char buf[160];
+    va_list args;
+    va_start(args, fmt);
+    int len = vsnprintf(buf, sizeof(buf), fmt, args);
+    va_end(args);
+
+    if (len <= 0) return;
+    if (len > (int)sizeof(buf)) len = (int)sizeof(buf);
+
+    for (int i = 0; i < len; i++) {
+        uint32_t t0 = HAL_GetTick();
+        while ((USART1->SR & USART_SR_TXE) == 0U) {
+            if ((HAL_GetTick() - t0) > 10U) return;
+        }
+        USART1->DR = (uint8_t)buf[i];
+    }
+    while ((USART1->SR & USART_SR_TC) == 0U) {}
+}

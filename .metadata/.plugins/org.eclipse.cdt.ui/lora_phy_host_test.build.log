@@ -1,4 +1,4 @@
-00:30:12 **** Incremental Build of configuration Debug for project lora_phy_host_test ****
+16:09:33 **** Incremental Build of configuration Debug for project lora_phy_host_test ****
 make -j16 all 
 arm-none-eabi-size   lora_phy_host_test.elf 
    text	   data	    bss	    dec	    hex	filename
@@ -6,5 +6,5 @@ arm-none-eabi-size   lora_phy_host_test.elf
 Finished building: default.size.stdout
  
 
-00:30:12 Build Finished. 0 errors, 0 warnings. (took 252ms)
+16:09:33 Build Finished. 0 errors, 0 warnings. (took 184ms)
 

@@ -21,8 +21,13 @@ Core/Src/main.o: ../Core/Src/main.c ../Core/Inc/main.h \
  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_flash.h \
  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_flash_ex.h \
  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_pwr.h \
- ../Core/Inc/app_ota.h ../Core/Inc/ota_common.h \
- ../Core/Inc/ota_protocol.h ../Core/Inc/app_version.h
+ C:/Users/Admin/Documents/GitHub/DATN/000\ general\ project/Common/OTA_module/Inc/app/app_ota.h \
+ C:/Users/Admin/Documents/GitHub/DATN/000\ general\ project/Common/OTA_module/Inc/ota_common.h \
+ C:/Users/Admin/Documents/GitHub/DATN/000\ general\ project/Common/OTA_module/Inc/ota_protocol.h \
+ ../Core/Inc/app_version.h \
+ C:/Users/Admin/Documents/GitHub/DATN/000\ general\ project/Common/OTA_module/Inc/ota_protocol.h \
+ C:/Users/Admin/Documents/GitHub/DATN/000\ general\ project/Common/Components/lora/Inc/lora.h \
+ C:/Users/Admin/Documents/GitHub/DATN/000\ general\ project/Common/Components/lora/Inc/lora_phy.h
 ../Core/Inc/main.h:
 ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal.h:
 ../Core/Inc/stm32f1xx_hal_conf.h:
@@ -46,7 +51,10 @@ Core/Src/main.o: ../Core/Src/main.c ../Core/Inc/main.h \
 ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_flash.h:
 ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_flash_ex.h:
 ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_pwr.h:
-../Core/Inc/app_ota.h:
-../Core/Inc/ota_common.h:
-../Core/Inc/ota_protocol.h:
+C:/Users/Admin/Documents/GitHub/DATN/000\ general\ project/Common/OTA_module/Inc/app/app_ota.h:
+C:/Users/Admin/Documents/GitHub/DATN/000\ general\ project/Common/OTA_module/Inc/ota_common.h:
+C:/Users/Admin/Documents/GitHub/DATN/000\ general\ project/Common/OTA_module/Inc/ota_protocol.h:
 ../Core/Inc/app_version.h:
+C:/Users/Admin/Documents/GitHub/DATN/000\ general\ project/Common/OTA_module/Inc/ota_protocol.h:
+C:/Users/Admin/Documents/GitHub/DATN/000\ general\ project/Common/Components/lora/Inc/lora.h:
+C:/Users/Admin/Documents/GitHub/DATN/000\ general\ project/Common/Components/lora/Inc/lora_phy.h:

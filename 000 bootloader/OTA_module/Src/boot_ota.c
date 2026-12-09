@@ -321,7 +321,11 @@ void BOOT_Main_Handler(void) {
     /* 1. Khởi động bình thường (không có cờ OTA) -> Vào thẳng App hiện tại */
     if (meta.magic_number != OTA_MAGIC_VALUE) {
         __HAL_RCC_CLEAR_RESET_FLAGS();
+#ifndef PING_PONG_FIRMWARE_NONE
         BOOT_JumpToApplication(old_app_addr);
+#else
+        BOOT_JumpToApplication(APP_ADDR);
+#endif
         return;
     }
 

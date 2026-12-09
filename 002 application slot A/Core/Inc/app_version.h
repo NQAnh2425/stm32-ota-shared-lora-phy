@@ -15,7 +15,7 @@
 #define APP_VER_MAJOR           1U
 #define APP_VER_MINOR           0U
 #define APP_VER_PATCH           0U
-#define APP_VER_BUILD           1U      /* 0: Release, 1..255: Beta/RC */
+#define APP_VER_BUILD           2U      /* 0: Release, 1..255: Beta/RC */
 
 /* Giá trị 32-bit tự động tính toán (VD: 0x01000000UL) */
 #define APP_FW_VERSION          FW_VER_MAKE(APP_VER_MAJOR, \

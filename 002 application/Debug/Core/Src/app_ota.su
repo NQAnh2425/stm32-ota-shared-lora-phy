@@ -1,4 +1,0 @@
-../Core/Src/app_ota.c:23:13:APP_OTA_SendResponse	24	static
-../Core/Src/app_ota.c:36:10:APP_OTA_GetVersionRaw	4	static
-../Core/Src/app_ota.c:41:6:APP_OTA_GetVersionString	40	static
-../Core/Src/app_ota.c:50:13:APP_OTA_IsVersionAllowed	16	static

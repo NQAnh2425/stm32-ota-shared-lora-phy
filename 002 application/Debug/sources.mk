@@ -27,4 +27,7 @@ SUBDIRS := \
 Core/Src \
 Core/Startup \
 Drivers/STM32F1xx_HAL_Driver/Src \
+OTA_Src/app \
+OTA_Src \
+Src \
 

@@ -1,0 +1,13 @@
+/*
+ * uart_log.c
+ *
+ *  Created on: Dec 4, 2026
+ *      Author: Admin
+ */
+
+#ifndef UTILITIES_LOGGER_UART_LOG_C_
+#define UTILITIES_LOGGER_UART_LOG_C_
+
+
+
+#endif /* UTILITIES_LOGGER_UART_LOG_C_ */

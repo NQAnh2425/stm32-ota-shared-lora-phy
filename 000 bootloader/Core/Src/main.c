@@ -184,43 +184,14 @@ int main(void)
           while (1) {}
       }
 
-      lora_receive_start();
-
-      uint8_t  rx_buf[LORA_APP_MAX_PACKET_SIZE];
-      uint16_t rx_len = 0U;
-
-      /* Bien test day firmware moi vao Slot B */
-     ota_metadata_t g_test_meta_slot_b = {
-          .magic_number = 0xFFFFFFFF,   /* Dat 0xDEADBEEF truoc khi bootloader xac nhan/chot */
-          .active_slot  = OTA_SLOT_A,           /* Chuyen muc tieu sang Slot B */
-          .fw_size      = 00000U,             /* Thay bang kich thuoc thuc cua binary test (byte) */
-          .fw_crc32     = 0x12345678U,         /* Thay bang CRC32 thuc cua binary test */
-          .fw_version   = 0x00000000U,         /* Vi du v1.0.1 */
-          .last_error   = OTA_ERR_NONE
-      };
-
-     OTA_Meta_Write(&g_test_meta_slot_b);
+     BOOT_Main_Handler();
   /* USER CODE END 2 */
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-	  if (lora_receive(rx_buf, sizeof(rx_buf), &rx_len, 100U) == LORA_APP_OK)
-	          {
-	              uint8_t crc_err = 0U;
-	              lora_get_crc_error(&crc_err);
 
-	              if ((crc_err == 0U) && AppTest_HandleStartPacket(rx_buf, rx_len))
-	              {
-	                  /* Da ghi xong magic 0xDEADBEEF + metadata va gui ACK -> goi thang BOOT */
-	                  BOOT_Main_Handler();
-
-	                  /* Phong truong hop BOOT_Main_Handler() return (app moi khong hop le) */
-	                  while (1) {}
-	              }
-	          }
-	          lora_receive_start();
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */

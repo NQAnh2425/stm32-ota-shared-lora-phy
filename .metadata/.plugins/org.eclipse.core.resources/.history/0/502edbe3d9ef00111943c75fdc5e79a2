@@ -1,0 +1,14 @@
+/*
+ * uart_log.h
+ *
+ *  Created on: Dec 4, 2026
+ *      Author: Admin
+ */
+
+#ifndef UTILITIES_LOGGER_UART_LOG_H_
+#define UTILITIES_LOGGER_UART_LOG_H_
+#include "stm32f103xb.h"
+
+void Log_UART1(const char *fmt, ...);
+
+#endif /* UTILITIES_LOGGER_UART_LOG_H_ */
